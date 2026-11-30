@@ -78,8 +78,8 @@ class DetachedColabSession:
 
     def _default_run(self, argv: list[str], timeout: int) -> tuple[int, str, str]:
         env = os.environ.copy()
-        env.setdefault("COLAB_CLI_ASSIGN_RETRIES", "1")
-        env.setdefault("COLAB_CLI_RETRY_BACKOFF", "5")
+        env.setdefault("COLAB_CLI_ASSIGN_RETRIES", "0")
+        env.setdefault("COLAB_CLI_RETRY_BACKOFF", "3")
         proc = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, env=env)
         return proc.returncode, proc.stdout, proc.stderr
 

@@ -57,6 +57,12 @@ from looped_lab.economics import (  # noqa: E402
 VARLOOP_MODEL = "thinkingmachines/TML-d24-varloop-research"
 INKLING_MODEL = "thinkingmachines/Inkling-2-Mini"
 H100_PRICE_USD_HR = 3.00  # Declared reference price for $/1M tok & $/task accounting.
+VENV_DIR = Path("/content/vllm-venv")
+VENV_PYTHON = VENV_DIR / "bin" / "python"
+PROVEN_VLLM_WHEEL = (
+    "https://wheels.vllm.ai/3146a9df41403b8fc30234259444d205974982dd/"
+    "vllm-0.34.0rc1.dev1149%2Bg3146a9df4-cp38-abi3-manylinux_2_28_x86_64.whl"
+)
 ALL_STEPS = (
     "setup",
     "env_audit",
@@ -66,6 +72,11 @@ ALL_STEPS = (
     "varloop_pilot",
     "controller_probe",
 )
+
+
+def worker_python() -> str:
+    """Use the dedicated Python 3.12 vLLM cu130 virtualenv whenever present."""
+    return str(VENV_PYTHON) if VENV_PYTHON.exists() else sys.executable
 
 
 def utc_now() -> str:
@@ -96,15 +107,17 @@ def run_cmd(argv: list[str], timeout: int = 1200) -> tuple[int, str, str]:
 # Step 0: Runtime setup (install vLLM nightly with inkling2 support)
 # ---------------------------------------------------------------------------------------------
 
-def _has_vllm_inkling2() -> bool:
+def _has_vllm_inkling2(py_bin: str | None = None) -> bool:
+    py = py_bin or worker_python()
     code = (
-        "import vllm, pkgutil, vllm.model_executor.models as m\n"
-        "names = [x.name for x in pkgutil.walk_packages(m.__path__, m.__name__ + '.')]\n"
-        "has = any('inkling2' in n for n in names)\n"
-        "print('VLLM_VER', vllm.__version__, 'HAS_INKLING2', has)\n"
+        "import vllm\n"
+        "from vllm.model_executor.models.registry import ModelRegistry\n"
+        "archs = [a for a in ModelRegistry.get_supported_archs() if 'inkling' in a.lower()]\n"
+        "has = 'Inkling2LoopForConditionalGeneration' in archs\n"
+        "print('VLLM_VER', vllm.__version__, 'INKLING_ARCHS', archs)\n"
         "raise SystemExit(0 if has else 1)\n"
     )
-    rc, out, _ = run_cmd([sys.executable, "-c", code], timeout=60)
+    rc, out, _ = run_cmd([py, "-c", code], timeout=90)
     if out.strip():
         log(out.strip())
     return rc == 0
@@ -118,42 +131,56 @@ def step_setup(out_dir: Path) -> dict[str, Any]:
     gpu_name = torch.cuda.get_device_name(dev)
     log(f"live GPU verified: {gpu_name} ({torch.cuda.get_device_properties(dev).total_memory / 1e9:.1f} GB)")
 
-    already = _has_vllm_inkling2()
+    already = VENV_PYTHON.exists() and _has_vllm_inkling2(str(VENV_PYTHON))
     install_log = ""
     if not already:
-        log("installing uv and vLLM nightly with day-0 inkling2 support...")
+        log("creating Python 3.12 venv (/content/vllm-venv) and installing vLLM cu130 nightly with inkling2 support...")
         if shutil.which("uv") is None:
             run_cmd([sys.executable, "-m", "pip", "install", "-q", "uv"], timeout=300)
         uv_bin = shutil.which("uv") or "uv"
+        env = os.environ.copy()
+        env.pop("UV_SYSTEM_PYTHON", None)
+
+        def _uv(argv: list[str], timeout: int = 1200) -> tuple[int, str, str]:
+            proc = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, env=env)
+            return proc.returncode, proc.stdout, proc.stderr
+
+        if not VENV_PYTHON.exists():
+            rc, out, err = _uv([uv_bin, "venv", "--python", "3.12", str(VENV_DIR)], timeout=180)
+            install_log += f"$ uv venv --python 3.12\nrc={rc}\n{out[-800:]}\n{err[-800:]}\n"
+
         attempts = [
-            [uv_bin, "pip", "install", "--system", "-U", "vllm", "--torch-backend=auto",
-             "--extra-index-url", "https://wheels.vllm.ai/nightly"],
-            [uv_bin, "pip", "install", "--system", "-U", "vllm", "--prerelease=allow",
-             "--extra-index-url", "https://wheels.vllm.ai/nightly"],
-            [sys.executable, "-m", "pip", "install", "-U", "--pre", "vllm",
-             "--extra-index-url", "https://wheels.vllm.ai/nightly"],
+            # 1. Latest cu130 nightly wheel (includes newest inkling2 fixes)
+            [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), "-U", "vllm", "--pre",
+             "--extra-index-url", "https://wheels.vllm.ai/nightly/cu130",
+             "--extra-index-url", "https://download.pytorch.org/whl/cu130",
+             "--index-strategy", "unsafe-best-match"],
+            # 2. Exact proven cu130 wheel verified on Colab G4 Blackwell (Inkling2LoopForConditionalGeneration + DSpark)
+            [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), PROVEN_VLLM_WHEEL,
+             "--extra-index-url", "https://download.pytorch.org/whl/cu130",
+             "--index-strategy", "unsafe-best-match"],
         ]
         installed = False
         for cmd in attempts:
             log(f"running: {' '.join(cmd)}")
-            rc, out, err = run_cmd(cmd, timeout=1200)
+            rc, out, err = _uv(cmd, timeout=1200)
             install_log += f"$ {' '.join(cmd)}\nrc={rc}\n{out[-1500:]}\n{err[-1500:]}\n"
-            if rc == 0 and _has_vllm_inkling2():
+            if rc == 0 and _has_vllm_inkling2(str(VENV_PYTHON)):
                 installed = True
                 break
         if not installed:
-            log("WARNING: vLLM nightly install finished without detected inkling2 module; continuing to env_audit for diagnostics")
+            log("WARNING: vLLM install finished without Inkling2LoopForConditionalGeneration; continuing to env_audit for diagnostics")
+        _uv([uv_bin, "pip", "install", "--python", str(VENV_PYTHON), "-q", "huggingface_hub", "hf_transfer"], timeout=300)
     else:
-        log("vLLM with inkling2 support already present")
+        log("Python 3.12 vLLM venv with inkling2 support already present")
 
-    # Ensure huggingface_hub and hf_transfer for fast 20 GB downloads
-    run_cmd([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub", "hf_transfer"], timeout=180)
     receipt = {
         "step": "setup",
         "utc": utc_now(),
         "gpu_name": gpu_name,
+        "worker_python": worker_python(),
         "already_installed": already,
-        "has_vllm_inkling2": _has_vllm_inkling2(),
+        "has_vllm_inkling2": _has_vllm_inkling2(worker_python()),
         "elapsed_s": round(time.time() - t0, 1),
         "install_log_tail": install_log[-3000:],
     }
@@ -256,6 +283,36 @@ def step_env_audit(out_dir: Path) -> dict[str, Any]:
     except Exception as exc:  # noqa: BLE001
         humming_info["import_error"] = str(exc)
 
+    # Empirical HBM bandwidth and BF16 GEMM TFLOP/s probe on live GPU
+    n_bytes = 512 * 1024 * 1024
+    src_t = torch.empty(n_bytes // 4, dtype=torch.float32, device=dev)
+    dst_t = torch.empty_like(src_t)
+    for _ in range(5):
+        dst_t.copy_(src_t)
+    torch.cuda.synchronize(dev)
+    t_bw = time.perf_counter()
+    for _ in range(30):
+        dst_t.copy_(src_t)
+    torch.cuda.synchronize(dev)
+    empirical_bw_gbs = round((2 * n_bytes) / ((time.perf_counter() - t_bw) / 30.0) / 1e9, 1)
+    del src_t, dst_t
+
+    empirical_bf16_tflops: dict[str, float] = {}
+    for mat_n in (4096, 8192):
+        a = torch.randn((mat_n, mat_n), dtype=torch.bfloat16, device=dev)
+        b = torch.randn((mat_n, mat_n), dtype=torch.bfloat16, device=dev)
+        for _ in range(5):
+            _ = a @ b
+        torch.cuda.synchronize(dev)
+        iters = 20 if mat_n == 4096 else 10
+        t_gm = time.perf_counter()
+        for _ in range(iters):
+            _ = a @ b
+        torch.cuda.synchronize(dev)
+        empirical_bf16_tflops[str(mat_n)] = round((2 * (mat_n ** 3)) / ((time.perf_counter() - t_gm) / iters) / 1e12, 1)
+        del a, b
+    torch.cuda.empty_cache()
+
     receipt = {
         "step": "env_audit",
         "utc": utc_now(),
@@ -263,6 +320,8 @@ def step_env_audit(out_dir: Path) -> dict[str, Any]:
         "total_memory_gb": round(props.total_memory / 1e9, 3),
         "compute_capability": f"{props.major}.{props.minor}",
         "multi_processor_count": props.multi_processor_count,
+        "empirical_hbm_gbs": empirical_bw_gbs,
+        "empirical_bf16_tflops": empirical_bf16_tflops,
         "torch_version": str(torch.__version__),
         "cuda_version": str(torch.version.cuda),
         "humming": humming_info,
@@ -318,10 +377,12 @@ def _make_llm(
     sig = inspect.signature(LLM.__init__)
     if "tokenizer_mode" in sig.parameters:
         kwargs["tokenizer_mode"] = "auto"
-    if "limit_mm_per_prompt" in sig.parameters:
+    if "language_model_only" in sig.parameters:
+        kwargs["language_model_only"] = True
+    elif "limit_mm_per_prompt" in sig.parameters:
         kwargs["limit_mm_per_prompt"] = {"image": 0, "video": 0}
 
-    for _ in range(3):
+    for _ in range(4):
         try:
             return LLM(**kwargs)
         except Exception as exc:  # noqa: BLE001
@@ -329,6 +390,9 @@ def _make_llm(
             changed = False
             if "inkling" in msg.lower() and kwargs.get("tokenizer_mode") == "auto":
                 kwargs["tokenizer_mode"] = "inkling"
+                changed = True
+            elif "language_model_only" in msg and "language_model_only" in kwargs:
+                kwargs.pop("language_model_only", None)
                 changed = True
             elif "limit_mm_per_prompt" in msg and "limit_mm_per_prompt" in kwargs:
                 kwargs.pop("limit_mm_per_prompt", None)
@@ -458,7 +522,11 @@ def worker_memory_audit_one(out_dir: Path, model_id: str, tag: str, passes: int,
         "analytical_conv_state": TML_VARLOOP_CONFIG.logical_conv_state_bytes(passes, 2),
     }
     try:
-        llm = _make_llm(model_id, max_model_len=32768, gpu_memory_utilization=0.88, hf_overrides=ov)
+        total_gb = torch.cuda.get_device_properties(0).total_memory / 1e9
+        max_len = 32768 if total_gb >= 35.0 else 4096
+        util = 0.88 if total_gb >= 35.0 else 0.94
+        llm = _make_llm(model_id, max_model_len=max_len, gpu_memory_utilization=util, hf_overrides=ov,
+                        max_num_seqs=32 if total_gb >= 35.0 else 4)
         rec["load_time_s"] = round(time.time() - t0, 2)
         rec["torch_memory_allocated_gb"] = round(torch.cuda.memory_allocated() / 1e9, 3)
         rec["torch_memory_reserved_gb"] = round(torch.cuda.memory_reserved() / 1e9, 3)
@@ -520,7 +588,7 @@ def step_memory_audit(out_dir: Path) -> dict[str, Any]:
         tag = f"{'inkling' if model_id == INKLING_MODEL else 'varloop'}_p{passes}_share{int(share)}"
         log(f"memory_audit: loading {model_id} P={passes} share_cache={share}")
         rc, out, err = run_cmd(
-            [sys.executable, __file__, "--out-dir", str(out_dir), "--worker", "memory_one",
+            [worker_python(), __file__, "--out-dir", str(out_dir), "--worker", "memory_one",
              "--model-id", model_id, "--tag", tag,
              "--passes", str(passes), "--share-cache", str(int(share))],
             timeout=900,
@@ -633,7 +701,7 @@ def step_chunk_invariance(out_dir: Path) -> dict[str, Any]:
         for cs in chunk_sizes:
             log(f"chunk_invariance: share_cache={share} chunk_size={cs}")
             run_cmd(
-                [sys.executable, __file__, "--out-dir", str(out_dir), "--worker", "chunk_one",
+                [worker_python(), __file__, "--out-dir", str(out_dir), "--worker", "chunk_one",
                  "--share-cache", str(int(share)), "--chunk-size", str(cs)],
                 timeout=600,
             )
@@ -727,7 +795,7 @@ def step_d_veto(out_dir: Path) -> dict[str, Any]:
     runs: dict[str, Any] = {}
     for tag, mid, passes, dk in jobs:
         log(f"d_veto bench: {tag}")
-        cmd = [sys.executable, __file__, "--out-dir", str(out_dir), "--worker", "serving_bench",
+        cmd = [worker_python(), __file__, "--out-dir", str(out_dir), "--worker", "serving_bench",
                "--tag", tag, "--model-id", mid]
         if passes is not None:
             cmd += ["--passes", str(passes)]
@@ -906,7 +974,7 @@ def step_varloop_pilot(out_dir: Path) -> dict[str, Any]:
     for p in (1, 2, 3, 4, 5):
         log(f"varloop_pilot: running paired 28-item suite at P={p}")
         run_cmd(
-            [sys.executable, __file__, "--out-dir", str(out_dir), "--worker", "pilot_pass", "--passes", str(p)],
+            [worker_python(), __file__, "--out-dir", str(out_dir), "--worker", "pilot_pass", "--passes", str(p)],
             timeout=900,
         )
         by_pass[f"P{p}"] = read_json(out_dir / f"varloop_pilot_p{p}.json", {"status": "missing"})
@@ -1049,7 +1117,7 @@ def worker_controller_probe(out_dir: Path) -> None:
 def step_controller_probe(out_dir: Path) -> dict[str, Any]:
     log("controller_probe: hooking live Inkling2MessageController modules at P=4")
     run_cmd(
-        [sys.executable, __file__, "--out-dir", str(out_dir), "--worker", "controller_probe"],
+        [worker_python(), __file__, "--out-dir", str(out_dir), "--worker", "controller_probe"],
         timeout=900,
     )
     return read_json(out_dir / "controller_probe.json", {"status": "missing"})
@@ -1122,7 +1190,7 @@ def main(argv: list[str] | None = None) -> None:
             if s == "setup":
                 step_setup(out_dir)
             elif s == "env_audit":
-                rc, out, err = run_cmd([sys.executable, __file__, "--out-dir", str(out_dir), "--worker", "env_audit"], timeout=300)
+                rc, out, err = run_cmd([worker_python(), __file__, "--out-dir", str(out_dir), "--worker", "env_audit"], timeout=300)
                 if out.strip():
                     log(out.strip()[-500:])
                 if rc != 0:
