@@ -92,7 +92,7 @@ def generate_stage0_charts(stage0_dir: Path, out_dir: Path) -> list[Path]:
     return written
 
 
-def generate_stage1_charts(stage1_dir: Path, out_dir: Path) -> list[Path]:
+def generate_stage1_charts(stage1_dir: Path, stage0_dir: Path, out_dir: Path) -> list[Path]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -103,6 +103,46 @@ def generate_stage1_charts(stage1_dir: Path, out_dir: Path) -> list[Path]:
     if not master:
         return written
 
+    # 1A: Untruncated P1..P5 curve (with Stage 0 1536-tok overlay when available)
+    untrunc = master.get("untruncated_pilot") or {}
+    valid_p = [p for p in (1, 2, 3, 4, 5) if untrunc.get(f"P{p}", {}).get("status") == "ok"]
+    if valid_p:
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.8))
+        tot = [100.0 * (untrunc[f"P{p}"]["total_acc"] or 0.0) for p in valid_p]
+        cod = [100.0 * (untrunc[f"P{p}"]["coding_acc"] or 0.0) for p in valid_p]
+        rea = [100.0 * (untrunc[f"P{p}"]["reasoning_acc"] or 0.0) for p in valid_p]
+        ax1.plot(valid_p, tot, marker="o", lw=2.5, color="#0b3d7a", label="Overall untruncated (max 3072 tok)")
+        ax1.plot(valid_p, cod, marker="s", lw=1.9, ls="--", color="#257de0", label="Coding (12)")
+        ax1.plot(valid_p, rea, marker="^", lw=1.9, ls=":", color="#f47230", label="Reasoning (8)")
+        s0_pilot = _read(stage0_dir / "varloop_pilot.json")
+        if s0_pilot and s0_pilot.get("by_pass_summary"):
+            s0_tot = [100.0 * (s0_pilot["by_pass_summary"].get(f"P{p}", {}).get("total_acc") or 0.0) for p in valid_p]
+            ax1.plot(valid_p, s0_tot, marker="x", lw=1.4, ls="-.", color="#999999", label="Stage 0 capped (max 1536 tok)")
+        ax1.set_xticks(valid_p)
+        ax1.set_xticklabels([f"P{p}" for p in valid_p])
+        ax1.set_ylim(0, 105)
+        ax1.set_ylabel("Accuracy (%)")
+        ax1.set_title("A. Untruncated accuracy across recurrent passes")
+        ax1.grid(axis="y", color="#e6e6e6")
+        ax1.spines[["top", "right"]].set_visible(False)
+        ax1.legend(frameon=False, fontsize=8.5)
+
+        toks = [untrunc[f"P{p}"].get("mean_output_tokens") or 0.0 for p in valid_p]
+        ax2.bar([f"P{p}" for p in valid_p], toks, color="#257de0", width=0.55)
+        for idx, val in enumerate(toks):
+            ax2.text(idx, val + max(toks) * 0.02, f"{val:.0f}", ha="center", va="bottom", fontsize=8.5)
+        ax2.set_ylabel("Mean output tokens per item")
+        ax2.set_title("B. Reasoning + response length by pass count")
+        ax2.grid(axis="y", color="#e6e6e6")
+        ax2.spines[["top", "right"]].set_visible(False)
+
+        fig.tight_layout()
+        p_out = out_dir / "stage1_untruncated_sawtooth.png"
+        fig.savefig(p_out, dpi=200)
+        plt.close(fig)
+        written.append(p_out)
+
+    # 1B: Causal gate-vs-payload decomposition
     causal = [r for r in master.get("causal_runs", []) if r.get("status") == "ok" and r.get("arm_summary")]
     if causal:
         ref = causal[0]["arm_summary"]
@@ -116,10 +156,12 @@ def generate_stage1_charts(stage1_dir: Path, out_dir: Path) -> list[Path]:
         ]
         present = [(k, lbl) for k, lbl in arm_keys if k in ref]
         if present:
-            fig, ax = plt.subplots(1, 1, figsize=(10.0, 4.8))
+            fig, ax = plt.subplots(1, 1, figsize=(10.4, 4.8))
             vals = [ref[k]["mean_abs_delta_target_lp"] for k, _ in present]
             colors = ["#888888" if k == "identity" else ("#257de0" if "replay" in k else "#f47230") for k, _ in present]
             ax.bar([lbl for _, lbl in present], vals, color=colors, width=0.58)
+            for idx, v in enumerate(vals):
+                ax.text(idx, v + max(vals, default=0.1) * 0.02, f"{v:.3f}", ha="center", va="bottom", fontsize=8.5)
             null_vals = [ref[f"norm_matched_random_s{i}"]["mean_abs_delta_target_lp"] for i in range(5) if f"norm_matched_random_s{i}" in ref]
             if null_vals:
                 ax.axhline(max(null_vals), color="#c0392b", ls="--", lw=1.6, label=f"Norm-matched random null ceiling ({max(null_vals):.3f})")
@@ -133,16 +175,117 @@ def generate_stage1_charts(stage1_dir: Path, out_dir: Path) -> list[Path]:
             fig.savefig(p_out, dpi=200)
             plt.close(fig)
             written.append(p_out)
+
+    # 1C: Matched-capacity 0.11% controller-only vs. readout-only post-training
+    pt_runs = [r for r in master.get("posttrain_runs", []) if r.get("status") == "ok"]
+    if pt_runs:
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.6))
+        arm_names = [r["arm"].replace("_", "\n") for r in pt_runs]
+        tr_gains = [r.get("train_lp_gain") or 0.0 for r in pt_runs]
+        va_gains = [r.get("val_lp_gain") or 0.0 for r in pt_runs]
+        xs = list(range(len(pt_runs)))
+        w = 0.34
+        ax1.bar([x - w / 2 for x in xs], tr_gains, width=w, color="#0b3d7a", label="Train target log-prob gain")
+        ax1.bar([x + w / 2 for x in xs], va_gains, width=w, color="#257de0", label="Validation target log-prob gain")
+        ax1.axhline(0.0, color="#666666", lw=0.9)
+        ax1.set_xticks(xs)
+        ax1.set_xticklabels(arm_names)
+        ax1.set_ylabel("Delta mean target log-probability")
+        ax1.set_title("A. Matched-capacity (28.31M / 0.11%) post-training gains")
+        ax1.grid(axis="y", color="#e6e6e6")
+        ax1.spines[["top", "right"]].set_visible(False)
+        ax1.legend(frameon=False, fontsize=8.5)
+
+        for r in pt_runs:
+            full_r = _read(stage1_dir / f"posttrain_{r['arm']}.json") or {}
+            hist = full_r.get("history") or []
+            if hist:
+                steps = [h["step"] for h in hist]
+                lps = [h["train_lp"] for h in hist]
+                ax2.plot(steps, lps, marker="o", lw=2.0, label=r["arm"])
+        ax2.set_xlabel("Antithetic ES optimization step")
+        ax2.set_ylabel("Train mean target log-probability")
+        ax2.set_title("B. Optimization trajectory across steps")
+        ax2.grid(axis="y", color="#e6e6e6")
+        ax2.spines[["top", "right"]].set_visible(False)
+        ax2.legend(frameon=False, fontsize=8.5)
+
+        fig.tight_layout()
+        p_out = out_dir / "stage1_posttrain_showdown.png"
+        fig.savefig(p_out, dpi=200)
+        plt.close(fig)
+        written.append(p_out)
     return written
 
 
-def generate_stage2_3_charts(stage2_dir: Path, stage3_dir: Path, out_dir: Path) -> list[Path]:
+def generate_stage2_3_charts(stage2_dir: Path, stage3_dir: Path, alloc_dir: Path, out_dir: Path) -> list[Path]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     written: list[Path] = []
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Stage 2: Allocator root cause & serving economics
+    s2 = _read(stage2_dir / "stage2_master.json")
+    alloc = _read(alloc_dir / "allocator_root_cause.json")
+    if s2 and s2.get("arms"):
+        ok_arms = [(a, r) for a, r in s2["arms"].items() if r.get("status") == "ok" and r.get("serving")]
+        if ok_arms:
+            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0))
+            labels = [a.replace("_", "\n") for a, _ in ok_arms]
+            b1 = [r["serving"].get("interactive_b1", {}).get("output_tok_s", 0.0) for _, r in ok_arms]
+            b32 = [r["serving"].get("saturated_b32", {}).get("output_tok_s", 0.0) for _, r in ok_arms]
+            xs = list(range(len(ok_arms)))
+            w = 0.36
+            ax1.bar([x - w / 2 for x in xs], b1, width=w, color="#0b3d7a", label="Interactive B=1")
+            ax1.bar([x + w / 2 for x in xs], b32, width=w, color="#257de0", label="Batched B=32")
+            ax1.set_xticks(xs)
+            ax1.set_xticklabels(labels, fontsize=8)
+            ax1.set_ylabel("Output tokens / second")
+            ax1.set_title("A. Study 2 serving throughput by configuration")
+            ax1.grid(axis="y", color="#e6e6e6")
+            ax1.spines[["top", "right"]].set_visible(False)
+            ax1.legend(frameon=False, fontsize=8.5)
+
+            conc = [
+                (r.get("vllm_log_metrics") or {}).get("reported_max_concurrency_x") or 0.0
+                for _, r in ok_arms
+            ]
+            ax2.bar(labels, conc, color="#f47230", width=0.55)
+            for idx, v in enumerate(conc):
+                ax2.text(idx, v + max(conc, default=1.0) * 0.02, f"{v:.2f}x", ha="center", va="bottom", fontsize=8.5)
+            ax2.set_xticklabels(labels, fontsize=8)
+            ax2.set_ylabel("Reported max concurrency @ 32K tokens (x)")
+            ax2.set_title("B. Scheduler 32K admission concurrency by arm")
+            ax2.grid(axis="y", color="#e6e6e6")
+            ax2.spines[["top", "right"]].set_visible(False)
+
+            fig.tight_layout()
+            p_out = out_dir / "stage2_serving_economics.png"
+            fig.savefig(p_out, dpi=200)
+            plt.close(fig)
+            written.append(p_out)
+
+    if alloc and alloc.get("configs"):
+        ok_cfg = [c for c in alloc["configs"] if c.get("status") == "ok" and (c.get("vllm_log_metrics") or {}).get("reported_max_concurrency_x")]
+        if ok_cfg:
+            fig, ax = plt.subplots(1, 1, figsize=(10.5, 4.8))
+            lbls = [c["tag"].replace("_", "\n") for c in ok_cfg]
+            vals = [c["vllm_log_metrics"]["reported_max_concurrency_x"] for c in ok_cfg]
+            ax.bar(lbls, vals, color="#257de0", width=0.56)
+            for idx, v in enumerate(vals):
+                ax.text(idx, v + max(vals) * 0.02, f"{v:.2f}x", ha="center", va="bottom", fontsize=8.5)
+            ax.set_ylabel("Reported max 32K concurrency (x)")
+            ax.set_title("Hybrid KV + conv_state allocator concurrency across block sizes, FP8 KV, and cache modes")
+            ax.grid(axis="y", color="#e6e6e6")
+            ax.spines[["top", "right"]].set_visible(False)
+            fig.tight_layout()
+            p_out = out_dir / "stage2_allocator_probe.png"
+            fig.savefig(p_out, dpi=200)
+            plt.close(fig)
+            written.append(p_out)
+
     s3 = _read(stage3_dir / "stage3_master.json")
     if s3 and s3.get("results"):
         ok_rows = [(tag, r) for tag, r in s3["results"].items() if r.get("status") == "ok" and r.get("usd_per_successful_task") is not None]
@@ -153,13 +296,17 @@ def generate_stage2_3_charts(stage2_dir: Path, stage3_dir: Path, out_dir: Path) 
             costs = [1000.0 * (r["usd_per_successful_task"] or 0.0) for _, r in ok_rows]  # millidollars / task
             colors = ["#f47230" if "qwen" in t else "#257de0" for t, _ in ok_rows]
             ax1.bar(labels, accs, color=colors, width=0.58)
-            ax1.set_ylim(0, 105)
+            for idx, v in enumerate(accs):
+                ax1.text(idx, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=8)
+            ax1.set_ylim(0, 108)
             ax1.set_ylabel("Held-out accuracy (%)")
             ax1.set_title("A. Held-out accuracy (coding + reasoning + safety + long-context)")
             ax1.grid(axis="y", color="#e6e6e6")
             ax1.spines[["top", "right"]].set_visible(False)
 
             ax2.bar(labels, costs, color=colors, width=0.58)
+            for idx, v in enumerate(costs):
+                ax2.text(idx, v + max(costs) * 0.02, f"${v:.2f}m", ha="center", va="bottom", fontsize=8)
             ax2.set_ylabel("Cost per successful task (USD x 1e-3)")
             ax2.set_title("B. Economic cost per successful task (lower is better)")
             ax2.grid(axis="y", color="#e6e6e6")
@@ -179,10 +326,18 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     rdir = Path(args.results_dir)
     figs = rdir / "figures"
+    s0_dir = rdir / "stage0"
+    # Support both separate stage dirs and single-session stages_1_2_3/ layout
+    s1_dir = rdir / "stages_1_2_3" / "stage1" if (rdir / "stages_1_2_3" / "stage1" / "stage1_master.json").exists() else rdir / "stage1"
+    s23_root = rdir / "stages_1_2_3" / "stage2_3"
+    s2_dir = s23_root / "stage2" if (s23_root / "stage2" / "stage2_master.json").exists() else rdir / "stage2"
+    s3_dir = s23_root / "stage3" if (s23_root / "stage3" / "stage3_master.json").exists() else rdir / "stage3"
+    alloc_dir = s23_root if (s23_root / "allocator_root_cause.json").exists() else rdir / "stage2"
+
     written = []
-    written.extend(generate_stage0_charts(rdir / "stage0", figs))
-    written.extend(generate_stage1_charts(rdir / "stage1", figs))
-    written.extend(generate_stage2_3_charts(rdir / "stage2", rdir / "stage3", figs))
+    written.extend(generate_stage0_charts(s0_dir, figs))
+    written.extend(generate_stage1_charts(s1_dir, s0_dir, figs))
+    written.extend(generate_stage2_3_charts(s2_dir, s3_dir, alloc_dir, figs))
     print(json.dumps({"generated_figures": [str(p) for p in written]}, indent=2))
 
 
