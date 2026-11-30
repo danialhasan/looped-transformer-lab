@@ -10,6 +10,14 @@ Updated empirically as each stage completes on real silicon.
 5. **Cold Instrument Audits catch oracle bugs before GPU spend:** Local CPU audits caught 3 manual arithmetic errors in reasoning answers and 2 edge-case counts in coding fixtures before burning 0.01 CU.
 
 ## Dead-End Anti-Patterns (Never Repeat)
-- Never use bare blocking `colab exec --timeout 1800` for >10 minute GPU runs (Jupyter websockets drop silently); always use chunked exec or detached `nohup` polling (`DetachedColabSession`).
+- Never use bare blocking `colab exec --timeout 1800` for >10 minute GPU runs (Jupyter websockets drop silently); always use chunked exec or detached `nohup` polling (`DetachedColabSession`) reading both live `nvidia-smi` GPU utilization and log byte growth.
+- Never install `--torch-backend=auto` on Colab Blackwell `G4` (driver 580.82 / CUDA 13.0): it pulls `torch+cu132`, triggering `cudaErrorUnsupportedPtxVersion`; always pin `torch==2.14.0+cu130` and pass `language_model_only=True` for multimodal VLMs (`Inkling-2-Mini`, `Qwen3.5-35B-A3B-FP8`) when running text-only evaluations.
+- Never compare first-run Triton JIT warmup latencies against warm steady-state batches: always run multi-shape warmup passes (`B=1, 8, 32`) before timing throughput.
+- Never implement an approximate re-computation of a production fused kernel inside a causal hook: call vLLM's live `pair_rms_norm` and `blend_rms_norm` directly so the `identity` cold audit passes at `0.0` tensor error.
 - Never treat differences between `TML-d24-varloop-research` and `Inkling-2-Mini` as a controlled post-training ablation (their training differs beyond pass count).
 - Never accept positive curvature `(A3 + A5)/2 - A4 > 0` alone as proof of a Pass-4 local minimum; require BOTH arms `A3 - A4 > delta` AND `A5 - A4 > delta`.
+
+## Live Silicon Discoveries Locked Into Methodology
+- **`Inkling2` native FP8 KV is SM120-gated:** Verified in `vllm/models/inkling2/nvidia/attention.py` (`current_platform.is_device_capability_family(120)` unlocks `float16`, `fp8`, `fp8_e4m3`).
+- **`InklingConvState` page-table bloat formula:** `48` unshared short-conv layers register as `6` sliding-window groups with `block_size=4` and power-of-2 padded `head_size=2048` (`+45.5%` over raw `1408`). Unified against `block_size=16` attention groups, each 16-token step reserves `6*4 + 5 + 1 = 30` blocks (`80%` `conv_state`), collapsing 32K admission concurrency to `2.08x` on `64.08 GiB` Blackwell `G4`.
+- **Truncation masquerades as depth oscillation:** `max_tokens=1536` clipped Inkling's `<think>` reasoning traces disproportionately on `P=2` and `P=4`; raising `max_tokens=3072` revealed smooth monotonic coding gains (`16.7% -> 58.3%`) alongside shorter outputs (`1,437 -> 1,048` tokens).

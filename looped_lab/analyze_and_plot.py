@@ -252,9 +252,10 @@ def generate_stage2_3_charts(stage2_dir: Path, stage3_dir: Path, alloc_dir: Path
                 (r.get("vllm_log_metrics") or {}).get("reported_max_concurrency_x") or 0.0
                 for _, r in ok_arms
             ]
-            ax2.bar(labels, conc, color="#f47230", width=0.55)
+            ax2.bar(xs, conc, color="#f47230", width=0.55)
             for idx, v in enumerate(conc):
                 ax2.text(idx, v + max(conc, default=1.0) * 0.02, f"{v:.2f}x", ha="center", va="bottom", fontsize=8.5)
+            ax2.set_xticks(xs)
             ax2.set_xticklabels(labels, fontsize=8)
             ax2.set_ylabel("Reported max concurrency @ 32K tokens (x)")
             ax2.set_title("B. Scheduler 32K admission concurrency by arm")
@@ -320,6 +321,197 @@ def generate_stage2_3_charts(stage2_dir: Path, stage3_dir: Path, alloc_dir: Path
     return written
 
 
+def generate_stage4_charts(stage4_dir: Path, stage3_dir: Path, out_dir: Path) -> list[Path]:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    written: list[Path] = []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    m4 = _read(stage4_dir / "stage4_master.json")
+    if not m4:
+        return written
+
+    # 4A: Bit-exact causal gate-vs-payload decomposition (Panel A: P4 all arms, Panel B: layer & stream localization)
+    exact_runs = [r for r in m4.get("exact_causal", []) if r.get("status") == "ok" and r.get("arm_summary")]
+    if exact_runs:
+        by_key = {(r["passes"], r["group"]): r for r in exact_runs}
+        p4_all = by_key.get((4, "all"), exact_runs[0])
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
+        arm_keys = [
+            ("identity", "Identity\n(Cold Audit)"),
+            ("replay_both", "Replay\nBoth Gates"),
+            ("replay_gain_only", "Gain\nOnly"),
+            ("replay_forget_only", "Forget\nOnly"),
+            ("replace_message", "2304-d\nPayload"),
+            ("reciprocal_deep_to_prev", "Reciprocal\nP4 -> P3"),
+        ]
+        ref = p4_all["arm_summary"]
+        present = [(k, lbl) for k, lbl in arm_keys if k in ref]
+        vals = [ref[k]["mean_abs_delta_target_lp"] for k, _ in present]
+        colors = ["#888888" if k == "identity" else ("#0b3d7a" if k == "replay_both" else ("#257de0" if "replay" in k else "#f47230")) for k, _ in present]
+        xs = list(range(len(present)))
+        ax1.bar(xs, vals, color=colors, width=0.58)
+        for idx, v in enumerate(vals):
+            ax1.text(idx, v + max(vals, default=0.1) * 0.02, f"{v:.3f}", ha="center", va="bottom", fontsize=8.5)
+        null_max = p4_all.get("null_control_max_abs_delta") or 0.0
+        ax1.axhline(null_max, color="#c0392b", ls="--", lw=1.6, label=f"5-seed random null max ({null_max:.3f})")
+        ax1.legend(frameon=False, fontsize=8.5)
+        ax1.set_xticks(xs)
+        ax1.set_xticklabels([lbl for _, lbl in present], fontsize=8.5)
+        ax1.set_ylabel("Mean |delta target log-probability|")
+        ax1.set_title("A. Bit-exact P=4 causal patch (identity error = 0.000)")
+        ax1.grid(axis="y", color="#e6e6e6")
+        ax1.spines[["top", "right"]].set_visible(False)
+
+        loc_order = [
+            ((4, "all"), "All Core\n(L6-17)"),
+            ((4, "early_core"), "Early Core\n(L6-11)"),
+            ((4, "late_core"), "Late Core\n(L12-17)"),
+            ((4, "attn"), "Attn/K/V\nStreams"),
+            ((4, "mlp"), "MLP\nStream"),
+        ]
+        loc_rows = [(lbl, by_key[k]) for k, lbl in loc_order if k in by_key]
+        if loc_rows:
+            lxs = list(range(len(loc_rows)))
+            w = 0.27
+            g_vals = [r["arm_summary"]["replay_both"]["mean_abs_delta_target_lp"] for _, r in loc_rows]
+            p_vals = [r["arm_summary"]["replace_message"]["mean_abs_delta_target_lp"] for _, r in loc_rows]
+            n_vals = [r["null_control_max_abs_delta"] for _, r in loc_rows]
+            ax2.bar([x - w for x in lxs], g_vals, width=w, color="#0b3d7a", label="Replay gates only")
+            ax2.bar(lxs, p_vals, width=w, color="#f47230", label="Replace 2304-d payload")
+            ax2.bar([x + w for x in lxs], n_vals, width=w, color="#c0392b", alpha=0.75, label="5-seed random null max")
+            ax2.set_xticks(lxs)
+            ax2.set_xticklabels([lbl for lbl, _ in loc_rows], fontsize=8.5)
+            ax2.set_ylabel("Mean |delta target log-probability|")
+            ax2.set_title("B. Causal localization: Late core (L12-17) & Attention")
+            ax2.grid(axis="y", color="#e6e6e6")
+            ax2.spines[["top", "right"]].set_visible(False)
+            ax2.legend(frameon=False, fontsize=8.5)
+        fig.tight_layout()
+        p_out = out_dir / "stage4_exact_causal.png"
+        fig.savefig(p_out, dpi=200)
+        plt.close(fig)
+        written.append(p_out)
+
+    # 4B: Clean 3-seed pure-BF16 matched-capacity post-training showdown
+    pt4 = [r for r in m4.get("clean_posttrain", []) if r.get("status") == "ok"]
+    if pt4:
+        ctrl = [r for r in pt4 if r["arm"] == "controller_bf16"]
+        read = [r for r in pt4 if r["arm"] == "readout_bf16_pure"]
+        if ctrl and read:
+            import statistics
+            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.6))
+            xs = [0, 1]
+            labels = ["0.11% Loop Controllers\n(28.31M BF16)", "0.11% Coda Readout\n(28.31M pure BF16)"]
+            tr_means = [statistics.mean(r["train_lp_gain"] for r in ctrl), statistics.mean(r["train_lp_gain"] for r in read)]
+            ho_means = [statistics.mean(r["heldout_lp_gain"] for r in ctrl), statistics.mean(r["heldout_lp_gain"] for r in read)]
+            ax1.bar(xs, tr_means, color=["#0b3d7a", "#f47230"], width=0.48)
+            for idx, group in enumerate((ctrl, read)):
+                for r in group:
+                    ax1.scatter([idx], [r["train_lp_gain"]], color="#111111", zorder=5, s=28)
+            ax1.axhline(0.0, color="#666666", lw=0.9)
+            ax1.set_xticks(xs)
+            ax1.set_xticklabels(labels, fontsize=9)
+            ax1.set_ylabel("Mean train target log-prob gain (3 seeds)")
+            ax1.set_title("A. Optimization gain (matched 28.31M pure BF16)")
+            ax1.grid(axis="y", color="#e6e6e6")
+            ax1.spines[["top", "right"]].set_visible(False)
+
+            ax2.bar(xs, ho_means, color=["#0b3d7a", "#f47230"], width=0.48)
+            for idx, group in enumerate((ctrl, read)):
+                for r in group:
+                    ax2.scatter([idx], [r["heldout_lp_gain"]], color="#111111", zorder=5, s=28)
+            ax2.axhline(0.0, color="#666666", lw=0.9)
+            ax2.set_xticks(xs)
+            ax2.set_xticklabels(labels, fontsize=9)
+            ax2.set_ylabel("Mean held-out target log-prob gain (3 seeds)")
+            ax2.set_title("B. Strictly held-out generalization (3/3 vs. 1/3 positive)")
+            ax2.grid(axis="y", color="#e6e6e6")
+            ax2.spines[["top", "right"]].set_visible(False)
+            fig.tight_layout()
+            p_out = out_dir / "stage4_posttrain_3seed.png"
+            fig.savefig(p_out, dpi=200)
+            plt.close(fig)
+            written.append(p_out)
+
+    # 4C: Exact vLLM Planner 32K Reservation Decomposition (isolating 13.28 GiB conv_state over-reservation!)
+    import re
+    topo_specs = [
+        ("unshared_auto", "Unshared\n(48 attn + 48 conv)"),
+        ("selective_global_only_auto", "Share Global\n(44 attn + 48 conv)"),
+        ("selective_sw_only_auto", "Share SWA\n(28 attn + 48 conv)"),
+        ("all_shared_auto", "Share All KV\n(24 attn + 48 conv)"),
+    ]
+    topo_gibs = []
+    for fname, lbl in topo_specs:
+        d = _read(stage4_dir / f"selective_kv_{fname}.json") or {}
+        m = re.search(r"\(([0-9.]+)\s+GiB KV cache is needed", d.get("error") or "")
+        if m:
+            topo_gibs.append((lbl, float(m.group(1)), "#257de0"))
+    qwen = m4.get("qwen_comparator") or {}
+    if topo_gibs:
+        topo_gibs.append(("Analytical\nLive KV+Conv", 1.159, "#1b9e77"))
+        if qwen.get("status") == "ok" and (qwen.get("vllm_log_metrics") or {}).get("reported_max_concurrency_x"):
+            q_gib = qwen["vllm_log_metrics"]["available_kv_cache_gib"] / qwen["vllm_log_metrics"]["reported_max_concurrency_x"]
+            topo_gibs.append(("Qwen3.5-35B-A3B\n(GDN, same A100)", round(q_gib, 2), "#f47230"))
+        fig, ax = plt.subplots(1, 1, figsize=(11.2, 4.8))
+        xs = list(range(len(topo_gibs)))
+        ax.bar(xs, [v for _, v, _ in topo_gibs], color=[c for _, _, c in topo_gibs], width=0.56)
+        for idx, (_, v, _) in enumerate(topo_gibs):
+            ax.text(idx, v + 0.35, f"{v:.2f} GiB", ha="center", va="bottom", fontsize=8.8)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([lbl for lbl, _, _ in topo_gibs], fontsize=8.5)
+        ax.set_ylabel("vLLM KV reservation per 32K request (GiB)")
+        ax.set_title("Hybrid allocator isolation: 13.28 GiB conv_state over-reservation blocks all attention-KV sharing")
+        ax.set_ylim(0, 17.8)
+        ax.grid(axis="y", color="#e6e6e6")
+        ax.spines[["top", "right"]].set_visible(False)
+        fig.tight_layout()
+        p_out = out_dir / "stage4_allocator_isolation.png"
+        fig.savefig(p_out, dpi=200)
+        plt.close(fig)
+        written.append(p_out)
+
+    # 4D: Combined Stage 3 + Qwen3.5 comparator frontier if Qwen succeeded
+    s3 = _read(stage3_dir / "stage3_master.json")
+    if qwen.get("status") == "ok" and s3 and s3.get("results"):
+        rows = [(t, r) for t, r in s3["results"].items() if r.get("status") == "ok" and r.get("usd_per_successful_task") is not None]
+        rows.append(("qwen35_35b_a3b_int4", qwen))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.0))
+        xs = list(range(len(rows)))
+        labels = [t.replace("_", "\n") for t, _ in rows]
+        accs = [100.0 * (r["total_acc"] or 0.0) for _, r in rows]
+        costs = [1000.0 * (r["usd_per_successful_task"] or 0.0) for _, r in rows]
+        colors = ["#f47230" if "qwen" in t else "#257de0" for t, _ in rows]
+        ax1.bar(xs, accs, color=colors, width=0.58)
+        for idx, v in enumerate(accs):
+            ax1.text(idx, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=8)
+        ax1.set_xticks(xs)
+        ax1.set_xticklabels(labels, fontsize=8)
+        ax1.set_ylim(0, 108)
+        ax1.set_ylabel("Held-out accuracy (%)")
+        ax1.set_title("A. Held-out accuracy (N=26): Looped Inkling-2 vs. Qwen3.5-35B-A3B")
+        ax1.grid(axis="y", color="#e6e6e6")
+        ax1.spines[["top", "right"]].set_visible(False)
+
+        ax2.bar(xs, costs, color=colors, width=0.58)
+        for idx, v in enumerate(costs):
+            ax2.text(idx, v + max(costs) * 0.02, f"${v:.2f}m", ha="center", va="bottom", fontsize=8)
+        ax2.set_xticks(xs)
+        ax2.set_xticklabels(labels, fontsize=8)
+        ax2.set_ylabel("Cost per successful task (USD x 1e-3)")
+        ax2.set_title("B. Economic cost per successful task (lower is better)")
+        ax2.grid(axis="y", color="#e6e6e6")
+        ax2.spines[["top", "right"]].set_visible(False)
+        fig.tight_layout()
+        p_out = out_dir / "stage3_cost_quality_frontier.png"
+        fig.savefig(p_out, dpi=200)
+        plt.close(fig)
+        written.append(p_out)
+    return written
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", default=str(RESULTS))
@@ -333,11 +525,13 @@ def main(argv: list[str] | None = None) -> None:
     s2_dir = s23_root / "stage2" if (s23_root / "stage2" / "stage2_master.json").exists() else rdir / "stage2"
     s3_dir = s23_root / "stage3" if (s23_root / "stage3" / "stage3_master.json").exists() else rdir / "stage3"
     alloc_dir = s23_root if (s23_root / "allocator_root_cause.json").exists() else rdir / "stage2"
+    s4_dir = rdir / "stage4"
 
     written = []
     written.extend(generate_stage0_charts(s0_dir, figs))
     written.extend(generate_stage1_charts(s1_dir, s0_dir, figs))
     written.extend(generate_stage2_3_charts(s2_dir, s3_dir, alloc_dir, figs))
+    written.extend(generate_stage4_charts(s4_dir, s3_dir, figs))
     print(json.dumps({"generated_figures": [str(p) for p in written]}, indent=2))
 
 

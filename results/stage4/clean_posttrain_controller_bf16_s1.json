@@ -1,0 +1,69 @@
+{
+  "worker": "clean_posttrain",
+  "arm": "controller_bf16",
+  "seed_idx": 1,
+  "steps": 20,
+  "utc": "2026-11-30T10:30:23+00:00",
+  "controller_budget_numel": 28311552,
+  "trainable_numel": 28311552,
+  "capacity_match_ratio": 1.0,
+  "trainable_param_names": [
+    "layer6.controller_down",
+    "layer6.controller_gain_forget",
+    "layer7.controller_down",
+    "layer7.controller_gain_forget",
+    "layer8.controller_down",
+    "layer8.controller_gain_forget",
+    "layer9.controller_down",
+    "layer9.controller_gain_forget",
+    "layer10.controller_down",
+    "layer10.controller_gain_forget",
+    "layer11.controller_down",
+    "layer11.controller_gain_forget",
+    "layer12.controller_down",
+    "layer12.controller_gain_forget",
+    "layer13.controller_down",
+    "layer13.controller_gain_forget",
+    "layer14.controller_down",
+    "layer14.controller_gain_forget",
+    "layer15.controller_down",
+    "layer15.controller_gain_forget",
+    "layer16.controller_down",
+    "layer16.controller_gain_forget",
+    "layer17.controller_down",
+    "layer17.controller_gain_forget"
+  ],
+  "before": {
+    "train": {
+      "mean_target_lp": -10.82678,
+      "top1_acc": 0.125
+    },
+    "val": {
+      "mean_target_lp": -3.80455,
+      "top1_acc": 0.625
+    },
+    "heldout": {
+      "mean_target_lp": -5.01536,
+      "top1_acc": 0.5
+    }
+  },
+  "after": {
+    "train": {
+      "mean_target_lp": -9.2556,
+      "top1_acc": 0.125
+    },
+    "val": {
+      "mean_target_lp": -3.90235,
+      "top1_acc": 0.625
+    },
+    "heldout": {
+      "mean_target_lp": -4.85503,
+      "top1_acc": 0.5
+    }
+  },
+  "train_lp_gain": 1.57118,
+  "val_lp_gain": -0.0978,
+  "heldout_lp_gain": 0.16033,
+  "heldout_acc_gain": 0.0,
+  "status": "ok"
+}

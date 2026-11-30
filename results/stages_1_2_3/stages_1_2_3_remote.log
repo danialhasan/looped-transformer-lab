@@ -1,0 +1,10 @@
+[stage0 07:27:13] live GPU verified: NVIDIA RTX PRO 6000 Blackwell Server Edition (102.0 GB)
+[stage0 07:27:13] creating Python 3.12 venv (/content/vllm-venv) and installing vLLM cu130 nightly with inkling2 support...
+[stage0 07:27:13] running: /usr/local/bin/uv pip install --python /content/vllm-venv/bin/python https://wheels.vllm.ai/8aceb9705f305981c03048e14afb458f2e94eb12/vllm-0.34.1rc1.dev348%2Bg8aceb9705-cp38-abi3-manylinux_2_28_x86_64.whl torch==2.14.0+cu130 --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
+[stage0 07:27:52] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 07:27:55] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 07:27:55] === ALL-IN-ONE: env_audit ===
+[stage0 07:28:04] === ALL-IN-ONE: launching Stage 1 ===
+[stage0 07:40:52] === ALL-IN-ONE: Stage 1 finished rc=0 (767.7s) ===
+[stage0 07:40:52] === ALL-IN-ONE: launching Stage 2 + Stage 3 ===
+[stage0 08:09:55] === ALL-IN-ONE: Stage 2+3 finished rc=0 (1743.2s) ===

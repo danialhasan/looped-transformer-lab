@@ -1,0 +1,479 @@
+{
+  "stage": "stage2",
+  "started_utc": "2026-11-30T07:47:01+00:00",
+  "arms": {
+    "varloop_bf16_baseline": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.08,
+        "gpu_kv_cache_tokens": 68220,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.08,
+        "model_loading_gib": 17.64
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.334,
+          "output_tok_s": 143.93,
+          "usd_per_1m_output_tokens": 5.7898
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 5.241,
+          "output_tok_s": 293.06,
+          "usd_per_1m_output_tokens": 2.8436
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 4.987,
+          "output_tok_s": 1231.89,
+          "usd_per_1m_output_tokens": 0.6765
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 3.602,
+          "output_tok_s": 71.08,
+          "usd_per_1m_output_tokens": 11.7243
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 18,
+        "total_acc": 0.75,
+        "longctx_acc": 1.0,
+        "wall_s": 40.676,
+        "gpu_s_per_successful_task": 2.26,
+        "usd_per_successful_task": 0.001883
+      }
+    },
+    "varloop_bf16_b64": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.08,
+        "gpu_kv_cache_tokens": 68183,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.08,
+        "model_loading_gib": 17.64
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.333,
+          "output_tok_s": 144.09,
+          "usd_per_1m_output_tokens": 5.7834
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 2.015,
+          "output_tok_s": 762.15,
+          "usd_per_1m_output_tokens": 1.0934
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.669,
+          "output_tok_s": 2301.6,
+          "usd_per_1m_output_tokens": 0.3621
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.726,
+          "output_tok_s": 148.28,
+          "usd_per_1m_output_tokens": 5.62
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 18,
+        "total_acc": 0.75,
+        "longctx_acc": 1.0,
+        "wall_s": 38.68,
+        "gpu_s_per_successful_task": 2.149,
+        "usd_per_successful_task": 0.001791
+      }
+    },
+    "varloop_fp8_kv": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.08,
+        "gpu_kv_cache_tokens": 75817,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.31,
+        "model_loading_gib": 17.64
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.331,
+          "output_tok_s": 144.23,
+          "usd_per_1m_output_tokens": 5.7779
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 2.002,
+          "output_tok_s": 767.14,
+          "usd_per_1m_output_tokens": 1.0863
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.602,
+          "output_tok_s": 2361.36,
+          "usd_per_1m_output_tokens": 0.3529
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.745,
+          "output_tok_s": 146.72,
+          "usd_per_1m_output_tokens": 5.6797
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 19,
+        "total_acc": 0.7917,
+        "longctx_acc": 1.0,
+        "wall_s": 37.548,
+        "gpu_s_per_successful_task": 1.976,
+        "usd_per_successful_task": 0.001647
+      }
+    },
+    "varloop_share_bf16": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.08,
+        "gpu_kv_cache_tokens": 75764,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.31,
+        "model_loading_gib": 17.64
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.338,
+          "output_tok_s": 143.54,
+          "usd_per_1m_output_tokens": 5.8055
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 2.019,
+          "output_tok_s": 760.74,
+          "usd_per_1m_output_tokens": 1.0954
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.701,
+          "output_tok_s": 2275.04,
+          "usd_per_1m_output_tokens": 0.3663
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.759,
+          "output_tok_s": 145.52,
+          "usd_per_1m_output_tokens": 5.7264
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 20,
+        "total_acc": 0.8333,
+        "longctx_acc": 1.0,
+        "wall_s": 37.907,
+        "gpu_s_per_successful_task": 1.895,
+        "usd_per_successful_task": 0.001579
+      }
+    },
+    "varloop_share_fp8_b32": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.08,
+        "gpu_kv_cache_tokens": 80220,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.45,
+        "model_loading_gib": 17.64
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.334,
+          "output_tok_s": 143.93,
+          "usd_per_1m_output_tokens": 5.7899
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 2.002,
+          "output_tok_s": 767.41,
+          "usd_per_1m_output_tokens": 1.0859
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.626,
+          "output_tok_s": 2339.73,
+          "usd_per_1m_output_tokens": 0.3562
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.769,
+          "output_tok_s": 144.75,
+          "usd_per_1m_output_tokens": 5.757
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 21,
+        "total_acc": 0.875,
+        "longctx_acc": 1.0,
+        "wall_s": 36.335,
+        "gpu_s_per_successful_task": 1.73,
+        "usd_per_successful_task": 0.001442
+      }
+    },
+    "inkling_bf16_nodspark": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.08,
+        "gpu_kv_cache_tokens": 68220,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.08,
+        "model_loading_gib": 17.64
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.334,
+          "output_tok_s": 143.94,
+          "usd_per_1m_output_tokens": 5.7895
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 1.995,
+          "output_tok_s": 769.95,
+          "usd_per_1m_output_tokens": 1.0823
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.691,
+          "output_tok_s": 2283.56,
+          "usd_per_1m_output_tokens": 0.3649
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.756,
+          "output_tok_s": 145.77,
+          "usd_per_1m_output_tokens": 5.7168
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 21,
+        "total_acc": 0.875,
+        "longctx_acc": 1.0,
+        "wall_s": 37.913,
+        "gpu_s_per_successful_task": 1.805,
+        "usd_per_successful_task": 0.001504
+      }
+    },
+    "inkling_dspark7_bf16": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 62.68,
+        "gpu_kv_cache_tokens": 58252,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 1.78,
+        "model_loading_gib": 18.53,
+        "kernel_log_lines": [
+          "FlashAttention version 2"
+        ]
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.003,
+          "output_tok_s": 191.34,
+          "usd_per_1m_output_tokens": 4.3552
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 1.521,
+          "output_tok_s": 1010.0,
+          "usd_per_1m_output_tokens": 0.8251
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.314,
+          "output_tok_s": 2654.79,
+          "usd_per_1m_output_tokens": 0.3139
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.636,
+          "output_tok_s": 156.5,
+          "usd_per_1m_output_tokens": 5.3248
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 20,
+        "total_acc": 0.8333,
+        "longctx_acc": 1.0,
+        "wall_s": 25.751,
+        "gpu_s_per_successful_task": 1.288,
+        "usd_per_successful_task": 0.001073
+      }
+    },
+    "inkling_dspark7_fp8": {
+      "status": "ok",
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 62.68,
+        "gpu_kv_cache_tokens": 72421,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.21,
+        "model_loading_gib": 18.53,
+        "kernel_log_lines": [
+          "FlashAttention version 2"
+        ]
+      },
+      "serving": {
+        "interactive_b1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 0.556,
+          "output_tok_s": 345.52,
+          "usd_per_1m_output_tokens": 2.4118
+        },
+        "batched_b8": {
+          "batch_size": 8,
+          "prompt_tokens": 1254,
+          "output_tokens": 1536,
+          "wall_s": 1.676,
+          "output_tok_s": 916.69,
+          "usd_per_1m_output_tokens": 0.9091
+        },
+        "saturated_b32": {
+          "batch_size": 32,
+          "prompt_tokens": 5016,
+          "output_tokens": 6144,
+          "wall_s": 2.194,
+          "output_tok_s": 2800.61,
+          "usd_per_1m_output_tokens": 0.2976
+        },
+        "longctx_8k_b4": {
+          "batch_size": 4,
+          "prompt_tokens": 25268,
+          "output_tokens": 256,
+          "wall_s": 1.733,
+          "output_tok_s": 147.71,
+          "usd_per_1m_output_tokens": 5.6418
+        }
+      },
+      "quality_summary": {
+        "n_items": 24,
+        "total_pass": 20,
+        "total_acc": 0.8333,
+        "longctx_acc": 1.0,
+        "wall_s": 22.42,
+        "gpu_s_per_successful_task": 1.121,
+        "usd_per_successful_task": 0.000934
+      }
+    }
+  },
+  "strict_noninferiority_vs_varloop_bf16": {
+    "varloop_bf16_b64": {
+      "n_problems": 24,
+      "margin": 0.05,
+      "mean_diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "noninferior": true
+    },
+    "varloop_fp8_kv": {
+      "n_problems": 24,
+      "margin": 0.05,
+      "mean_diff": 0.041666666666666664,
+      "ci95": [
+        -0.125,
+        0.20833333333333334
+      ],
+      "noninferior": false
+    },
+    "varloop_share_bf16": {
+      "n_problems": 24,
+      "margin": 0.05,
+      "mean_diff": 0.08333333333333333,
+      "ci95": [
+        0.0,
+        0.20833333333333334
+      ],
+      "noninferior": true
+    },
+    "varloop_share_fp8_b32": {
+      "n_problems": 24,
+      "margin": 0.05,
+      "mean_diff": 0.125,
+      "ci95": [
+        0.0,
+        0.2916666666666667
+      ],
+      "noninferior": true
+    }
+  },
+  "finished_utc": "2026-11-30T07:58:19+00:00"
+}

@@ -1,0 +1,911 @@
+{
+  "started_utc": "2026-11-30T08:09:55+00:00",
+  "env_receipt": {
+    "step": "env_audit",
+    "utc": "2026-11-30T07:41:01+00:00",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "total_memory_gb": 101.974,
+    "compute_capability": "12.0",
+    "multi_processor_count": 188,
+    "empirical_hbm_gbs": 1459.7,
+    "empirical_bf16_tflops": {
+      "4096": 378.3,
+      "8192": 423.9
+    },
+    "torch_version": "2.14.0+cu130",
+    "cuda_version": "13.0",
+    "humming": {
+      "available": true,
+      "version": "0.1.20",
+      "file": "/content/vllm-venv/lib/python3.12/site-packages/humming/__init__.py"
+    },
+    "profilers": {
+      "nvidia-smi_path": "/opt/bin/nvidia-smi",
+      "nvidia-smi_output": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.82.07, 97887 MiB, 2430 MHz, 12481 MHz, 600.00 W, 12.0",
+      "ncu_path": "/usr/local/cuda/bin/ncu",
+      "ncu_output": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.3.1.0 (build 36398880) (public-release)",
+      "nsys_path": "/usr/local/bin/nsys",
+      "nsys_output": "NVIDIA Nsight Systems version 2025.3.1.0",
+      "ncu_counter_access": true,
+      "ncu_probe_tail": "---------- ----------- ------------\n    dram__bytes.sum       Kbyte       291.58\n    --------------- ----------- ------------\n\n  void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, 0, float, float, float, 1, 0, 0, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *) (8, 16, 1)x(32, 16, 1), Context 1, Stream 7, Device 0, CC 12.0\n    Section: Command line profiler metrics\n    --------------- ----------- ------------\n    Metric Name     Metric Unit Metric Value\n    --------------- ----------- ------------\n    dram__bytes.sum       Mbyte         1.06\n    --------------- ----------- ------------\n\n\n"
+    },
+    "inkling2_vllm": {
+      "files": [
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/attention.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/layernorm.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/logits_processor.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/mlp.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/model.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/moe.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/mtp.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/fa4_rel_attention.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/fa4_warmup.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/gluon/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/gluon/rel_mha_decode_gfx950.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/gluon/rel_mha_extend_gfx950.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/gluon/utils.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/norm.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/qkvr_prep.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/rel_attention_decode.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/sconv.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/ops/silu_and_mul.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/sconv_swa_attn.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/amd/short_conv.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/common/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/common/mm_preprocess.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/common/towers.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/attention.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/layernorm.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/logits_processor.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/mlp.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/model.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/moe.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/mtp.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/fa4_rel_attention.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/lamport.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/mm_towers.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/norm.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/qkvr_prep.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/sconv.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/ops/silu_and_mul.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/sconv_swa_attn.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling/nvidia/short_conv.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/configs.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/__init__.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/attention.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/dspark.py",
+        "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py"
+      ],
+      "hf_override_keys": [
+        "sconv",
+        "loop_num_passes",
+        "loop_share_cache",
+        "num_passes",
+        "Inkling2MessageController",
+        "humming"
+      ],
+      "tokenizer_modes": [],
+      "vllm_version": "0.34.1rc1.dev348+g8aceb9705",
+      "vllm_root": "/content/vllm-venv/lib/python3.12/site-packages/vllm",
+      "source_excerpts": {
+        "models/inkling2/configs.py": "# SPDX-License-Identifier: Apache-2.0\n# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n\"\"\"Inkling2 model configs.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any, ClassVar\n\nfrom transformers.configuration_utils import PreTrainedConfig\n\nINKLING2_ARCHITECTURE = \"Inkling2ForConditionalGeneration\"\nINKLING2_LOOP_ARCHITECTURE = \"Inkling2LoopForConditionalGeneration\"\nINKLING2_ARCHITECTURES = frozenset({INKLING2_ARCHITECTURE, INKLING2_LOOP_ARCHITECTURE})\n\n\nclass Inkling2ModelConfig(PreTrainedConfig):\n    model_type = \"inkling2_model\"\n    keys_to_ignore_at_inference = [\"past_key_values\"]\n\n    def __init__(\n        self,\n        *,\n        vocab_size: int = 201024,\n        unpadded_vocab_size: int | None = None,\n        hidden_size: int = 4608,\n        num_hidden_layers: int = 48,\n        num_attention_heads: int = 48,\n        num_key_value_heads: int = 8,\n        head_dim: int = 128,\n        swa_num_attention_heads: int | None = None,\n        swa_num_key_value_heads: int | None = None,\n        swa_head_dim: int | None = None,\n        d_rel: int = 16,\n        rel_extent: int = 1024,\n        local_layer_ids: list[int] | None = None,\n        sliding_window_size: int = 1024,\n        sconv_kernel_size: int = 4,\n        rms_norm_eps: float = 1e-6,\n        model_max_length: int = 1048576,\n        log_scaling_n_floor: int | None = 128000,\n        log_scaling_alpha: float = 0.1,\n        pre_norm_pre_affine: bool = False,\n        final_norm_pre_affine: bool = False,\n        use_value_norm_no_gamma: bool = True,\n        qk_l2_clip_threshold: float = 22.627416997969522,\n        rel_l2_clip_threshold: float = 8.0,\n        n_layers_per_attn_res_block: int = 6,\n        attn_res_normalize_values: bool = True,\n        final_logit_softcapping: float | None = 30.0,\n        n_routed_experts: int = 384,\n        num_experts_per_tok: int = 8,\n        n_shared_experts: int = 0,\n        intermediate_size: int = 2304,\n        mlp_gate_softcap: float = 0.0,\n        mlp_up_softcap: float = 0.0,\n        route_scale: float = 8.0,\n        use_gate_bias: bool = True,\n        loop_config: dict[str, int | bool] | None = None,\n        loop_num_passes: int | None = None,\n        loop_share_cache: bool = False,\n        tie_word_embeddings: bool = False,\n        **kwargs: Any,\n    ) -> None:\n        if pre_norm_pre_affine or final_norm_pre_affine:\n            raise ValueError(\"Inkling2 pre-affine norms are not supported\")\n        if \"n_layers_per_attnres_block\" in kwargs:\n            raise ValueError(\n                \"n_layers_per_attnres_block was renamed to n_layers_per_attn_res_block\"\n            )\n        self.padded_vocab_size = vocab_size\n        self.vocab_size = unpadded_vocab_size or vocab_size\n        self.unpadded_vocab_size = self.vocab_size\n        self.hidden_size = hidden_size\n        self.num_hidden_layers = num_hidden_layers\n        self.num_attention_heads = num_attention_heads\n        self.num_key_value_heads = num_key_value_heads\n        self.head_dim = head_dim\n        self.swa_num_attention_heads = swa_num_attention_heads or num_attention_heads\n        self.swa_num_key_value_heads = swa_num_key_value_heads or num_key_value_heads\n        self.swa_head_dim = swa_head_dim or head_dim\n        self.d_rel = d_rel\n        self.rel_extent = rel_extent\n        self.local_layer_ids = list(local_layer_ids or [])\n        self.sliding_window_size = sliding_window_size\n        self.sconv_kernel_size = sconv_kernel_size\n        self.rms_norm_eps = rms_norm_eps\n        self.model_max_length = model_max_length\n        self.max_position_embeddings = model_max_length\n        self.log_scaling_n_floor = log_scaling_n_floor\n        self.log_scaling_alpha = log_scaling_alpha\n        self.use_value_norm_no_gamma = use_value_norm_no_gamma\n        self.qk_l2_clip_threshold = qk_l2_clip_threshold\n        self.rel_l2_clip_threshold = rel_l2_clip_threshold\n        self.n_layers_per_attn_res_block = n_layers_per_attn_res_block\n        self.attn_res_normalize_values = attn_res_normalize_values\n        self.final_logit_softcapping = final_logit_softcapping\n        self.n_routed_experts = n_routed_experts\n        self.num_experts = n_routed_experts\n        self.num_experts_per_tok = num_experts_per_tok\n        self.n_shared_experts = n_shared_experts\n        self.intermediate_size = intermediate_size\n        self.mlp_gate_softcap = mlp_gate_softcap\n        self.mlp_up_softcap = mlp_up_softcap\n        self.route_scale = route_scale\n        self.use_gate_bias = use_gate_bias\n        if loop_config is not None:\n            int_fields = {\"core_start\", \"core_end\", \"num_passes\", \"gate_rank\"}\n            if (\n                set(loop_config) != int_fields | {\"is_varloop\"}\n                or any(type(loop_config[name]) is not int for name in int_fields)\n                or type(loop_config[\"is_varloop\"]) is not bool\n            ):\n                raise ValueError(\n                    f\"loop_config requires integer fields {sorted(int_field",
+        "models/inkling2/nvidia/attention.py": "# SPDX-License-Identifier: Apache-2.0\n# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n\"\"\"Inkling2 attention: relative-bias GQA with short-conv K/V, L2-clipped\nq/k/r, gated output and per-token attention sinks.\"\"\"\n\nfrom dataclasses import dataclass, field\nfrom functools import partial\nfrom typing import cast\n\nimport numpy as np\nimport torch\nfrom torch import nn\n\nfrom vllm.compilation.breakable_cudagraph import eager_break_during_capture\nfrom vllm.config import VllmConfig, get_current_vllm_config\nfrom vllm.distributed import (\n    get_tensor_model_parallel_rank,\n    get_tensor_model_parallel_world_size,\n)\nfrom vllm.forward_context import get_forward_context\nfrom vllm.model_executor.layers.attention_layer_base import AttentionLayerBase\nfrom vllm.model_executor.layers.linear import (\n    MergedColumnParallelLinear,\n    RowParallelLinear,\n)\nfrom vllm.model_executor.utils import set_weight_attrs\nfrom vllm.models.inkling.nvidia.ops.fa4_rel_attention import bucket_max_seqlen_q\nfrom vllm.models.inkling.nvidia.sconv_swa_attn import InklingConvState\nfrom vllm.platforms import current_platform\nfrom vllm.utils.torch_utils import (\n    canonicalize_singleton_dim_strides,\n    kv_cache_dtype_str_to_dtype,\n)\nfrom vllm.v1.attention.backend import (\n    AttentionBackend,\n    CommonAttentionMetadata,\n    max_decode_query_len,\n)\nfrom vllm.v1.attention.backends.flash_attn import (\n    FlashAttentionBackend,\n    FlashAttentionMetadata,\n    FlashAttentionMetadataBuilder,\n)\nfrom vllm.v1.attention.backends.utils import split_decodes_and_prefills\nfrom vllm.v1.core.single_type_kv_cache_manager import (\n    FullAttentionManager,\n    SlidingWindowManager,\n)\nfrom vllm.v1.kv_cache_interface import AttentionSpec, KVCacheLayerConfig\n\nfrom ..configs import Inkling2ModelConfig\nfrom .lora import add_linear_lora\nfrom .ops import use_sm100_kernels\nfrom .ops.attention import (\n    _INKLING2_FA4_REL_ATTENTION_KERNEL,\n    gate_sink,\n    plan_attention,\n    plan_decode_attention,\n    rel_decode_attention,\n)\nfrom .ops.attention_sm90 import MODE_OUT_LSE, rel_attention\nfrom .ops.linear import linear\nfrom .ops.ll_gemm_sm120 import qkv_bmm, use_qkv_bmm\nfrom .ops.sconv import attention_prologue, shift_rel_proj\nfrom .sconv import K_STREAM, V_STREAM, Inkling2ShortConv, conv_metadata\n\n\n@dataclass\nclass Inkling2AttentionMetadata(FlashAttentionMetadata):\n    # Host copies for planning FA4 splits (exact for prefill requests).\n    query_lens_cpu: np.ndarray = field(default_factory=lambda: np.empty(0, np.int64))\n    seq_lens_cpu: np.ndarray = field(default_factory=lambda: np.empty(0, np.int64))\n\n\nclass Inkling2AttentionMetadataBuilder(FlashAttentionMetadataBuilder):\n    \"\"\"Orders decode/verify requests first and records the split, so that a\n    mixed batch runs its decode part on `rel_decode_attention`.\"\"\"\n\n    def __init__(self, *args, **kwargs) -> None:\n        super().__init__(*args, **kwargs)\n        self._init_reorder_batch_threshold(1, supports_spec_as_decode=True)\n\n    def build(\n        self,\n        common_prefix_len: int,\n        common_attn_metadata: CommonAttentionMetadata,\n        fast_build: bool = False,\n    ) -> Inkling2AttentionMetadata:\n        cm = common_attn_metadata\n        assert cm.seq_lens_cpu_upper_bound is not None\n        md = Inkling2AttentionMetadata(\n            **vars(super().build(common_prefix_len, cm, fast_build)),\n            query_lens_cpu=cm.query_start_loc_cpu.diff().numpy(),\n            seq_lens_cpu=cm.seq_lens_cpu_upper_bound.numpy(),\n        )\n        assert self.reorder_batch_threshold is not None\n        (\n            md.num_decode_reqs,\n            md.num_prefill_reqs,\n            md.num_decode_tokens,\n            md.num_prefill_tokens,\n        ) = split_decodes_and_prefills(\n            common_attn_metadata, decode_threshold=self.reorder_batch_threshold\n        )\n        return md\n\n\nclass Inkling2AttentionBackend(FlashAttentionBackend):\n    @staticmethod\n    def get_builder_cls() -> type[FlashAttentionMetadataBuilder]:\n        return Inkling2AttentionMetadataBuilder\n\n\ndef _kv_cache_layer_config(\n    vllm_config: VllmConfig,\n    num_kv_heads: int,\n    head_dim: int,\n    sliding_window: int | None,\n) -> KVCacheLayerConfig:\n    spec = AttentionSpec(\n        block_size=vllm_config.cache_config.block_size,\n        num_kv_heads=num_kv_heads,\n        head_size=head_dim,\n        dtype=kv_cache_dtype_str_to_dtype(\n            vllm_config.cache_config.cache_dtype, vllm_config.model_config\n        ),\n    )\n    if sliding_window is not None:\n        return SlidingWindowManager.layer_config(spec, sliding_window=sliding_window)\n    return FullAttentionManager.layer_config(spec)\n\n\nclass Inkling2AttentionPassCache(nn.Module, AttentionLayerBase):\n    \"\"\"The KV cache of one extra loop pass of a looped `Inkling2Attention`\n    (each pass of the loop core attends over its own keys and values).\"\"\"\n\n    def __init__(\n        self,\n        prefix: str,\n        num_heads: int,\n        num_kv_heads: int,\n        head_dim: ",
+        "models/inkling2/nvidia/loop.py": "# SPDX-License-Identifier: Apache-2.0\n# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n\"\"\"Looped Inkling2 checkpoints (`loop_config`).\n\nThe core layers `[core_start, core_end)` run `num_passes` times: a prelude,\nthen each pass from the AttnRes state after the prelude, then the coda from\nthe last pass's state. Each pass of a core layer has its own KV and\nconv-state caches. In passes after the first, every core sublayer input\n(attention q/k/v and MLP) is blended with a message: a normalized-value\nAttnRes read of the previous pass's blocks, merged by a gated low-rank\ncontroller. Each sublayer's short conv runs fused with the next AttnRes mix\n(and small batches at TP > 1 with its all-reduce); without sequence parallel.\n\"\"\"\n\nfrom collections.abc import Sequence\n\nimport torch\nfrom torch import nn\n\nfrom vllm.distributed import tensor_model_parallel_all_reduce\n\nfrom ..configs import Inkling2ModelConfig\nfrom ..quant_config import Inkling2QuantConfig\nfrom .model import (\n    Inkling2DecoderLayer,\n    Inkling2ForConditionalGeneration,\n    Inkling2Model,\n)\nfrom .ops.attn_res import attn_res\nfrom .ops.linear import linear_k_groups\nfrom .ops.ll_gemm_sm120 import sm12x_bf16_ll_gemm, use_sm12x_bf16_ll_gemm\nfrom .ops.loop import blend_rms_norm, pair_rms_norm\nfrom .sconv import conv_metadata\n\nLOOP_STREAMS = (\"attn\", \"k\", \"v\", \"mlp\")\n\n\nclass Inkling2MessageController(nn.Module):\n    \"\"\"Blends a loop message into a core sublayer input: from the rank-`r`\n    projection `h` of the RMS-normalized `[dest, message]`,\n    `(1 - tanh(forget(h))) * dest + tanh(gain(h)) * message` in fp32.\n\n    The weights are views of the layer's stream-stacked weights\n    (`Inkling2LoopDecoderLayer`), which run every stream at once; `forward`\n    is the per-stream reference.\n    \"\"\"\n\n    def __init__(\n        self, down: torch.Tensor, gain: torch.Tensor, forget: torch.Tensor\n    ) -> None:\n        super().__init__()\n        self.down_weight = nn.Parameter(down, requires_grad=False)\n        self.gain_weight = nn.Parameter(gain, requires_grad=False)\n        self.forget_weight = nn.Parameter(forget, requires_grad=False)\n\n    def forward(self, dest: torch.Tensor, message: torch.Tensor) -> torch.Tensor:\n        \"\"\"fp32 `(T, D)` `dest` and `message` -> fp32 `(T, D)`.\"\"\"\n        pair = torch.stack((dest, message), dim=1)\n        pair = pair * torch.rsqrt(pair.square().mean(-1, keepdim=True) + 1e-6)\n        normalized = pair.to(torch.bfloat16).flatten(1)\n        hidden = linear_k_groups(normalized, self.down_weight, torch.bfloat16)\n        gain = torch.mm(hidden, self.gain_weight.t(), out_dtype=torch.float32)\n        forget = torch.mm(hidden, self.forget_weight.t(), out_dtype=torch.float32)\n        return (1.0 - torch.tanh(forget)) * dest + torch.tanh(gain) * message\n\n\nclass Inkling2LoopDecoderLayer(Inkling2DecoderLayer):\n    \"\"\"A loop core layer: per-pass caches and a message controller per\n    stream (`LOOP_STREAMS`), whose weights are stacked over the streams.\"\"\"\n\n    def __init__(\n        self,\n        config: Inkling2ModelConfig,\n        layer_id: int,\n        quant_config: Inkling2QuantConfig | None,\n        prefix: str,\n    ) -> None:\n        super().__init__(\n            config, layer_id, quant_config, prefix, num_passes=config.num_loop_passes\n        )\n        assert config.loop_config is not None\n        rank, width = config.loop_config[\"gate_rank\"], config.hidden_size\n        streams = len(LOOP_STREAMS)\n        # down (S, r, 2D) and [gain; forget] (S, 2D, r), bf16.\n        self.register_buffer(\n            \"controller_down\",\n            torch.empty(streams, rank, 2 * width, dtype=torch.bfloat16),\n            persistent=False,\n        )\n        self.register_buffer(\n            \"controller_gain_forget\",\n            torch.empty(streams, 2 * width, rank, dtype=torch.bfloat16),\n            persistent=False,\n        )\n        self.controllers = nn.ModuleDict(\n            {\n                stream: Inkling2MessageController(\n                    self.controller_down[i],\n                    self.controller_gain_forget[i, :width],\n                    self.controller_gain_forget[i, width:],\n                )\n                for i, stream in enumerate(LOOP_STREAMS)\n            }\n        )\n\n    def process_weights_after_loading(self) -> None:\n        # The controllers' weights must still alias the stacked ones.\n        for i, controller in enumerate(self.controllers.values()):\n            down, gain_forget = self.controller_down, self.controller_gain_forget\n            assert controller.down_weight.data_ptr() == down[i].data_ptr()\n            assert controller.gain_weight.data_ptr() == gain_forget[i].data_ptr()\n\n    def blend(\n        self,\n        streams: slice,\n        dest: torch.Tensor,\n        message: torch.Tensor,\n        norm_weight: torch.Tensor,\n        norm_eps: float,\n    ) -> torch.Tensor:\n        \"\"\"The `streams` controllers on fp32 `(S, T, D)` `dest` (may\n        broadcast over streams) and `message`, each output RMS-normali",
+        "models/inkling2/quant_config.py": "# SPDX-License-Identifier: Apache-2.0\n# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n\"\"\"Per-tensor precision metadata of Inkling2 checkpoints (hf_quant_config.json).\n\nOnly the routed experts are quantized (NVFP4 or MXFP8); they are handled by\n`Inkling2MoE`. Every other layer runs unquantized.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nimport torch\n\nfrom vllm.model_executor.layers.quantization import QuantizationMethods\nfrom vllm.model_executor.layers.quantization.base_config import (\n    QuantizationConfig,\n    QuantizeMethodBase,\n)\nfrom vllm.models.inkling2.configs import INKLING2_ARCHITECTURES\n\n_COMPUTE_DTYPES = (\"float32\", \"bfloat16\", \"mxfp8\", \"nvfp4\")\n\n\nclass Inkling2QuantConfig(QuantizationConfig):\n    def __init__(self, config: dict[str, Any]) -> None:\n        super().__init__()\n        self.mxfp8_weights: set[str] = set()\n        for group in config[\"model\"][\"parameter_groups\"]:\n            compute = group[\"compute_dtype\"]\n            if compute not in _COMPUTE_DTYPES:\n                raise ValueError(f\"Unsupported Inkling2 compute dtype: {compute}\")\n            if compute == \"mxfp8\":\n                self.mxfp8_weights.update(group[\"tensors\"])\n\n    @classmethod\n    def get_name(cls) -> QuantizationMethods:\n        return \"inkling2\"\n\n    @classmethod\n    def get_supported_act_dtypes(cls) -> list[torch.dtype]:\n        return [torch.bfloat16]\n\n    @classmethod\n    def get_min_capability(cls) -> int:\n        return 80\n\n    @staticmethod\n    def get_config_filenames() -> list[str]:\n        return [\"hf_quant_config.json\"]\n\n    @classmethod\n    def from_config(cls, config: dict[str, Any]) -> Inkling2QuantConfig:\n        return cls(config)\n\n    @classmethod\n    def override_quantization_method(\n        cls,\n        hf_quant_cfg: dict[str, Any],\n        user_quant: str | None,\n        hf_config: Any = None,\n    ) -> QuantizationMethods | None:\n        # Released checkpoints also declare a ModelOpt `quantization_config`\n        # in config.json; their per-tensor precisions are in\n        # hf_quant_config.json.\n        architectures = getattr(hf_config, \"architectures\", None) or []\n        if INKLING2_ARCHITECTURES & set(architectures):\n            return \"inkling2\"\n        return None\n\n    def get_quant_method(\n        self, layer: torch.nn.Module, prefix: str\n    ) -> QuantizeMethodBase | None:\n        return None\n\n    def is_mxfp8_layer(self, layer_id: int) -> bool:\n        name = f\"model.llm.layers.{layer_id}.mlp.experts.w13_weight\"\n        return name in self.mxfp8_weights\n"
+      }
+    },
+    "hf_revisions": {
+      "thinkingmachines/TML-d24-varloop-research": {
+        "sha": "91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d",
+        "last_modified": "2026-11-24 19:16:29+00:00"
+      },
+      "thinkingmachines/Inkling-2-Mini": {
+        "sha": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+        "last_modified": "2026-11-24 18:23:36+00:00"
+      }
+    },
+    "controller_cold_audit_cpu": {
+      "passed": true,
+      "identity_max_err": 0.0,
+      "replay_shift": 3.1717748641967773,
+      "msg_shift": 2.5054378509521484,
+      "rand_shift": 2.930623769760132,
+      "donor_gain_delta_norm": 3.5600745677948,
+      "rand_gain_delta_norm": 3.3653390407562256
+    }
+  },
+  "stage2_master": {
+    "stage": "stage2",
+    "started_utc": "2026-11-30T07:47:01+00:00",
+    "arms": {
+      "varloop_bf16_baseline": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.08,
+          "gpu_kv_cache_tokens": 68220,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.08,
+          "model_loading_gib": 17.64
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.334,
+            "output_tok_s": 143.93,
+            "usd_per_1m_output_tokens": 5.7898
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 5.241,
+            "output_tok_s": 293.06,
+            "usd_per_1m_output_tokens": 2.8436
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 4.987,
+            "output_tok_s": 1231.89,
+            "usd_per_1m_output_tokens": 0.6765
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 3.602,
+            "output_tok_s": 71.08,
+            "usd_per_1m_output_tokens": 11.7243
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 18,
+          "total_acc": 0.75,
+          "longctx_acc": 1.0,
+          "wall_s": 40.676,
+          "gpu_s_per_successful_task": 2.26,
+          "usd_per_successful_task": 0.001883
+        }
+      },
+      "varloop_bf16_b64": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.08,
+          "gpu_kv_cache_tokens": 68183,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.08,
+          "model_loading_gib": 17.64
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.333,
+            "output_tok_s": 144.09,
+            "usd_per_1m_output_tokens": 5.7834
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 2.015,
+            "output_tok_s": 762.15,
+            "usd_per_1m_output_tokens": 1.0934
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.669,
+            "output_tok_s": 2301.6,
+            "usd_per_1m_output_tokens": 0.3621
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.726,
+            "output_tok_s": 148.28,
+            "usd_per_1m_output_tokens": 5.62
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 18,
+          "total_acc": 0.75,
+          "longctx_acc": 1.0,
+          "wall_s": 38.68,
+          "gpu_s_per_successful_task": 2.149,
+          "usd_per_successful_task": 0.001791
+        }
+      },
+      "varloop_fp8_kv": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.08,
+          "gpu_kv_cache_tokens": 75817,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.31,
+          "model_loading_gib": 17.64
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.331,
+            "output_tok_s": 144.23,
+            "usd_per_1m_output_tokens": 5.7779
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 2.002,
+            "output_tok_s": 767.14,
+            "usd_per_1m_output_tokens": 1.0863
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.602,
+            "output_tok_s": 2361.36,
+            "usd_per_1m_output_tokens": 0.3529
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.745,
+            "output_tok_s": 146.72,
+            "usd_per_1m_output_tokens": 5.6797
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 19,
+          "total_acc": 0.7917,
+          "longctx_acc": 1.0,
+          "wall_s": 37.548,
+          "gpu_s_per_successful_task": 1.976,
+          "usd_per_successful_task": 0.001647
+        }
+      },
+      "varloop_share_bf16": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.08,
+          "gpu_kv_cache_tokens": 75764,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.31,
+          "model_loading_gib": 17.64
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.338,
+            "output_tok_s": 143.54,
+            "usd_per_1m_output_tokens": 5.8055
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 2.019,
+            "output_tok_s": 760.74,
+            "usd_per_1m_output_tokens": 1.0954
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.701,
+            "output_tok_s": 2275.04,
+            "usd_per_1m_output_tokens": 0.3663
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.759,
+            "output_tok_s": 145.52,
+            "usd_per_1m_output_tokens": 5.7264
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 20,
+          "total_acc": 0.8333,
+          "longctx_acc": 1.0,
+          "wall_s": 37.907,
+          "gpu_s_per_successful_task": 1.895,
+          "usd_per_successful_task": 0.001579
+        }
+      },
+      "varloop_share_fp8_b32": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.08,
+          "gpu_kv_cache_tokens": 80220,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.45,
+          "model_loading_gib": 17.64
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.334,
+            "output_tok_s": 143.93,
+            "usd_per_1m_output_tokens": 5.7899
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 2.002,
+            "output_tok_s": 767.41,
+            "usd_per_1m_output_tokens": 1.0859
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.626,
+            "output_tok_s": 2339.73,
+            "usd_per_1m_output_tokens": 0.3562
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.769,
+            "output_tok_s": 144.75,
+            "usd_per_1m_output_tokens": 5.757
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 21,
+          "total_acc": 0.875,
+          "longctx_acc": 1.0,
+          "wall_s": 36.335,
+          "gpu_s_per_successful_task": 1.73,
+          "usd_per_successful_task": 0.001442
+        }
+      },
+      "inkling_bf16_nodspark": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.08,
+          "gpu_kv_cache_tokens": 68220,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.08,
+          "model_loading_gib": 17.64
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.334,
+            "output_tok_s": 143.94,
+            "usd_per_1m_output_tokens": 5.7895
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 1.995,
+            "output_tok_s": 769.95,
+            "usd_per_1m_output_tokens": 1.0823
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.691,
+            "output_tok_s": 2283.56,
+            "usd_per_1m_output_tokens": 0.3649
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.756,
+            "output_tok_s": 145.77,
+            "usd_per_1m_output_tokens": 5.7168
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 21,
+          "total_acc": 0.875,
+          "longctx_acc": 1.0,
+          "wall_s": 37.913,
+          "gpu_s_per_successful_task": 1.805,
+          "usd_per_successful_task": 0.001504
+        }
+      },
+      "inkling_dspark7_bf16": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 62.68,
+          "gpu_kv_cache_tokens": 58252,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 1.78,
+          "model_loading_gib": 18.53,
+          "kernel_log_lines": [
+            "FlashAttention version 2"
+          ]
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 1.003,
+            "output_tok_s": 191.34,
+            "usd_per_1m_output_tokens": 4.3552
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 1.521,
+            "output_tok_s": 1010.0,
+            "usd_per_1m_output_tokens": 0.8251
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.314,
+            "output_tok_s": 2654.79,
+            "usd_per_1m_output_tokens": 0.3139
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.636,
+            "output_tok_s": 156.5,
+            "usd_per_1m_output_tokens": 5.3248
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 20,
+          "total_acc": 0.8333,
+          "longctx_acc": 1.0,
+          "wall_s": 25.751,
+          "gpu_s_per_successful_task": 1.288,
+          "usd_per_successful_task": 0.001073
+        }
+      },
+      "inkling_dspark7_fp8": {
+        "status": "ok",
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 62.68,
+          "gpu_kv_cache_tokens": 72421,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.21,
+          "model_loading_gib": 18.53,
+          "kernel_log_lines": [
+            "FlashAttention version 2"
+          ]
+        },
+        "serving": {
+          "interactive_b1": {
+            "batch_size": 1,
+            "prompt_tokens": 262,
+            "output_tokens": 192,
+            "wall_s": 0.556,
+            "output_tok_s": 345.52,
+            "usd_per_1m_output_tokens": 2.4118
+          },
+          "batched_b8": {
+            "batch_size": 8,
+            "prompt_tokens": 1254,
+            "output_tokens": 1536,
+            "wall_s": 1.676,
+            "output_tok_s": 916.69,
+            "usd_per_1m_output_tokens": 0.9091
+          },
+          "saturated_b32": {
+            "batch_size": 32,
+            "prompt_tokens": 5016,
+            "output_tokens": 6144,
+            "wall_s": 2.194,
+            "output_tok_s": 2800.61,
+            "usd_per_1m_output_tokens": 0.2976
+          },
+          "longctx_8k_b4": {
+            "batch_size": 4,
+            "prompt_tokens": 25268,
+            "output_tokens": 256,
+            "wall_s": 1.733,
+            "output_tok_s": 147.71,
+            "usd_per_1m_output_tokens": 5.6418
+          }
+        },
+        "quality_summary": {
+          "n_items": 24,
+          "total_pass": 20,
+          "total_acc": 0.8333,
+          "longctx_acc": 1.0,
+          "wall_s": 22.42,
+          "gpu_s_per_successful_task": 1.121,
+          "usd_per_successful_task": 0.000934
+        }
+      }
+    },
+    "strict_noninferiority_vs_varloop_bf16": {
+      "varloop_bf16_b64": {
+        "n_problems": 24,
+        "margin": 0.05,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "noninferior": true
+      },
+      "varloop_fp8_kv": {
+        "n_problems": 24,
+        "margin": 0.05,
+        "mean_diff": 0.041666666666666664,
+        "ci95": [
+          -0.125,
+          0.20833333333333334
+        ],
+        "noninferior": false
+      },
+      "varloop_share_bf16": {
+        "n_problems": 24,
+        "margin": 0.05,
+        "mean_diff": 0.08333333333333333,
+        "ci95": [
+          0.0,
+          0.20833333333333334
+        ],
+        "noninferior": true
+      },
+      "varloop_share_fp8_b32": {
+        "n_problems": 24,
+        "margin": 0.05,
+        "mean_diff": 0.125,
+        "ci95": [
+          0.0,
+          0.2916666666666667
+        ],
+        "noninferior": true
+      }
+    },
+    "finished_utc": "2026-11-30T07:58:19+00:00"
+  },
+  "stage3_master": {
+    "stage": "stage3",
+    "started_utc": "2026-11-30T07:58:27+00:00",
+    "external_comparator": "Qwen/Qwen3.5-35B-A3B-FP8",
+    "results": {
+      "varloop_p1": {
+        "status": "ok",
+        "model_id": "thinkingmachines/TML-d24-varloop-research",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.6923,
+        "coding_acc": 0.125,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 1.0,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 1.549,
+        "usd_per_successful_task": 0.00129,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 0.679,
+            "output_tok_s": 282.62,
+            "usd_per_1m_output_tokens": 2.9486
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 3.478,
+            "output_tok_s": 883.25,
+            "usd_per_1m_output_tokens": 0.9435
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 65.37,
+          "gpu_kv_cache_tokens": 140750,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 4.3,
+          "model_loading_gib": 17.64
+        }
+      },
+      "varloop_p3": {
+        "status": "ok",
+        "model_id": "thinkingmachines/TML-d24-varloop-research",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.8077,
+        "coding_acc": 0.5,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 1.0,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 2.041,
+        "usd_per_successful_task": 0.0017,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 1.332,
+            "output_tok_s": 144.12,
+            "usd_per_1m_output_tokens": 5.782
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 2.265,
+            "output_tok_s": 1356.05,
+            "usd_per_1m_output_tokens": 0.6145
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.1,
+          "gpu_kv_cache_tokens": 68354,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.09,
+          "model_loading_gib": 17.64
+        }
+      },
+      "varloop_p4": {
+        "status": "ok",
+        "model_id": "thinkingmachines/TML-d24-varloop-research",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.7692,
+        "coding_acc": 0.5,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 0.8333,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 2.684,
+        "usd_per_successful_task": 0.002237,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 1.646,
+            "output_tok_s": 116.68,
+            "usd_per_1m_output_tokens": 7.1421
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 2.797,
+            "output_tok_s": 1098.15,
+            "usd_per_1m_output_tokens": 0.7589
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.1,
+          "gpu_kv_cache_tokens": 54642,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 1.67,
+          "model_loading_gib": 17.64
+        }
+      },
+      "varloop_p5": {
+        "status": "ok",
+        "model_id": "thinkingmachines/TML-d24-varloop-research",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.8462,
+        "coding_acc": 0.625,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 1.0,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 3.068,
+        "usd_per_successful_task": 0.002557,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 1.95,
+            "output_tok_s": 98.45,
+            "usd_per_1m_output_tokens": 8.4643
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 3.336,
+            "output_tok_s": 920.91,
+            "usd_per_1m_output_tokens": 0.9049
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.1,
+          "gpu_kv_cache_tokens": 45518,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 1.39,
+          "model_loading_gib": 17.64
+        }
+      },
+      "varloop_p3_share_fp8": {
+        "status": "ok",
+        "model_id": "thinkingmachines/TML-d24-varloop-research",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.8846,
+        "coding_acc": 0.75,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 1.0,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 1.644,
+        "usd_per_successful_task": 0.00137,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 1.324,
+            "output_tok_s": 145.04,
+            "usd_per_1m_output_tokens": 5.7454
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 2.252,
+            "output_tok_s": 1364.25,
+            "usd_per_1m_output_tokens": 0.6108
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 64.1,
+          "gpu_kv_cache_tokens": 80418,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.45,
+          "model_loading_gib": 17.64
+        }
+      },
+      "inkling_dspark7_bf16": {
+        "status": "ok",
+        "model_id": "thinkingmachines/Inkling-2-Mini",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.8846,
+        "coding_acc": 0.75,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 1.0,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 1.301,
+        "usd_per_successful_task": 0.001084,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 0.995,
+            "output_tok_s": 192.97,
+            "usd_per_1m_output_tokens": 4.3184
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 1.946,
+            "output_tok_s": 1578.6,
+            "usd_per_1m_output_tokens": 0.5279
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 62.78,
+          "gpu_kv_cache_tokens": 58546,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 1.79,
+          "model_loading_gib": 18.45,
+          "kernel_log_lines": [
+            "FlashAttention version 2"
+          ]
+        }
+      },
+      "inkling_dspark7_fp8": {
+        "status": "ok",
+        "model_id": "thinkingmachines/Inkling-2-Mini",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": 0.8077,
+        "coding_acc": 0.5,
+        "reasoning_acc": 0.8333,
+        "safety_acc": 1.0,
+        "longctx_acc": 1.0,
+        "gpu_s_per_successful_task": 1.474,
+        "usd_per_successful_task": 0.001229,
+        "serving": {
+          "batch_1": {
+            "output_tokens": 192,
+            "wall_s": 0.542,
+            "output_tok_s": 354.49,
+            "usd_per_1m_output_tokens": 2.3508
+          },
+          "batch_16": {
+            "output_tokens": 3072,
+            "wall_s": 4.107,
+            "output_tok_s": 748.06,
+            "usd_per_1m_output_tokens": 1.114
+          }
+        },
+        "vllm_log_metrics": {
+          "available_kv_cache_gib": 62.78,
+          "gpu_kv_cache_tokens": 72997,
+          "reported_max_concurrency_len": 32768,
+          "reported_max_concurrency_x": 2.23,
+          "model_loading_gib": 18.45,
+          "kernel_log_lines": [
+            "FlashAttention version 2"
+          ]
+        }
+      },
+      "qwen35_35b_a3b_comparator": {
+        "status": "error",
+        "model_id": "Qwen/Qwen3.5-35B-A3B-FP8",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_acc": null,
+        "coding_acc": null,
+        "reasoning_acc": null,
+        "safety_acc": null,
+        "longctx_acc": null,
+        "gpu_s_per_successful_task": null,
+        "usd_per_successful_task": null,
+        "serving": null,
+        "vllm_log_metrics": {
+          "model_loading_gib": 34.15,
+          "kernel_log_lines": [
+            "FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).",
+            "FlashAttention version 2"
+          ]
+        }
+      }
+    },
+    "heldout_local_minimum_p3_p4_p5": {
+      "n_problems": 26,
+      "delta": 0.02,
+      "mean_p3": 0.8076923076923077,
+      "mean_p4": 0.7692307692307693,
+      "mean_p5": 0.8461538461538461,
+      "a3_minus_a4": {
+        "mean": 0.038461538461538464,
+        "ci95": [
+          -0.11538461538461539,
+          0.19230769230769232
+        ],
+        "discordance": 0.19230769230769232,
+        "n_for_power": 3770
+      },
+      "a5_minus_a4": {
+        "mean": 0.07692307692307693,
+        "ci95": [
+          -0.11538461538461539,
+          0.2692307692307692
+        ],
+        "discordance": 0.23076923076923078,
+        "n_for_power": 4524
+      },
+      "curvature": {
+        "mean": 0.057692307692307696,
+        "ci95": [
+          -0.11538461538461539,
+          0.23076923076923078
+        ]
+      },
+      "both_arms_confirmed": false,
+      "verdict": "INCONCLUSIVE_UNDERPOWERED"
+    },
+    "heldout_noninferiority_share_fp8_vs_bf16": {
+      "n_problems": 26,
+      "margin": 0.05,
+      "mean_diff": 0.07692307692307693,
+      "ci95": [
+        0.0,
+        0.19230769230769232
+      ],
+      "noninferior": true
+    },
+    "finished_utc": "2026-11-30T08:09:55+00:00"
+  }
+}

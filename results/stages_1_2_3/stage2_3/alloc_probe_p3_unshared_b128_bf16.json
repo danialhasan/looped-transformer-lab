@@ -1,0 +1,142 @@
+{
+  "worker": "allocator_probe",
+  "tag": "p3_unshared_b128_bf16",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "loop_share_cache": false,
+  "kv_cache_dtype": "auto",
+  "block_size": 128,
+  "disable_hybrid_kv_cache_manager": false,
+  "utc": "2026-11-30T07:42:13+00:00",
+  "num_blocks": 15992,
+  "num_kv_cache_groups": 12,
+  "kv_cache_groups_detailed": [
+    {
+      "group_index": 0,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.0.conv_state",
+        "model.layers.6.conv_state",
+        "model.layers.8.conv_state",
+        "model.layers.10.conv_state"
+      ]
+    },
+    {
+      "group_index": 1,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.1.conv_state",
+        "model.layers.6.conv_state.pass1",
+        "model.layers.8.conv_state.pass1",
+        "model.layers.10.conv_state.pass1"
+      ]
+    },
+    {
+      "group_index": 2,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.2.conv_state",
+        "model.layers.6.conv_state.pass2",
+        "model.layers.8.conv_state.pass2",
+        "model.layers.10.conv_state.pass2"
+      ]
+    },
+    {
+      "group_index": 3,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.3.conv_state",
+        "model.layers.7.conv_state",
+        "model.layers.9.conv_state",
+        "model.layers.11.conv_state"
+      ]
+    },
+    {
+      "group_index": 4,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.4.conv_state",
+        "model.layers.7.conv_state.pass1",
+        "model.layers.9.conv_state.pass1",
+        "model.layers.11.conv_state.pass1"
+      ]
+    },
+    {
+      "group_index": 5,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.5.conv_state",
+        "model.layers.7.conv_state.pass2",
+        "model.layers.9.conv_state.pass2",
+        "model.layers.11.conv_state.pass2"
+      ]
+    },
+    {
+      "group_index": 6,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.0.attn",
+        "model.layers.6.attn.pass1",
+        "model.layers.7.attn",
+        "model.layers.9.attn.pass2"
+      ]
+    },
+    {
+      "group_index": 7,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.1.attn",
+        "model.layers.6.attn.pass2",
+        "model.layers.8.attn.pass1",
+        "model.layers.9.attn"
+      ]
+    },
+    {
+      "group_index": 8,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.2.attn",
+        "model.layers.6.attn",
+        "model.layers.8.attn.pass2",
+        "model.layers.10.attn.pass1"
+      ]
+    },
+    {
+      "group_index": 9,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.3.attn",
+        "model.layers.7.attn.pass1",
+        "model.layers.8.attn",
+        "model.layers.10.attn.pass2"
+      ]
+    },
+    {
+      "group_index": 10,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.4.attn",
+        "model.layers.7.attn.pass2",
+        "model.layers.9.attn.pass1",
+        "model.layers.10.attn"
+      ]
+    },
+    {
+      "group_index": 11,
+      "num_layers": 8,
+      "layer_names_sample": [
+        "model.layers.5.attn",
+        "model.layers.11.attn.pass1",
+        "model.layers.11.attn.pass2",
+        "model.layers.11.attn"
+      ]
+    }
+  ],
+  "status": "ok",
+  "vllm_log_metrics": {
+    "available_kv_cache_gib": 64.08,
+    "gpu_kv_cache_tokens": 68134,
+    "reported_max_concurrency_len": 32768,
+    "reported_max_concurrency_x": 2.08,
+    "model_loading_gib": 17.64
+  }
+}

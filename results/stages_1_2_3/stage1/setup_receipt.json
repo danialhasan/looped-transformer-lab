@@ -1,0 +1,10 @@
+{
+  "step": "setup",
+  "utc": "2026-11-30T07:28:08+00:00",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "worker_python": "/content/vllm-venv/bin/python",
+  "already_installed": true,
+  "has_vllm_inkling2": true,
+  "elapsed_s": 6.4,
+  "install_log_tail": ""
+}

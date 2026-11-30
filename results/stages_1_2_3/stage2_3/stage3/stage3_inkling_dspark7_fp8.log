@@ -1,0 +1,176 @@
+-30 08:06:10 [utils.py:418]   linear    |    50 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-23].attn.{qkvr,wo_ud}, lm_head
+(EngineCore pid=25618) INFO 11-30 08:06:10 [eagle3_utils.py:30] Using Eagle3 auxiliary layers from config: (5, 23, 41, 48)
+(EngineCore pid=25618) INFO 11-30 08:06:10 [vllm.py:924] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(EngineCore pid=25618) INFO 11-30 08:06:10 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(EngineCore pid=25618) INFO 11-30 08:06:10 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=25618) INFO 11-30 08:06:10 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=25618) INFO 11-30 08:06:10 [base_loader.py:149] Initializing model took 0.042032 seconds
+(EngineCore pid=25618) INFO 11-30 08:06:10 [weight_utils.py:1090] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 0.59 GiB. Available RAM: 169.92 GiB.
+(EngineCore pid=25618) INFO 11-30 08:06:10 [default_loader.py:572] Loading weights took 0.05 seconds
+(EngineCore pid=25618) INFO 11-30 08:06:11 [utils.py:418] Backends selected for Inkling2DSparkModel (thinkingmachines/Inkling-2-Mini):
+(EngineCore pid=25618) INFO 11-30 08:06:11 [utils.py:418]   layer     | count | backend                  | modules
+(EngineCore pid=25618) INFO 11-30 08:06:11 [utils.py:418]   attention |     3 | FLASH_ATTN               | model.layers.[0-2].self_attn.attn
+(EngineCore pid=25618) INFO 11-30 08:06:11 [utils.py:418]   linear    |    19 | unquantized [w=bfloat16] | model.layers.[0-2].self_attn.{qkv_proj,kv_proj_ctx,o_proj}, model.layers.[0-2].mlp.{gate_up_proj,down_proj}, model.markov_head.{rnn_proj,hidden_out}, model.embed_tokens, lm_head
+(EngineCore pid=25618) INFO 11-30 08:06:11 [model_runner.py:461] Model loading took 18.45 GiB memory and 2.874960 seconds
+(EngineCore pid=25618) WARNING 11-30 08:06:11 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: FlashInfer kernels are disabled; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=25618) INFO 11-30 08:06:11 [torch_utils.py:302] Reducing Torch threads from 24 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=25618) INFO 11-30 08:06:11 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=25618) INFO 11-30 08:06:12 [gpu_worker.py:862] Available KV cache memory: 62.78 GiB
+(EngineCore pid=25618) INFO 11-30 08:06:12 [kv_cache_utils.py:908] kv cache group sizes (16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 64, 64, 64)
+(EngineCore pid=25618) INFO 11-30 08:06:12 [kv_cache_utils.py:909] kv lcm block sizes 128
+(EngineCore pid=25618) INFO 11-30 08:06:12 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=25618) INFO 11-30 08:06:13 [kernel_warmup.py:308] JIT kernel warmup finished in 0.09s.
+(EngineCore pid=25618) INFO 11-30 08:06:24 [breakable_cudagraph.py:302] Breakable CUDA graph enabled
+(EngineCore pid=25618) INFO 11-30 08:06:33 [speculator.py:170] Capturing model for Inkling2 DSpark speculator...
+(EngineCore pid=25618) INFO 11-30 08:06:33 [model_runner.py:1247] Graph capturing finished in 9 secs, took 1.02 GiB
+(EngineCore pid=25618) INFO 11-30 08:06:33 [gpu_worker.py:1233] Free memory on device (91.77/94.97 GiB) on startup. Desired GPU memory utilization is (0.9, 85.47 GiB). Actual usage is 18.95 GiB for consumed memory (weights + non-torch), 3.74 GiB for peak activation, and 1.02 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=66155964007` (61.61 GiB) to fit into requested memory, or `--kv-cache-memory=72914567168` (67.91 GiB) to fully utilize gpu memory. Current kv cache memory in use is 62.78 GiB.
+(EngineCore pid=25618) INFO 11-30 08:06:34 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=25618) WARNING 11-30 08:06:34 [extensible_kv_cache.py:669] gpu_memory_utilization=0.9 caps this instance at 85.47 GiB, keeping 3.47 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=25618) INFO 11-30 08:06:34 [extensible_kv_cache.py:700] Memory after warmup: 71.64 GiB free, 0.0 GiB committed to the KV cache, 4.81 GiB kept for transient activations (3.77 GiB allocated at peak, 4.81 GiB of torch reservation growth); 247944 KV cache blocks (60.53 GiB) fit within the requested 85.47 GiB. Torch may reserve up to 30.13 GiB.
+(EngineCore pid=25618) INFO 11-30 08:06:34 [kv_cache_utils.py:1218] GPU KV cache size: 72,997 tokens, Maximum concurrency for 32,768 tokens per request: 2.23x
+(EngineCore pid=25618) INFO 11-30 08:06:34 [extensible_kv_cache.py:536] Extended KV cache to 247944 blocks (60.53 GiB).
+(EngineCore pid=25618) INFO 11-30 08:06:34 [core.py:452] init engine (profile, create kv cache, warmup model) took 23.37 s
+(EngineCore pid=25618) INFO 11-30 08:06:36 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(EngineCore pid=25618) WARNING 11-30 08:06:36 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _seq_metadata_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:36 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _sconv_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:36 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _k_group_tma_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:36 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _route_tokens_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:37 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _expert_gemm. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:37 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _situ_quantize_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:37 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _combine_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:37 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _attn_res_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:06:38 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _mxfp8_gemm. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:07:06 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _ll_gemm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:07:08 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _scatter_nvfp4_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=25618) WARNING 11-30 08:07:09 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _scatter_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=25426) INFO 11-30 08:07:12 [utils.py:725] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=25618) INFO 11-30 08:07:12 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=25618) INFO 11-30 08:07:12 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=25618) INFO 11-30 08:07:12 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=25618) INFO 11-30 08:07:12 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+/content/vllm-venv/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.38s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.38s/it]
+
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00, 21.27it/s]
+
+
+JIT kernel warmup (44 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]
+JIT kernel warmup (44 compile keys): 100%|██████████| 4/4 [00:00<00:00, 93.89kernel/s, _DecoratedTritonJitKernel (8 keys)]
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:01<01:26,  1.74s/it]
+Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:01<00:24,  1.97it/s]
+Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:02<00:13,  3.50it/s]
+Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:02<00:08,  5.08it/s]
+Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:02<00:06,  6.61it/s]
+Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:02<00:05,  7.99it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:04,  9.17it/s]
+Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:03, 10.24it/s]
+Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:03, 11.08it/s]
+Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:03<00:02, 11.37it/s]
+Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:03<00:02, 11.76it/s]
+Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:02, 12.06it/s]
+Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:03<00:02, 12.29it/s]
+Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:03<00:01, 12.49it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:04<00:03,  5.98it/s]
+Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:04<00:02,  7.13it/s]
+Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:04<00:02,  8.21it/s]
+Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:04<00:01,  9.21it/s]
+Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:05<00:01, 10.10it/s]
+Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:05<00:01, 10.80it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:05<00:00, 11.30it/s]
+Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:05<00:00, 11.74it/s]
+Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:05<00:00, 12.05it/s]
+Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:05<00:00, 12.08it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:06<00:00, 12.33it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:06<00:00, 12.80it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:06<00:00,  8.25it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/32 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   6%|▋         | 2/32 [00:00<00:02, 14.94it/s]
+Capturing CUDA graphs (FULL):  12%|█▎        | 4/32 [00:00<00:01, 15.09it/s]
+Capturing CUDA graphs (FULL):  19%|█▉        | 6/32 [00:00<00:01, 15.01it/s]
+Capturing CUDA graphs (FULL):  25%|██▌       | 8/32 [00:00<00:01, 15.05it/s]
+Capturing CUDA graphs (FULL):  31%|███▏      | 10/32 [00:00<00:01, 15.02it/s]
+Capturing CUDA graphs (FULL):  38%|███▊      | 12/32 [00:00<00:01, 14.95it/s]
+Capturing CUDA graphs (FULL):  44%|████▍     | 14/32 [00:00<00:01, 14.95it/s]
+Capturing CUDA graphs (FULL):  50%|█████     | 16/32 [00:01<00:01, 15.02it/s]
+Capturing CUDA graphs (FULL):  56%|█████▋    | 18/32 [00:01<00:00, 15.02it/s]
+Capturing CUDA graphs (FULL):  62%|██████▎   | 20/32 [00:01<00:00, 15.00it/s]
+Capturing CUDA graphs (FULL):  69%|██████▉   | 22/32 [00:01<00:00, 14.97it/s]
+Capturing CUDA graphs (FULL):  75%|███████▌  | 24/32 [00:01<00:00, 15.00it/s]
+Capturing CUDA graphs (FULL):  81%|████████▏ | 26/32 [00:01<00:00, 14.92it/s]
+Capturing CUDA graphs (FULL):  88%|████████▊ | 28/32 [00:01<00:00, 14.90it/s]
+Capturing CUDA graphs (FULL):  94%|█████████▍| 30/32 [00:02<00:00, 14.85it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 32/32 [00:02<00:00, 14.87it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 32/32 [00:02<00:00, 14.95it/s]
+
+Capturing inkling2 dspark CUDA graphs (FULL):   0%|          | 0/32 [00:00<?, ?it/s]
+Capturing inkling2 dspark CUDA graphs (FULL):  38%|███▊      | 12/32 [00:00<00:00, 113.91it/s]
+Capturing inkling2 dspark CUDA graphs (FULL):  75%|███████▌  | 24/32 [00:00<00:00, 114.05it/s]
+Capturing inkling2 dspark CUDA graphs (FULL): 100%|██████████| 32/32 [00:00<00:00, 114.32it/s]
+
+Rendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 1/1 [00:00<00:00, 1007.52it/s]
+
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  9.02it/s, est. speed input: 2363.95 toks/s, output: 144.35 toks/s]
+Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  9.02it/s, est. speed input: 2363.95 toks/s, output: 144.35 toks/s]
+Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  9.01it/s, est. speed input: 2363.95 toks/s, output: 144.35 toks/s]
+
+Rendering prompts:   0%|          | 0/26 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 26/26 [00:00<00:00, 255.02it/s]
+Rendering prompts: 100%|██████████| 26/26 [00:00<00:00, 254.68it/s]
+
+Processed prompts:   0%|          | 0/26 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   4%|▍         | 1/26 [00:10<04:11, 10.06s/it, est. speed input: 1246.67 toks/s, output: 25.05 toks/s]
+Processed prompts:   8%|▊         | 2/26 [00:10<01:47,  4.47s/it, est. speed input: 2359.86 toks/s, output: 51.12 toks/s]
+Processed prompts:  19%|█▉        | 5/26 [00:10<00:27,  1.29s/it, est. speed input: 5841.83 toks/s, output: 127.11 toks/s]
+Processed prompts:  27%|██▋       | 7/26 [00:11<00:15,  1.20it/s, est. speed input: 6248.12 toks/s, output: 183.83 toks/s]
+Processed prompts:  35%|███▍      | 9/26 [00:11<00:09,  1.81it/s, est. speed input: 6750.87 toks/s, output: 239.01 toks/s]
+Processed prompts:  42%|████▏     | 11/26 [00:11<00:06,  2.43it/s, est. speed input: 6593.76 toks/s, output: 284.67 toks/s]
+Processed prompts:  50%|█████     | 13/26 [00:11<00:03,  3.35it/s, est. speed input: 6525.05 toks/s, output: 338.39 toks/s]
+Processed prompts:  58%|█████▊    | 15/26 [00:12<00:04,  2.60it/s, est. speed input: 5952.63 toks/s, output: 368.90 toks/s]
+Processed prompts:  62%|██████▏   | 16/26 [00:13<00:04,  2.18it/s, est. speed input: 5616.26 toks/s, output: 409.08 toks/s]
+Processed prompts:  65%|██████▌   | 17/26 [00:14<00:04,  1.83it/s, est. speed input: 5281.06 toks/s, output: 428.74 toks/s]
+Processed prompts:  69%|██████▉   | 18/26 [00:15<00:06,  1.31it/s, est. speed input: 4788.21 toks/s, output: 451.06 toks/s]
+Processed prompts:  73%|███████▎  | 19/26 [00:17<00:07,  1.03s/it, est. speed input: 4296.71 toks/s, output: 475.10 toks/s]
+Processed prompts:  81%|████████  | 21/26 [00:18<00:03,  1.30it/s, est. speed input: 4118.72 toks/s, output: 584.25 toks/s]
+Processed prompts:  85%|████████▍ | 22/26 [00:21<00:04,  1.20s/it, est. speed input: 3608.45 toks/s, output: 588.13 toks/s]
+Processed prompts:  88%|████████▊ | 23/26 [00:27<00:07,  2.58s/it, est. speed input: 2735.95 toks/s, output: 555.00 toks/s]
+Processed prompts:  92%|█████████▏| 24/26 [00:30<00:05,  2.50s/it, est. speed input: 2533.95 toks/s, output: 614.72 toks/s]
+Processed prompts:  96%|█████████▌| 25/26 [00:30<00:01,  1.94s/it, est. speed input: 2502.17 toks/s, output: 706.34 toks/s]
+Processed prompts: 100%|██████████| 26/26 [00:30<00:00,  1.45s/it, est. speed input: 2490.75 toks/s, output: 801.66 toks/s]
+Processed prompts: 100%|██████████| 26/26 [00:30<00:00,  1.45s/it, est. speed input: 2490.75 toks/s, output: 801.66 toks/s]
+Processed prompts: 100%|██████████| 26/26 [00:30<00:00,  1.19s/it, est. speed input: 2490.75 toks/s, output: 801.66 toks/s]
+
+Rendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 1/1 [00:00<00:00, 1111.07it/s]
+
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.85it/s, est. speed input: 484.87 toks/s, output: 355.32 toks/s]
+Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.85it/s, est. speed input: 484.87 toks/s, output: 355.32 toks/s]
+Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  1.85it/s, est. speed input: 484.87 toks/s, output: 355.32 toks/s]
+
+Rendering prompts:   0%|          | 0/16 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 16/16 [00:00<00:00, 3050.54it/s]
+
+Processed prompts:   0%|          | 0/16 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   6%|▋         | 1/16 [00:03<00:53,  3.55s/it, est. speed input: 38.32 toks/s, output: 54.09 toks/s]
+Processed prompts:  31%|███▏      | 5/16 [00:03<00:06,  1.79it/s, est. speed input: 183.66 toks/s, output: 260.04 toks/s]
+Processed prompts:  56%|█████▋    | 9/16 [00:03<00:01,  3.63it/s, est. speed input: 347.38 toks/s, output: 447.29 toks/s]
+Processed prompts:  81%|████████▏ | 13/16 [00:04<00:00,  5.53it/s, est. speed input: 542.06 toks/s, output: 608.63 toks/s]
+Processed prompts: 100%|██████████| 16/16 [00:04<00:00,  5.53it/s, est. speed input: 611.54 toks/s, output: 749.06 toks/s]
+Processed prompts: 100%|██████████| 16/16 [00:04<00:00,  3.90it/s, est. speed input: 611.54 toks/s, output: 749.06 toks/s]

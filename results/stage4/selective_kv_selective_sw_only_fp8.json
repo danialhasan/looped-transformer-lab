@@ -1,0 +1,11 @@
+{
+  "worker": "selective_kv",
+  "mode": "selective_sw_only",
+  "kv_cache_dtype": "fp8",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "utc": "2026-11-30T10:35:36+00:00",
+  "status": "error",
+  "error": "ValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')",
+  "traceback": "quant_config, prefix)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 265, in __init__\n    self.layers = nn.ModuleList(\n                  ^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 370, in __init__\n    self += modules\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 419, in __iadd__\n    return self.extend(modules)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 504, in extend\n    for i, module in enumerate(modules):\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 266, in <genexpr>\n    self._make_layer(config, i, quant_config, f\"{prefix}.layers.{i}\")\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 190, in _make_layer\n    return super()._make_layer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 301, in _make_layer\n    return Inkling2DecoderLayer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 194, in __init__\n    self.attn = Inkling2Attention(\n                ^^^^^^^^^^^^^^^^^^\n  File \"/content/looped_lab/looped_lab/stage4_confirmation_remote.py\", line 567, in patched_init\n    orig_init(self, config, is_local, conv_state, prefix, pass_conv_states)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/attention.py\", line 298, in __init__\n    raise ValueError(f\"Inkling2 KV cache dtype must be one of {supported}\")\nValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')\n",
+  "vllm_log_metrics": {}
+}

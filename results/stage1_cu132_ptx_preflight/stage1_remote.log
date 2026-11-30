@@ -1,0 +1,19 @@
+[stage0 05:44:38] live GPU verified: NVIDIA RTX PRO 6000 Blackwell Server Edition (102.0 GB)
+[stage0 05:44:38] creating Python 3.12 venv (/content/vllm-venv) and installing vLLM cu130 nightly with inkling2 support...
+[stage0 05:44:38] running: /usr/local/bin/uv pip install --python /content/vllm-venv/bin/python https://wheels.vllm.ai/8aceb9705f305981c03048e14afb458f2e94eb12/vllm-0.34.1rc1.dev348%2Bg8aceb9705-cp38-abi3-manylinux_2_28_x86_64.whl --torch-backend=auto --index-strategy unsafe-best-match
+[stage0 05:45:07] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 05:45:10] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 05:45:10] stage1 untruncated_pilot (max_tokens=3072): P=1
+[stage0 05:46:48] stage1 untruncated_pilot (max_tokens=3072): P=2
+[stage0 05:47:09] stage1 untruncated_pilot (max_tokens=3072): P=3
+[stage0 05:47:30] stage1 untruncated_pilot (max_tokens=3072): P=4
+[stage0 05:47:51] stage1 untruncated_pilot (max_tokens=3072): P=5
+[stage0 05:48:12] stage1 causal_suite: P=4 group=all
+[stage0 05:48:26] stage1 causal_suite: P=4 group=early_core
+[stage0 05:48:40] stage1 causal_suite: P=4 group=late_core
+[stage0 05:48:54] stage1 causal_suite: P=4 group=attn
+[stage0 05:49:08] stage1 causal_suite: P=4 group=mlp
+[stage0 05:49:23] stage1 causal_suite: P=3 group=all
+[stage0 05:49:36] stage1 posttrain_showdown: arm=controller_fixed3
+[stage0 05:49:50] stage1 posttrain_showdown: arm=readout_fixed3
+[stage0 05:50:04] Stage 1 orchestrator complete.

@@ -1,0 +1,36 @@
+[stage0 10:18:21] live GPU verified: NVIDIA A100-SXM4-40GB (42.4 GB)
+[stage0 10:18:21] creating Python 3.12 venv (/content/vllm-venv) and installing vLLM cu130 nightly with inkling2 support...
+[stage0 10:18:21] running: /usr/local/bin/uv pip install --python /content/vllm-venv/bin/python https://wheels.vllm.ai/8aceb9705f305981c03048e14afb458f2e94eb12/vllm-0.34.1rc1.dev348%2Bg8aceb9705-cp38-abi3-manylinux_2_28_x86_64.whl torch==2.14.0+cu130 --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
+[stage0 10:19:14] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 10:19:21] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 10:19:23] stage4 exact_causal: P=4 group=all
+[stage0 10:23:36] stage4 exact_causal: P=4 group=early_core
+[stage0 10:24:45] stage4 exact_causal: P=4 group=late_core
+[stage0 10:25:53] stage4 exact_causal: P=4 group=attn
+[stage0 10:27:01] stage4 exact_causal: P=4 group=mlp
+[stage0 10:28:08] stage4 exact_causal: P=3 group=all
+[stage0 10:29:10] stage4 clean_posttrain: arm=controller_bf16 seed=0
+[stage0 10:30:17] stage4 clean_posttrain: arm=controller_bf16 seed=1
+[stage0 10:31:00] stage4 clean_posttrain: arm=controller_bf16 seed=2
+[stage0 10:31:43] stage4 clean_posttrain: arm=readout_bf16_pure seed=0
+[stage0 10:32:27] stage4 clean_posttrain: arm=readout_bf16_pure seed=1
+[stage0 10:33:10] stage4 clean_posttrain: arm=readout_bf16_pure seed=2
+[stage0 10:33:54] stage4 selective_kv: unshared_auto
+[stage0 10:34:42] stage4 selective_kv: selective_sw_only_auto
+[stage0 10:35:26] stage4 selective_kv: selective_sw_only_fp8
+[stage0 10:35:44] stage4 selective_kv: selective_global_only_auto
+[stage0 10:36:28] stage4 selective_kv: all_shared_auto
+[stage0 10:37:13] stage4 selective_chunk: mode=unshared chunk=8192
+[stage0 10:37:51] stage4 selective_chunk: mode=unshared chunk=64
+[stage0 10:38:35] stage4 selective_chunk: mode=unshared chunk=8
+[stage0 10:39:20] stage4 selective_chunk: mode=selective_sw_only chunk=8192
+[stage0 10:39:59] stage4 selective_chunk: mode=selective_sw_only chunk=64
+[stage0 10:40:38] stage4 selective_chunk: mode=selective_sw_only chunk=8
+[stage0 10:41:22] stage4 selective_chunk: mode=selective_global_only chunk=8192
+[stage0 10:42:00] stage4 selective_chunk: mode=selective_global_only chunk=64
+[stage0 10:42:39] stage4 selective_chunk: mode=selective_global_only chunk=8
+[stage0 10:43:23] stage4 selective_chunk: mode=all_shared chunk=8192
+[stage0 10:44:02] stage4 selective_chunk: mode=all_shared chunk=64
+[stage0 10:44:41] stage4 selective_chunk: mode=all_shared chunk=8
+[stage0 10:45:25] stage4 qwen_comparator: Qwen/Qwen3.5-35B-A3B-FP8 (language_model_only=True)
+[stage0 10:51:25] Stage 4 confirmation orchestrator complete.

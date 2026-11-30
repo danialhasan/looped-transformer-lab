@@ -1,0 +1,582 @@
+{
+  "arm": "varloop_share_bf16",
+  "model_id": "thinkingmachines/TML-d24-varloop-research",
+  "loop_share_cache": true,
+  "kv_cache_dtype": "auto",
+  "dspark_k": null,
+  "block_size": 16,
+  "utc": "2026-11-30T07:50:34+00:00",
+  "load_time_s": 13.47,
+  "torch_mem_alloc_gb": 19.182,
+  "vllm_memory": {
+    "cache_config": {
+      "block_size": 4,
+      "num_gpu_blocks": 255744,
+      "cache_dtype": "auto",
+      "gpu_memory_utilization": 0.9
+    },
+    "model_config": {
+      "dtype": "torch.bfloat16",
+      "quantization": "inkling2",
+      "max_model_len": 32768
+    },
+    "kv_cache_groups": [
+      {
+        "group_index": 0,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.0.conv_state",
+          "model.layers.8.conv_state",
+          "model.layers.12.conv_state",
+          "model.layers.16.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 1,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.1.conv_state",
+          "model.layers.8.conv_state.pass1",
+          "model.layers.12.conv_state.pass1",
+          "model.layers.16.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 2,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.2.conv_state",
+          "model.layers.8.conv_state.pass2",
+          "model.layers.12.conv_state.pass2",
+          "model.layers.16.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 3,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.3.conv_state",
+          "model.layers.9.conv_state",
+          "model.layers.13.conv_state",
+          "model.layers.17.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 4,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.4.conv_state",
+          "model.layers.9.conv_state.pass1",
+          "model.layers.13.conv_state.pass1",
+          "model.layers.17.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 5,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.5.conv_state",
+          "model.layers.9.conv_state.pass2",
+          "model.layers.13.conv_state.pass2",
+          "model.layers.17.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 6,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.6.conv_state",
+          "model.layers.10.conv_state",
+          "model.layers.14.conv_state",
+          "model.layers.18.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 7,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.6.conv_state.pass1",
+          "model.layers.10.conv_state.pass1",
+          "model.layers.14.conv_state.pass1",
+          "model.layers.19.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 8,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.6.conv_state.pass2",
+          "model.layers.10.conv_state.pass2",
+          "model.layers.14.conv_state.pass2",
+          "model.layers.20.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 9,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.7.conv_state",
+          "model.layers.11.conv_state",
+          "model.layers.15.conv_state",
+          "model.layers.21.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 10,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.7.conv_state.pass1",
+          "model.layers.11.conv_state.pass1",
+          "model.layers.15.conv_state.pass1",
+          "model.layers.22.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 11,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.7.conv_state.pass2",
+          "model.layers.11.conv_state.pass2",
+          "model.layers.15.conv_state.pass2",
+          "model.layers.23.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 12,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.0.attn",
+          "model.layers.6.attn",
+          "model.layers.12.attn",
+          "model.layers.18.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 13,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.1.attn",
+          "model.layers.7.attn",
+          "model.layers.13.attn",
+          "model.layers.19.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 14,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.2.attn",
+          "model.layers.8.attn",
+          "model.layers.14.attn",
+          "model.layers.20.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 15,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.3.attn",
+          "model.layers.9.attn",
+          "model.layers.15.attn",
+          "model.layers.21.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 16,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.4.attn",
+          "model.layers.10.attn",
+          "model.layers.16.attn",
+          "model.layers.22.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 17,
+        "spec_type": "NoneType",
+        "num_layers": 4,
+        "layer_names_sample": [
+          "model.layers.5.attn",
+          "model.layers.11.attn",
+          "model.layers.17.attn",
+          "model.layers.23.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      }
+    ],
+    "kv_num_blocks": 255744,
+    "kv_tensors_count": 18,
+    "kv_total_tensor_bytes": 1206751592448
+  },
+  "serving": {
+    "interactive_b1": {
+      "batch_size": 1,
+      "prompt_tokens": 262,
+      "output_tokens": 192,
+      "wall_s": 1.338,
+      "output_tok_s": 143.54,
+      "usd_per_1m_output_tokens": 5.8055
+    },
+    "batched_b8": {
+      "batch_size": 8,
+      "prompt_tokens": 1254,
+      "output_tokens": 1536,
+      "wall_s": 2.019,
+      "output_tok_s": 760.74,
+      "usd_per_1m_output_tokens": 1.0954
+    },
+    "saturated_b32": {
+      "batch_size": 32,
+      "prompt_tokens": 5016,
+      "output_tokens": 6144,
+      "wall_s": 2.701,
+      "output_tok_s": 2275.04,
+      "usd_per_1m_output_tokens": 0.3663
+    },
+    "longctx_8k_b4": {
+      "batch_size": 4,
+      "prompt_tokens": 25268,
+      "output_tokens": 256,
+      "wall_s": 1.759,
+      "output_tok_s": 145.52,
+      "usd_per_1m_output_tokens": 5.7264
+    }
+  },
+  "quality": {
+    "n_items": 24,
+    "total_pass": 20,
+    "total_acc": 0.8333,
+    "longctx_acc": 1.0,
+    "wall_s": 37.907,
+    "gpu_s_per_successful_task": 1.895,
+    "usd_per_successful_task": 0.001579,
+    "scores": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "items": [
+      {
+        "kind": "coding",
+        "item_id": "code_01_min_window_subseq",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_02_interval_union_k",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1268
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_03_expr_eval_prec",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 2210
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_04_dag_longest_path",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1532
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_05_k_distinct_subarrays",
+        "passed": false,
+        "error_class": "runtime_or_syntax_error",
+        "out_tokens": 888
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_06_lru_ttl_cache",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_07_edit_distance_weighted",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 832
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_08_scheduler_cooldown",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_01_crt_mod",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 658
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_02_recurrence",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 468
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_03_combinatorics_derange",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 393
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_04_graph_paths",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 364
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_05_kv_memory_calc",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_06_probability_exact",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1103
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_07_bitmask_sum",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 603
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_08_matrix_trace",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 585
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s300_L8192_d20",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 212
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s301_L8192_d30",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 306
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s302_L8192_d40",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 219
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s303_L8192_d50",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 242
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s304_L16384_d60",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 248
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s305_L16384_d70",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 311
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s306_L16384_d80",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 333
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s307_L16384_d90",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 270
+      }
+    ]
+  },
+  "status": "ok",
+  "vllm_log_metrics": {
+    "available_kv_cache_gib": 64.08,
+    "gpu_kv_cache_tokens": 75764,
+    "reported_max_concurrency_len": 32768,
+    "reported_max_concurrency_x": 2.31,
+    "model_loading_gib": 17.64
+  }
+}

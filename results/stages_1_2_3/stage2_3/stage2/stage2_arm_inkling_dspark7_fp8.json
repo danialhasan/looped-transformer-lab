@@ -1,0 +1,1665 @@
+{
+  "arm": "inkling_dspark7_fp8",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "loop_share_cache": false,
+  "kv_cache_dtype": "fp8",
+  "dspark_k": 7,
+  "block_size": 16,
+  "utc": "2026-11-30T07:57:22+00:00",
+  "load_time_s": 23.96,
+  "torch_mem_alloc_gb": 20.783,
+  "vllm_memory": {
+    "cache_config": {
+      "block_size": 4,
+      "num_gpu_blocks": 983296,
+      "cache_dtype": "fp8",
+      "gpu_memory_utilization": 0.9
+    },
+    "model_config": {
+      "dtype": "torch.bfloat16",
+      "quantization": "inkling2",
+      "max_model_len": 32768
+    },
+    "kv_cache_groups": [
+      {
+        "group_index": 0,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.0.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 1,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.1.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 2,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.2.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 3,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.3.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 4,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.4.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 5,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.5.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 6,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.6.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 7,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.6.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 8,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.6.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 9,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.7.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 10,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.7.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 11,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.7.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 12,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.8.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 13,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.8.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 14,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.8.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 15,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.9.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 16,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.9.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 17,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.9.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 18,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.10.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 19,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.10.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 20,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.10.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 21,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.11.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 22,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.11.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 23,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.11.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 24,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.12.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 25,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.12.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 26,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.12.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 27,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.13.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 28,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.13.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 29,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.13.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 30,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.14.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 31,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.14.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 32,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.14.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 33,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.15.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 34,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.15.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 35,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.15.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 36,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.16.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 37,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.16.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 38,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.16.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 39,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.17.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 40,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.17.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 41,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.17.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 42,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.18.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 43,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.19.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 44,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.20.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 45,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.21.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 46,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.22.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 47,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.23.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 48,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.0.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 49,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.1.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 50,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.2.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 51,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.3.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 52,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.4.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 53,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.6.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 54,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.6.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 55,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.6.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 56,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.7.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 57,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.7.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 58,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.7.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 59,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.8.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 60,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.8.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 61,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.8.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 62,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.9.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 63,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.9.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 64,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.9.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 65,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.10.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 66,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.10.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 67,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.10.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 68,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.12.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 69,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.12.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 70,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.12.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 71,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.13.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 72,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.13.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 73,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.13.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 74,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.14.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 75,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.14.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 76,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.14.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 77,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.15.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 78,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.15.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 79,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.15.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 80,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.16.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 81,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.16.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 82,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.16.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 83,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.18.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 84,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.19.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 85,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.20.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 86,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.21.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 87,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.22.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 88,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.5.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 89,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.11.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 90,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.11.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 91,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.11.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 92,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.17.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 93,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.17.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 94,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.17.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 95,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.23.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 96,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.0.self_attn.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 97,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.2.self_attn.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 98,
+        "spec_type": "NoneType",
+        "num_layers": 1,
+        "layer_names_sample": [
+          "model.layers.1.self_attn.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      }
+    ],
+    "kv_num_blocks": 983296,
+    "kv_tensors_count": 99,
+    "kv_total_tensor_bytes": 6379687378944
+  },
+  "serving": {
+    "interactive_b1": {
+      "batch_size": 1,
+      "prompt_tokens": 262,
+      "output_tokens": 192,
+      "wall_s": 0.556,
+      "output_tok_s": 345.52,
+      "usd_per_1m_output_tokens": 2.4118
+    },
+    "batched_b8": {
+      "batch_size": 8,
+      "prompt_tokens": 1254,
+      "output_tokens": 1536,
+      "wall_s": 1.676,
+      "output_tok_s": 916.69,
+      "usd_per_1m_output_tokens": 0.9091
+    },
+    "saturated_b32": {
+      "batch_size": 32,
+      "prompt_tokens": 5016,
+      "output_tokens": 6144,
+      "wall_s": 2.194,
+      "output_tok_s": 2800.61,
+      "usd_per_1m_output_tokens": 0.2976
+    },
+    "longctx_8k_b4": {
+      "batch_size": 4,
+      "prompt_tokens": 25268,
+      "output_tokens": 256,
+      "wall_s": 1.733,
+      "output_tok_s": 147.71,
+      "usd_per_1m_output_tokens": 5.6418
+    }
+  },
+  "quality": {
+    "n_items": 24,
+    "total_pass": 20,
+    "total_acc": 0.8333,
+    "longctx_acc": 1.0,
+    "wall_s": 22.42,
+    "gpu_s_per_successful_task": 1.121,
+    "usd_per_successful_task": 0.000934,
+    "scores": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "items": [
+      {
+        "kind": "coding",
+        "item_id": "code_01_min_window_subseq",
+        "passed": false,
+        "error_class": "substantive_wrong_answer",
+        "out_tokens": 2277
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_02_interval_union_k",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 2507
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_03_expr_eval_prec",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_04_dag_longest_path",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1531
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_05_k_distinct_subarrays",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 809
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_06_lru_ttl_cache",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_07_edit_distance_weighted",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1167
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_08_scheduler_cooldown",
+        "passed": false,
+        "error_class": "substantive_wrong_answer",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_01_crt_mod",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 565
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_02_recurrence",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 410
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_03_combinatorics_derange",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 360
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_04_graph_paths",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 463
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_05_kv_memory_calc",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 2225
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_06_probability_exact",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 837
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_07_bitmask_sum",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 527
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_08_matrix_trace",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 499
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s300_L8192_d20",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 209
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s301_L8192_d30",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 223
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s302_L8192_d40",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 312
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s303_L8192_d50",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 293
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s304_L16384_d60",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 302
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s305_L16384_d70",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 237
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s306_L16384_d80",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 269
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s307_L16384_d90",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 266
+      }
+    ]
+  },
+  "status": "ok",
+  "vllm_log_metrics": {
+    "available_kv_cache_gib": 62.68,
+    "gpu_kv_cache_tokens": 72421,
+    "reported_max_concurrency_len": 32768,
+    "reported_max_concurrency_x": 2.21,
+    "model_loading_gib": 18.53,
+    "kernel_log_lines": [
+      "FlashAttention version 2"
+    ]
+  }
+}

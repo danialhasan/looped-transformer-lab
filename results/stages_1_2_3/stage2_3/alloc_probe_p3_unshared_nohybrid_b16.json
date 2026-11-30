@@ -1,0 +1,32 @@
+{
+  "worker": "allocator_probe",
+  "tag": "p3_unshared_nohybrid_b16",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "loop_share_cache": false,
+  "kv_cache_dtype": "auto",
+  "block_size": 16,
+  "disable_hybrid_kv_cache_manager": true,
+  "utc": "2026-11-30T07:43:28+00:00",
+  "num_blocks": 4256,
+  "num_kv_cache_groups": 1,
+  "kv_cache_groups_detailed": [
+    {
+      "group_index": 0,
+      "num_layers": 96,
+      "layer_names_sample": [
+        "model.layers.0.conv_state",
+        "model.layers.0.attn",
+        "model.layers.1.conv_state",
+        "model.layers.1.attn"
+      ]
+    }
+  ],
+  "status": "ok",
+  "vllm_log_metrics": {
+    "available_kv_cache_gib": 64.08,
+    "gpu_kv_cache_tokens": 68096,
+    "reported_max_concurrency_len": 32768,
+    "reported_max_concurrency_x": 2.08,
+    "model_loading_gib": 17.64
+  }
+}

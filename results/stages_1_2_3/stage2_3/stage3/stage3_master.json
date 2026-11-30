@@ -1,0 +1,309 @@
+{
+  "stage": "stage3",
+  "started_utc": "2026-11-30T07:58:27+00:00",
+  "external_comparator": "Qwen/Qwen3.5-35B-A3B-FP8",
+  "results": {
+    "varloop_p1": {
+      "status": "ok",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.6923,
+      "coding_acc": 0.125,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 1.0,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 1.549,
+      "usd_per_successful_task": 0.00129,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 0.679,
+          "output_tok_s": 282.62,
+          "usd_per_1m_output_tokens": 2.9486
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 3.478,
+          "output_tok_s": 883.25,
+          "usd_per_1m_output_tokens": 0.9435
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 65.37,
+        "gpu_kv_cache_tokens": 140750,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 4.3,
+        "model_loading_gib": 17.64
+      }
+    },
+    "varloop_p3": {
+      "status": "ok",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.8077,
+      "coding_acc": 0.5,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 1.0,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 2.041,
+      "usd_per_successful_task": 0.0017,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 1.332,
+          "output_tok_s": 144.12,
+          "usd_per_1m_output_tokens": 5.782
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 2.265,
+          "output_tok_s": 1356.05,
+          "usd_per_1m_output_tokens": 0.6145
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.1,
+        "gpu_kv_cache_tokens": 68354,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.09,
+        "model_loading_gib": 17.64
+      }
+    },
+    "varloop_p4": {
+      "status": "ok",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.7692,
+      "coding_acc": 0.5,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 0.8333,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 2.684,
+      "usd_per_successful_task": 0.002237,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 1.646,
+          "output_tok_s": 116.68,
+          "usd_per_1m_output_tokens": 7.1421
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 2.797,
+          "output_tok_s": 1098.15,
+          "usd_per_1m_output_tokens": 0.7589
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.1,
+        "gpu_kv_cache_tokens": 54642,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 1.67,
+        "model_loading_gib": 17.64
+      }
+    },
+    "varloop_p5": {
+      "status": "ok",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.8462,
+      "coding_acc": 0.625,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 1.0,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 3.068,
+      "usd_per_successful_task": 0.002557,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 1.95,
+          "output_tok_s": 98.45,
+          "usd_per_1m_output_tokens": 8.4643
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 3.336,
+          "output_tok_s": 920.91,
+          "usd_per_1m_output_tokens": 0.9049
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.1,
+        "gpu_kv_cache_tokens": 45518,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 1.39,
+        "model_loading_gib": 17.64
+      }
+    },
+    "varloop_p3_share_fp8": {
+      "status": "ok",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.8846,
+      "coding_acc": 0.75,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 1.0,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 1.644,
+      "usd_per_successful_task": 0.00137,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 1.324,
+          "output_tok_s": 145.04,
+          "usd_per_1m_output_tokens": 5.7454
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 2.252,
+          "output_tok_s": 1364.25,
+          "usd_per_1m_output_tokens": 0.6108
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 64.1,
+        "gpu_kv_cache_tokens": 80418,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.45,
+        "model_loading_gib": 17.64
+      }
+    },
+    "inkling_dspark7_bf16": {
+      "status": "ok",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.8846,
+      "coding_acc": 0.75,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 1.0,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 1.301,
+      "usd_per_successful_task": 0.001084,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 0.995,
+          "output_tok_s": 192.97,
+          "usd_per_1m_output_tokens": 4.3184
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 1.946,
+          "output_tok_s": 1578.6,
+          "usd_per_1m_output_tokens": 0.5279
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 62.78,
+        "gpu_kv_cache_tokens": 58546,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 1.79,
+        "model_loading_gib": 18.45,
+        "kernel_log_lines": [
+          "FlashAttention version 2"
+        ]
+      }
+    },
+    "inkling_dspark7_fp8": {
+      "status": "ok",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": 0.8077,
+      "coding_acc": 0.5,
+      "reasoning_acc": 0.8333,
+      "safety_acc": 1.0,
+      "longctx_acc": 1.0,
+      "gpu_s_per_successful_task": 1.474,
+      "usd_per_successful_task": 0.001229,
+      "serving": {
+        "batch_1": {
+          "output_tokens": 192,
+          "wall_s": 0.542,
+          "output_tok_s": 354.49,
+          "usd_per_1m_output_tokens": 2.3508
+        },
+        "batch_16": {
+          "output_tokens": 3072,
+          "wall_s": 4.107,
+          "output_tok_s": 748.06,
+          "usd_per_1m_output_tokens": 1.114
+        }
+      },
+      "vllm_log_metrics": {
+        "available_kv_cache_gib": 62.78,
+        "gpu_kv_cache_tokens": 72997,
+        "reported_max_concurrency_len": 32768,
+        "reported_max_concurrency_x": 2.23,
+        "model_loading_gib": 18.45,
+        "kernel_log_lines": [
+          "FlashAttention version 2"
+        ]
+      }
+    },
+    "qwen35_35b_a3b_comparator": {
+      "status": "error",
+      "model_id": "Qwen/Qwen3.5-35B-A3B-FP8",
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_acc": null,
+      "coding_acc": null,
+      "reasoning_acc": null,
+      "safety_acc": null,
+      "longctx_acc": null,
+      "gpu_s_per_successful_task": null,
+      "usd_per_successful_task": null,
+      "serving": null,
+      "vllm_log_metrics": {
+        "model_loading_gib": 34.15,
+        "kernel_log_lines": [
+          "FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).",
+          "FlashAttention version 2"
+        ]
+      }
+    }
+  },
+  "heldout_local_minimum_p3_p4_p5": {
+    "n_problems": 26,
+    "delta": 0.02,
+    "mean_p3": 0.8076923076923077,
+    "mean_p4": 0.7692307692307693,
+    "mean_p5": 0.8461538461538461,
+    "a3_minus_a4": {
+      "mean": 0.038461538461538464,
+      "ci95": [
+        -0.11538461538461539,
+        0.19230769230769232
+      ],
+      "discordance": 0.19230769230769232,
+      "n_for_power": 3770
+    },
+    "a5_minus_a4": {
+      "mean": 0.07692307692307693,
+      "ci95": [
+        -0.11538461538461539,
+        0.2692307692307692
+      ],
+      "discordance": 0.23076923076923078,
+      "n_for_power": 4524
+    },
+    "curvature": {
+      "mean": 0.057692307692307696,
+      "ci95": [
+        -0.11538461538461539,
+        0.23076923076923078
+      ]
+    },
+    "both_arms_confirmed": false,
+    "verdict": "INCONCLUSIVE_UNDERPOWERED"
+  },
+  "heldout_noninferiority_share_fp8_vs_bf16": {
+    "n_problems": 26,
+    "margin": 0.05,
+    "mean_diff": 0.07692307692307693,
+    "ci95": [
+      0.0,
+      0.19230769230769232
+    ],
+    "noninferior": true
+  },
+  "finished_utc": "2026-11-30T08:09:55+00:00"
+}

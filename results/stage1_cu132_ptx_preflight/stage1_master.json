@@ -1,0 +1,142 @@
+{
+  "stage": "stage1",
+  "started_utc": "2026-11-30T05:45:10+00:00",
+  "untruncated_pilot": {
+    "P1": {
+      "status": "error",
+      "total_acc": null,
+      "coding_acc": null,
+      "reasoning_acc": null,
+      "mean_output_tokens": null,
+      "error_classes": null,
+      "gpu_s_per_successful_task": null
+    },
+    "P2": {
+      "status": "error",
+      "total_acc": null,
+      "coding_acc": null,
+      "reasoning_acc": null,
+      "mean_output_tokens": null,
+      "error_classes": null,
+      "gpu_s_per_successful_task": null
+    },
+    "P3": {
+      "status": "error",
+      "total_acc": null,
+      "coding_acc": null,
+      "reasoning_acc": null,
+      "mean_output_tokens": null,
+      "error_classes": null,
+      "gpu_s_per_successful_task": null
+    },
+    "P4": {
+      "status": "error",
+      "total_acc": null,
+      "coding_acc": null,
+      "reasoning_acc": null,
+      "mean_output_tokens": null,
+      "error_classes": null,
+      "gpu_s_per_successful_task": null
+    },
+    "P5": {
+      "status": "error",
+      "total_acc": null,
+      "coding_acc": null,
+      "reasoning_acc": null,
+      "mean_output_tokens": null,
+      "error_classes": null,
+      "gpu_s_per_successful_task": null
+    }
+  },
+  "causal_runs": [
+    {
+      "passes": 4,
+      "group": "all",
+      "status": "error",
+      "observed_blends_per_stream": null,
+      "identity_cold_audit_pass": null,
+      "max_identity_blend_tensor_err": null,
+      "gate_to_payload_ratio": null,
+      "null_control_max_abs_delta": null,
+      "arm_summary": null
+    },
+    {
+      "passes": 4,
+      "group": "early_core",
+      "status": "error",
+      "observed_blends_per_stream": null,
+      "identity_cold_audit_pass": null,
+      "max_identity_blend_tensor_err": null,
+      "gate_to_payload_ratio": null,
+      "null_control_max_abs_delta": null,
+      "arm_summary": null
+    },
+    {
+      "passes": 4,
+      "group": "late_core",
+      "status": "error",
+      "observed_blends_per_stream": null,
+      "identity_cold_audit_pass": null,
+      "max_identity_blend_tensor_err": null,
+      "gate_to_payload_ratio": null,
+      "null_control_max_abs_delta": null,
+      "arm_summary": null
+    },
+    {
+      "passes": 4,
+      "group": "attn",
+      "status": "error",
+      "observed_blends_per_stream": null,
+      "identity_cold_audit_pass": null,
+      "max_identity_blend_tensor_err": null,
+      "gate_to_payload_ratio": null,
+      "null_control_max_abs_delta": null,
+      "arm_summary": null
+    },
+    {
+      "passes": 4,
+      "group": "mlp",
+      "status": "error",
+      "observed_blends_per_stream": null,
+      "identity_cold_audit_pass": null,
+      "max_identity_blend_tensor_err": null,
+      "gate_to_payload_ratio": null,
+      "null_control_max_abs_delta": null,
+      "arm_summary": null
+    },
+    {
+      "passes": 3,
+      "group": "all",
+      "status": "error",
+      "observed_blends_per_stream": null,
+      "identity_cold_audit_pass": null,
+      "max_identity_blend_tensor_err": null,
+      "gate_to_payload_ratio": null,
+      "null_control_max_abs_delta": null,
+      "arm_summary": null
+    }
+  ],
+  "posttrain_runs": [
+    {
+      "arm": "controller_fixed3",
+      "status": "error",
+      "trainable_numel": null,
+      "before": null,
+      "after": null,
+      "train_lp_gain": null,
+      "val_lp_gain": null,
+      "val_acc_gain": null
+    },
+    {
+      "arm": "readout_fixed3",
+      "status": "error",
+      "trainable_numel": null,
+      "before": null,
+      "after": null,
+      "train_lp_gain": null,
+      "val_lp_gain": null,
+      "val_acc_gain": null
+    }
+  ],
+  "finished_utc": "2026-11-30T05:50:04+00:00"
+}

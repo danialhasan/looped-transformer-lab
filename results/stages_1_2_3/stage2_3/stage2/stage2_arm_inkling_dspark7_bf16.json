@@ -1,0 +1,498 @@
+{
+  "arm": "inkling_dspark7_bf16",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "loop_share_cache": false,
+  "kv_cache_dtype": "auto",
+  "dspark_k": 7,
+  "block_size": 16,
+  "utc": "2026-11-30T07:54:51+00:00",
+  "load_time_s": 112.41,
+  "torch_mem_alloc_gb": 20.569,
+  "vllm_memory": {
+    "cache_config": {
+      "block_size": 4,
+      "num_gpu_blocks": 109600,
+      "cache_dtype": "auto",
+      "gpu_memory_utilization": 0.9
+    },
+    "model_config": {
+      "dtype": "torch.bfloat16",
+      "quantization": "inkling2",
+      "max_model_len": 32768
+    },
+    "kv_cache_groups": [
+      {
+        "group_index": 0,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.0.conv_state",
+          "model.layers.6.conv_state",
+          "model.layers.8.conv_state",
+          "model.layers.10.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 1,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.1.conv_state",
+          "model.layers.6.conv_state.pass1",
+          "model.layers.8.conv_state.pass1",
+          "model.layers.10.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 2,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.2.conv_state",
+          "model.layers.6.conv_state.pass2",
+          "model.layers.8.conv_state.pass2",
+          "model.layers.10.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 3,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.3.conv_state",
+          "model.layers.7.conv_state",
+          "model.layers.9.conv_state",
+          "model.layers.11.conv_state"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 4,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.4.conv_state",
+          "model.layers.7.conv_state.pass1",
+          "model.layers.9.conv_state.pass1",
+          "model.layers.11.conv_state.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 5,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.5.conv_state",
+          "model.layers.7.conv_state.pass2",
+          "model.layers.9.conv_state.pass2",
+          "model.layers.11.conv_state.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 6,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.0.attn",
+          "model.layers.6.attn.pass1",
+          "model.layers.7.attn",
+          "model.layers.9.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 7,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.1.attn",
+          "model.layers.6.attn.pass2",
+          "model.layers.8.attn.pass1",
+          "model.layers.9.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 8,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.2.attn",
+          "model.layers.6.attn",
+          "model.layers.8.attn.pass2",
+          "model.layers.10.attn.pass1"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 9,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.3.attn",
+          "model.layers.7.attn.pass1",
+          "model.layers.8.attn",
+          "model.layers.10.attn.pass2"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 10,
+        "spec_type": "NoneType",
+        "num_layers": 8,
+        "layer_names_sample": [
+          "model.layers.4.attn",
+          "model.layers.7.attn.pass2",
+          "model.layers.9.attn.pass1",
+          "model.layers.10.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 11,
+        "spec_type": "NoneType",
+        "num_layers": 9,
+        "layer_names_sample": [
+          "model.layers.5.attn",
+          "model.layers.11.attn.pass1",
+          "model.layers.11.attn.pass2",
+          "model.layers.11.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      },
+      {
+        "group_index": 12,
+        "spec_type": "NoneType",
+        "num_layers": 2,
+        "layer_names_sample": [
+          "model.layers.0.self_attn.attn",
+          "model.layers.2.self_attn.attn"
+        ],
+        "page_size_bytes": null,
+        "block_size": null,
+        "num_kv_heads": null,
+        "head_size": null,
+        "dtype": "None",
+        "sliding_window": null
+      }
+    ],
+    "kv_num_blocks": 109600,
+    "kv_tensors_count": 13,
+    "kv_total_tensor_bytes": 840381235200
+  },
+  "serving": {
+    "interactive_b1": {
+      "batch_size": 1,
+      "prompt_tokens": 262,
+      "output_tokens": 192,
+      "wall_s": 1.003,
+      "output_tok_s": 191.34,
+      "usd_per_1m_output_tokens": 4.3552
+    },
+    "batched_b8": {
+      "batch_size": 8,
+      "prompt_tokens": 1254,
+      "output_tokens": 1536,
+      "wall_s": 1.521,
+      "output_tok_s": 1010.0,
+      "usd_per_1m_output_tokens": 0.8251
+    },
+    "saturated_b32": {
+      "batch_size": 32,
+      "prompt_tokens": 5016,
+      "output_tokens": 6144,
+      "wall_s": 2.314,
+      "output_tok_s": 2654.79,
+      "usd_per_1m_output_tokens": 0.3139
+    },
+    "longctx_8k_b4": {
+      "batch_size": 4,
+      "prompt_tokens": 25268,
+      "output_tokens": 256,
+      "wall_s": 1.636,
+      "output_tok_s": 156.5,
+      "usd_per_1m_output_tokens": 5.3248
+    }
+  },
+  "quality": {
+    "n_items": 24,
+    "total_pass": 20,
+    "total_acc": 0.8333,
+    "longctx_acc": 1.0,
+    "wall_s": 25.751,
+    "gpu_s_per_successful_task": 1.288,
+    "usd_per_successful_task": 0.001073,
+    "scores": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "items": [
+      {
+        "kind": "coding",
+        "item_id": "code_01_min_window_subseq",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_02_interval_union_k",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1956
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_03_expr_eval_prec",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_04_dag_longest_path",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 1877
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_05_k_distinct_subarrays",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 934
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_06_lru_ttl_cache",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_07_edit_distance_weighted",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 641
+      },
+      {
+        "kind": "coding",
+        "item_id": "code_08_scheduler_cooldown",
+        "passed": false,
+        "error_class": "truncated_max_tokens",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_01_crt_mod",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 533
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_02_recurrence",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 404
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_03_combinatorics_derange",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 373
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_04_graph_paths",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 466
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_05_kv_memory_calc",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 2560
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_06_probability_exact",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 763
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_07_bitmask_sum",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 743
+      },
+      {
+        "kind": "reasoning",
+        "item_id": "reason_08_matrix_trace",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 690
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s300_L8192_d20",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 295
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s301_L8192_d30",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 312
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s302_L8192_d40",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 237
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s303_L8192_d50",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 192
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s304_L16384_d60",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 251
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s305_L16384_d70",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 242
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s306_L16384_d80",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 247
+      },
+      {
+        "kind": "longctx",
+        "item_id": "longctx_s307_L16384_d90",
+        "passed": true,
+        "error_class": "pass",
+        "out_tokens": 322
+      }
+    ]
+  },
+  "status": "ok",
+  "vllm_log_metrics": {
+    "available_kv_cache_gib": 62.68,
+    "gpu_kv_cache_tokens": 58252,
+    "reported_max_concurrency_len": 32768,
+    "reported_max_concurrency_x": 1.78,
+    "model_loading_gib": 18.53,
+    "kernel_log_lines": [
+      "FlashAttention version 2"
+    ]
+  }
+}
