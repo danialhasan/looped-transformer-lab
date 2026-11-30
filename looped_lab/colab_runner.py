@@ -436,39 +436,50 @@ def run_remote_stage(
             raise RuntimeError(f"Bundle extraction failed: {out}")
 
         full_args = ["--out-dir", remote_out] + list(script_args or [])
-        exec_meta = sess.run_detached_python(
-            remote_script=f"{REMOTE_ROOT}/looped_lab/{remote_script_name}",
-            script_args=full_args,
-            log_path=remote_log,
-            pid_path=remote_pid,
-            exit_path=remote_exit,
-            poll_interval_s=25,
-            max_wall_s=max_wall_s,
-            cu_cap=cu_cap,
-            start_cu=start_cu,
-        )
-        run_summary["remote_exec"] = exec_meta
-
-        pack_code = (
-            "import os, tarfile\n"
-            f"with tarfile.open('/content/{stage_name}_receipts.tgz', 'w:gz') as tar:\n"
-            f"    if os.path.exists({remote_out!r}): tar.add({remote_out!r}, arcname='out')\n"
-            f"    if os.path.exists({remote_log!r}): tar.add({remote_log!r}, arcname='{stage_name}_remote.log')\n"
-            "print('RECEIPTS_PACKED')\n"
-        )
-        sess.exec_short(pack_code, timeout=120)
-        local_tgz = stage_dir / f"{stage_name}_receipts.tgz"
-        sess.download(f"/content/{stage_name}_receipts.tgz", local_tgz)
-        with tarfile.open(local_tgz, "r:gz") as tar:
-            for member in tar.getmembers():
-                if member.isfile():
-                    dest_name = member.name[4:] if member.name.startswith("out/") else member.name
-                    dest_path = stage_dir / dest_name
-                    dest_path.parent.mkdir(parents=True, exist_ok=True)
-                    src = tar.extractfile(member)
-                    if src is not None:
-                        dest_path.write_bytes(src.read())
-        local_tgz.unlink(missing_ok=True)
+        try:
+            exec_meta = sess.run_detached_python(
+                remote_script=f"{REMOTE_ROOT}/looped_lab/{remote_script_name}",
+                script_args=full_args,
+                log_path=remote_log,
+                pid_path=remote_pid,
+                exit_path=remote_exit,
+                poll_interval_s=25,
+                max_wall_s=max_wall_s,
+                cu_cap=cu_cap,
+                start_cu=start_cu,
+            )
+            run_summary["remote_exec"] = exec_meta
+        except Exception as exc:  # noqa: BLE001
+            run_summary["remote_exec_error"] = f"{type(exc).__name__}: {exc}"
+            log(f"remote_exec interrupted ({run_summary['remote_exec_error']}); salvaging completed receipts before teardown")
+            raise
+        finally:
+            if sess.started:
+                try:
+                    pack_code = (
+                        "import os, tarfile\n"
+                        f"with tarfile.open('/content/{stage_name}_receipts.tgz', 'w:gz') as tar:\n"
+                        f"    if os.path.exists({remote_out!r}): tar.add({remote_out!r}, arcname='out')\n"
+                        f"    if os.path.exists({remote_log!r}): tar.add({remote_log!r}, arcname='{stage_name}_remote.log')\n"
+                        "print('RECEIPTS_PACKED')\n"
+                    )
+                    sess.exec_short(pack_code, timeout=120)
+                    local_tgz = stage_dir / f"{stage_name}_receipts.tgz"
+                    sess.download(f"/content/{stage_name}_receipts.tgz", local_tgz)
+                    with tarfile.open(local_tgz, "r:gz") as tar:
+                        for member in tar.getmembers():
+                            if member.isfile():
+                                dest_name = member.name[4:] if member.name.startswith("out/") else member.name
+                                dest_path = stage_dir / dest_name
+                                dest_path.parent.mkdir(parents=True, exist_ok=True)
+                                src = tar.extractfile(member)
+                                if src is not None:
+                                    dest_path.write_bytes(src.read())
+                    local_tgz.unlink(missing_ok=True)
+                    log(f"downloaded receipts into {stage_dir}")
+                except Exception as dl_exc:  # noqa: BLE001
+                    run_summary["download_error"] = f"{type(dl_exc).__name__}: {dl_exc}"
+                    log(f"receipt salvage error: {dl_exc}")
     finally:
         teardown = sess.stop()
         usage_after = sess.usage()

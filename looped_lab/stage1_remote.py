@@ -512,7 +512,7 @@ def worker_causal_suite(out_dir: Path, passes: int, group_filter: str) -> None:
 # Worker 1C: Matched-Capacity 0.11% Controller-Only vs. Readout-Only Post-Training Showdown
 # ---------------------------------------------------------------------------------------------
 
-def worker_posttrain_showdown(out_dir: Path, arm: str, steps: int = 10) -> None:
+def worker_posttrain_showdown(out_dir: Path, arm: str, steps: int = 20) -> None:
     """Matched-capacity (28,311,552 params = 0.107%) antithetic MeZO/ES on live quantized checkpoint."""
     _require_real_cuda()
     import torch
@@ -535,36 +535,53 @@ def worker_posttrain_showdown(out_dir: Path, arm: str, steps: int = 10) -> None:
         model = _get_inprocess_model(llm)
         loop_layers = _find_loop_layers(model)
         # Stacked buffers alias Inkling2MessageController weights directly (verified in loop.py)
-        ctrl_tensors = []
-        for _lid, _name, layer in loop_layers:
-            ctrl_tensors.append(layer.controller_down)
-            ctrl_tensors.append(layer.controller_gain_forget)
-        ctrl_budget = sum(t.numel() for t in ctrl_tensors)
+        ctrl_slices: list[tuple[str, Any]] = []
+        for lid, _name, layer in loop_layers:
+            ctrl_slices.append((f"layer{lid}.controller_down", layer.controller_down))
+            ctrl_slices.append((f"layer{lid}.controller_gain_forget", layer.controller_gain_forget))
+        ctrl_budget = sum(t.numel() for _, t in ctrl_slices)
 
+        trainable_slices: list[tuple[str, Any]] = []
         if arm.startswith("controller"):
-            trainable = ctrl_tensors
+            trainable_slices = ctrl_slices
         elif arm.startswith("readout"):
-            # Match exact ~28.31M parameter budget on coda/lm_head BF16 weights (controllers frozen)
+            # Strictly match the exact 28,311,552 parameter budget on coda/lm_head BF16 weights
+            # (controllers frozen). Slice along dim 0 when a single tensor exceeds remaining budget.
             cands = [
                 (n, p) for n, p in model.named_parameters()
                 if p.dtype in (torch.bfloat16, torch.float16, torch.float32)
-                and any(k in n.lower() for k in ("lm_head", ".18.", ".19.", ".20.", ".21.", ".22.", ".23."))
+                and any(k in n.lower() for k in (".18.", ".19.", ".20.", ".21.", ".22.", ".23.", "lm_head"))
                 and "controller" not in n.lower()
             ]
-            trainable = []
+            # Prefer coda layers (.18..23) first, then lm_head slice to hit exact ctrl_budget
+            cands.sort(key=lambda item: (1 if "lm_head" in item[0].lower() else 0, item[0]))
             running = 0
-            for _, p in cands:
-                if running >= ctrl_budget:
+            for pname, p in cands:
+                rem = ctrl_budget - running
+                if rem <= 0:
                     break
-                trainable.append(p)
-                running += p.numel()
+                if p.numel() <= rem:
+                    trainable_slices.append((pname, p.data))
+                    running += p.numel()
+                elif p.ndim >= 2:
+                    row_stride = p[0].numel()
+                    rows = rem // row_stride
+                    if rows > 0:
+                        trainable_slices.append((f"{pname}[:{rows}]", p.data[:rows]))
+                        running += rows * row_stride
+                else:
+                    trainable_slices.append((f"{pname}[:{rem}]", p.data[:rem]))
+                    running += rem
         else:
             raise ValueError(f"Unknown posttrain arm: {arm}")
 
+        trainable = [t for _, t in trainable_slices]
         trainable_numel = sum(t.numel() for t in trainable)
         rec["controller_budget_numel"] = ctrl_budget
         rec["trainable_numel"] = trainable_numel
+        rec["capacity_match_ratio"] = round(trainable_numel / max(ctrl_budget, 1), 6)
         rec["trainable_fraction_of_26_4b"] = round(trainable_numel / 26.4e9, 6)
+        rec["trainable_param_names_sample"] = [n for n, _ in trainable_slices[:16]]
 
         tok = llm.get_tokenizer()
         # Use verifiable reasoning & safety answer-margin prompts (train=8, val=8, disjoint from Stage 3 heldout!)
@@ -601,7 +618,7 @@ def worker_posttrain_showdown(out_dir: Path, arm: str, steps: int = 10) -> None:
             for idx, t in enumerate(trainable):
                 gen = torch.Generator(device=t.device).manual_seed(seed * 1009 + idx)
                 noise = torch.randn(t.shape, generator=gen, device=t.device, dtype=t.dtype)
-                t.data.add_(noise, alpha=scale)
+                t.add_(noise, alpha=scale)
 
         base_train = eval_items(train_items)
         base_val = eval_items(val_items)
@@ -610,7 +627,8 @@ def worker_posttrain_showdown(out_dir: Path, arm: str, steps: int = 10) -> None:
         sigma = 2e-3
         lr = 1e-3
         history = []
-        best_val = base_val["mean_target_lp"]
+        best_val_lp = base_val["mean_target_lp"]
+        best_step = 0
         for step in range(1, steps + 1):
             step_seed = 8000 + step * 53
             perturb(step_seed, +sigma)
@@ -620,17 +638,28 @@ def worker_posttrain_showdown(out_dir: Path, arm: str, steps: int = 10) -> None:
             grad_est = max(-5.0, min(5.0, (r_plus - r_minus) / (2.0 * sigma)))
             perturb(step_seed, +sigma + lr * grad_est)
             cur_tr = eval_items(train_items)
-            history.append({
+            row: dict[str, Any] = {
                 "step": step,
                 "r_plus": r_plus,
                 "r_minus": r_minus,
                 "grad_est": round(grad_est, 5),
                 "train_lp": cur_tr["mean_target_lp"],
-            })
+                "train_acc": cur_tr["top1_acc"],
+            }
+            if step % 5 == 0 or step == steps:
+                cur_val = eval_items(val_items)
+                row["val_lp"] = cur_val["mean_target_lp"]
+                row["val_acc"] = cur_val["top1_acc"]
+                if cur_val["mean_target_lp"] > best_val_lp:
+                    best_val_lp = cur_val["mean_target_lp"]
+                    best_step = step
+            history.append(row)
 
         after_train = eval_items(train_items)
         after_val = eval_items(val_items)
         rec["after"] = {"train": after_train, "val": after_val}
+        rec["best_val_step"] = best_step
+        rec["best_val_lp"] = best_val_lp
         rec["train_lp_gain"] = round(after_train["mean_target_lp"] - base_train["mean_target_lp"], 5)
         rec["val_lp_gain"] = round(after_val["mean_target_lp"] - base_val["mean_target_lp"], 5)
         rec["val_acc_gain"] = round(after_val["top1_acc"] - base_val["top1_acc"], 4)
@@ -650,7 +679,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--passes", type=int, default=4)
     parser.add_argument("--group", default="all")
     parser.add_argument("--arm", default="controller_fixed3")
-    parser.add_argument("--steps", type=int, default=10)
+    parser.add_argument("--steps", type=int, default=20)
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out_dir)
@@ -667,9 +696,13 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     step_setup(out_dir)
+    # Record live GPU hardware / Blackwell native FP4 env receipt on this runtime
+    run_cmd([worker_python(), str(SCRIPT_ROOT / "looped_lab" / "stage0_remote.py"),
+             "--out-dir", str(out_dir), "--worker", "env_audit"], timeout=300)
     master: dict[str, Any] = {
         "stage": "stage1",
         "started_utc": utc_now(),
+        "env_receipt": read_json(out_dir / "env_receipt.json", {}),
         "untruncated_pilot": {},
         "causal_runs": [],
         "posttrain_runs": [],

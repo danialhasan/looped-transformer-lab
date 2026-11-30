@@ -102,11 +102,8 @@ def _make_serving_llm(
         kwargs["hf_overrides"] = hf_overrides
     if speculative_config:
         kwargs["speculative_config"] = dict(speculative_config)
-    sig = inspect.signature(LLM.__init__)
-    if "language_model_only" in sig.parameters:
+    if "thinkingmachines/" in model_id:
         kwargs["language_model_only"] = True
-    elif "limit_mm_per_prompt" in sig.parameters:
-        kwargs["limit_mm_per_prompt"] = {"image": 0, "video": 0}
     return LLM(**kwargs)
 
 
@@ -271,6 +268,7 @@ def main(argv: list[str] | None = None) -> None:
     step_setup(out_dir)
     arms_spec = [
         ("varloop_bf16_baseline", VARLOOP_MODEL, False, "auto", None, 16),
+        ("varloop_bf16_b64", VARLOOP_MODEL, False, "auto", None, 64),
         ("varloop_fp8_kv", VARLOOP_MODEL, False, "fp8", None, 16),
         ("varloop_share_bf16", VARLOOP_MODEL, True, "auto", None, 16),
         ("varloop_share_fp8_b32", VARLOOP_MODEL, True, "fp8", None, 32),
@@ -310,7 +308,7 @@ def main(argv: list[str] | None = None) -> None:
     if base_res.get("status") == "ok":
         base_scores = base_res["quality"]["scores"]
         ni_table = {}
-        for arm in ("varloop_fp8_kv", "varloop_share_bf16", "varloop_share_fp8_b32"):
+        for arm in ("varloop_bf16_b64", "varloop_fp8_kv", "varloop_share_bf16", "varloop_share_fp8_b32"):
             cand_res = read_json(out_dir / f"stage2_arm_{arm}.json", {})
             if cand_res.get("status") == "ok":
                 ni_table[arm] = strict_noninferiority_test(cand_res["quality"]["scores"], base_scores, margin=0.05)

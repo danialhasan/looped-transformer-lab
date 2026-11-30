@@ -94,11 +94,8 @@ def _make_stage3_llm(
         kwargs["hf_overrides"] = hf_overrides
     if speculative_config:
         kwargs["speculative_config"] = dict(speculative_config)
-    sig = inspect.signature(LLM.__init__)
-    if "language_model_only" in sig.parameters and "thinkingmachines/" in model_id:
+    if "thinkingmachines/" in model_id:
         kwargs["language_model_only"] = True
-    elif "limit_mm_per_prompt" in sig.parameters:
-        kwargs["limit_mm_per_prompt"] = {"image": 0, "video": 0}
     return LLM(**kwargs)
 
 

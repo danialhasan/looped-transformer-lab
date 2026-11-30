@@ -154,11 +154,12 @@ def step_setup(out_dir: Path) -> dict[str, Any]:
             install_log += f"$ uv venv --python 3.12\nrc={rc}\n{out[-800:]}\n{err[-800:]}\n"
 
         attempts = [
-            # 1. Nov 29 latest vLLM 0.34.1 nightly wheel (includes Ampere/Ada SM80/SM89 + Hopper SM90 + Blackwell SM120 inkling2 support)
+            # 1. Nov 29 latest vLLM 0.34.1 nightly wheel pinned strictly to cu130 (matches Colab driver 580.82.07 / CUDA 13.0)
             [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), LATEST_NIGHTLY_WHEEL,
-             "--torch-backend=auto", "--index-strategy", "unsafe-best-match"],
+             "torch==2.14.0+cu130",
+             "--extra-index-url", "https://download.pytorch.org/whl/cu130",
+             "--index-strategy", "unsafe-best-match"],
             [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), LATEST_NIGHTLY_WHEEL,
-             "--extra-index-url", "https://download.pytorch.org/whl/cu129",
              "--extra-index-url", "https://download.pytorch.org/whl/cu130",
              "--index-strategy", "unsafe-best-match"],
             # 2. Fallback to Nov 23 cu130 wheel (Blackwell SM120 / Hopper SM90)
@@ -388,13 +389,8 @@ def _make_llm(
     if enable_chunked_prefill is not None:
         kwargs["enable_chunked_prefill"] = enable_chunked_prefill
 
-    sig = inspect.signature(LLM.__init__)
-    if "tokenizer_mode" in sig.parameters:
-        kwargs["tokenizer_mode"] = "auto"
-    if "language_model_only" in sig.parameters:
-        kwargs["language_model_only"] = True
-    elif "limit_mm_per_prompt" in sig.parameters:
-        kwargs["limit_mm_per_prompt"] = {"image": 0, "video": 0}
+    # LLM.__init__ forwards EngineArgs via **kwargs, so pass language_model_only unconditionally
+    kwargs["language_model_only"] = True
 
     for _ in range(4):
         try:
@@ -402,14 +398,11 @@ def _make_llm(
         except Exception as exc:  # noqa: BLE001
             msg = str(exc)
             changed = False
-            if "inkling" in msg.lower() and kwargs.get("tokenizer_mode") == "auto":
+            if "inkling" in msg.lower() and kwargs.get("tokenizer_mode") != "inkling":
                 kwargs["tokenizer_mode"] = "inkling"
                 changed = True
             elif "language_model_only" in msg and "language_model_only" in kwargs:
                 kwargs.pop("language_model_only", None)
-                changed = True
-            elif "limit_mm_per_prompt" in msg and "limit_mm_per_prompt" in kwargs:
-                kwargs.pop("limit_mm_per_prompt", None)
                 changed = True
             elif "draft_sample_method" in msg and isinstance(kwargs.get("speculative_config"), dict):
                 kwargs["speculative_config"].pop("draft_sample_method", None)
