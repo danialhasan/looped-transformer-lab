@@ -1,0 +1,48 @@
+[stage0 04:58:58] === Starting Stage 0 step: setup ===
+[stage0 04:58:58] live GPU verified: NVIDIA A100-SXM4-80GB (85.1 GB)
+[stage0 04:58:58] creating Python 3.12 venv (/content/vllm-venv) and installing vLLM cu130 nightly with inkling2 support...
+[stage0 04:58:59] running: /usr/local/bin/uv pip install --python /content/vllm-venv/bin/python https://wheels.vllm.ai/8aceb9705f305981c03048e14afb458f2e94eb12/vllm-0.34.1rc1.dev348%2Bg8aceb9705-cp38-abi3-manylinux_2_28_x86_64.whl --torch-backend=auto --index-strategy unsafe-best-match
+[stage0 04:59:52] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 04:59:59] VLLM_VER 0.34.1rc1.dev348+g8aceb9705 INKLING_ARCHS ['InklingForCausalLM', 'InklingForConditionalGeneration', 'Inkling2LoopForConditionalGeneration', 'Inkling2ForConditionalGeneration', 'Inkling2DSparkModel', 'InklingMTPModel']
+[stage0 04:59:59] === Completed Stage 0 step: setup (61.0s) ===
+[stage0 04:59:59] === Starting Stage 0 step: env_audit ===
+[stage0 05:00:15] [stage0 05:00:14] env_audit complete: GPU=NVIDIA A100-SXM4-80GB vLLM=0.34.1rc1.dev348+g8aceb9705 ncu=True
+[stage0 05:00:15] === Completed Stage 0 step: env_audit (16.1s) ===
+[stage0 05:00:15] === Starting Stage 0 step: memory_audit ===
+[stage0 05:00:15] memory_audit: loading thinkingmachines/TML-d24-varloop-research P=1 share_cache=False
+[stage0 05:04:20] memory_audit: loading thinkingmachines/TML-d24-varloop-research P=3 share_cache=False
+[stage0 05:05:23] memory_audit: loading thinkingmachines/TML-d24-varloop-research P=3 share_cache=True
+[stage0 05:06:09] memory_audit: loading thinkingmachines/TML-d24-varloop-research P=5 share_cache=False
+[stage0 05:06:58] memory_audit: loading thinkingmachines/Inkling-2-Mini P=3 share_cache=False
+[stage0 05:08:42] === Completed Stage 0 step: memory_audit (507.1s) ===
+[stage0 05:08:42] === Starting Stage 0 step: chunk_invariance ===
+[stage0 05:08:42] chunk_invariance: share_cache=False chunk_size=8192
+[stage0 05:09:42] chunk_invariance: share_cache=False chunk_size=1024
+[stage0 05:10:40] chunk_invariance: share_cache=False chunk_size=64
+[stage0 05:11:40] chunk_invariance: share_cache=False chunk_size=8
+[stage0 05:12:55] chunk_invariance: share_cache=False chunk_size=1
+[stage0 05:14:00] chunk_invariance: share_cache=True chunk_size=8192
+[stage0 05:14:58] chunk_invariance: share_cache=True chunk_size=1024
+[stage0 05:15:52] chunk_invariance: share_cache=True chunk_size=64
+[stage0 05:16:49] chunk_invariance: share_cache=True chunk_size=8
+[stage0 05:17:58] chunk_invariance: share_cache=True chunk_size=1
+[stage0 05:19:01] === Completed Stage 0 step: chunk_invariance (618.8s) ===
+[stage0 05:19:01] === Starting Stage 0 step: d_veto ===
+[stage0 05:19:01] d_veto bench: inkling_p3_nodspark
+[stage0 05:20:10] d_veto bench: inkling_p3_dspark3
+[stage0 05:21:06] d_veto bench: inkling_p3_dspark5
+[stage0 05:21:51] d_veto bench: inkling_p3_dspark7
+[stage0 05:24:02] d_veto bench: varloop_p1
+[stage0 05:25:02] d_veto bench: varloop_p3
+[stage0 05:26:09] === Completed Stage 0 step: d_veto (428.5s) ===
+[stage0 05:26:09] === Starting Stage 0 step: varloop_pilot ===
+[stage0 05:26:09] varloop_pilot: running paired 28-item suite at P=1
+[stage0 05:27:20] varloop_pilot: running paired 28-item suite at P=2
+[stage0 05:28:41] varloop_pilot: running paired 28-item suite at P=3
+[stage0 05:30:10] varloop_pilot: running paired 28-item suite at P=4
+[stage0 05:31:49] varloop_pilot: running paired 28-item suite at P=5
+[stage0 05:33:36] === Completed Stage 0 step: varloop_pilot (447.0s) ===
+[stage0 05:33:36] === Starting Stage 0 step: controller_probe ===
+[stage0 05:33:36] controller_probe: hooking live Inkling2MessageController modules at P=4
+[stage0 05:34:15] === Completed Stage 0 step: controller_probe (39.2s) ===
+[stage0 05:34:15] Stage 0 orchestrator complete.

@@ -169,7 +169,7 @@ def worker_eval_model(
         )
         prompts = [fmt(obj.prompt if kind != "longctx" else obj["prompt"]) for kind, _, obj in all_items]
         t0 = time.perf_counter()
-        outs = llm.generate(prompts, SamplingParams(temperature=0.0, max_tokens=1536))
+        outs = llm.generate(prompts, SamplingParams(temperature=0.0, max_tokens=3072))
         wall_s = time.perf_counter() - t0
 
         graded = []
@@ -283,8 +283,8 @@ def main(argv: list[str] | None = None) -> None:
         ("varloop_p4", VARLOOP_MODEL, 4, False, "auto", None),
         ("varloop_p5", VARLOOP_MODEL, 5, False, "auto", None),
         ("varloop_p3_share_fp8", VARLOOP_MODEL, 3, True, "fp8", None),
-        ("inkling_dspark5_bf16", INKLING_MODEL, None, False, "auto", 5),
-        ("inkling_dspark5_fp8", INKLING_MODEL, None, False, "fp8", 5),
+        ("inkling_dspark7_bf16", INKLING_MODEL, None, False, "auto", 7),
+        ("inkling_dspark7_fp8", INKLING_MODEL, None, False, "fp8", 7),
         ("qwen35_35b_a3b_comparator", qwen_model, None, False, "auto", None),
     ]
     master: dict[str, Any] = {

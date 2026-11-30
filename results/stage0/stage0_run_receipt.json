@@ -1,0 +1,47 @@
+{
+  "stage": "stage0",
+  "started_utc": "2026-11-30T04:42:53+00:00",
+  "requested_gpus": [
+    "G4",
+    "H100",
+    "A100"
+  ],
+  "remote_script": "stage0_remote.py",
+  "script_args": [
+    "--steps",
+    "all"
+  ],
+  "cu_cap": 268.0,
+  "usage_before": {
+    "rc": 0,
+    "balance_cu": 2677.36,
+    "rate_cu_per_hr": 0.0,
+    "raw": "Current balance: 2677.36 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+    "checked_utc": "2026-11-30T04:42:53+00:00"
+  },
+  "assigned_gpu_tier": "A100",
+  "remote_exec": {
+    "exit_code": 0,
+    "elapsed_s": 2130.6,
+    "deadlock_detected": false,
+    "last_gpu_sample": {
+      "gpu_util": 0,
+      "mem_used_mib": 0,
+      "mem_total_mib": 81920
+    }
+  },
+  "teardown": {
+    "checked_utc": "2026-11-30T05:34:26+00:00",
+    "server_status": "[colab] No active sessions found on server."
+  },
+  "usage_after": {
+    "rc": 0,
+    "balance_cu": 2671.71,
+    "rate_cu_per_hr": 0.0,
+    "raw": "Current balance: 2671.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+    "checked_utc": "2026-11-30T05:34:26+00:00"
+  },
+  "measured_cu_spent": 5.65,
+  "measured_cu_per_hr": 9.55,
+  "finished_utc": "2026-11-30T05:34:26+00:00"
+}

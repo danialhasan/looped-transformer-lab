@@ -1,0 +1,80 @@
+{
+  "step": "chunk_invariance",
+  "utc": "2026-11-30T05:08:42+00:00",
+  "modes": {
+    "loop_share_cache_false": {
+      "reference_status": "ok",
+      "comparisons_vs_oneshot": {
+        "1024": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 2,
+          "total_prompts": 2,
+          "top1_agreement": 1.0,
+          "max_abs_logprob_diff": 0.0,
+          "mean_abs_logprob_diff": 0.0
+        },
+        "64": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 1,
+          "total_prompts": 2,
+          "top1_agreement": 0.609375,
+          "max_abs_logprob_diff": 7.548803712241352,
+          "mean_abs_logprob_diff": 0.3429778871711013
+        },
+        "8": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 1,
+          "total_prompts": 2,
+          "top1_agreement": 0.984375,
+          "max_abs_logprob_diff": 2.052361011505127,
+          "mean_abs_logprob_diff": 0.2094060459587994
+        },
+        "1": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 2,
+          "total_prompts": 2,
+          "top1_agreement": 1.0,
+          "max_abs_logprob_diff": 1.1642560958862305,
+          "mean_abs_logprob_diff": 0.13097704697754742
+        }
+      }
+    },
+    "loop_share_cache_true": {
+      "reference_status": "ok",
+      "comparisons_vs_oneshot": {
+        "1024": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 2,
+          "total_prompts": 2,
+          "top1_agreement": 1.0,
+          "max_abs_logprob_diff": 0.0,
+          "mean_abs_logprob_diff": 0.0
+        },
+        "64": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 0,
+          "total_prompts": 2,
+          "top1_agreement": 0.59375,
+          "max_abs_logprob_diff": 7.639438629150391,
+          "mean_abs_logprob_diff": 0.4433497501569663
+        },
+        "8": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 0,
+          "total_prompts": 2,
+          "top1_agreement": 0.1875,
+          "max_abs_logprob_diff": 11.605399131774902,
+          "mean_abs_logprob_diff": 0.9139810632171953
+        },
+        "1": {
+          "status": "ok",
+          "exact_32tok_seq_matches": 0,
+          "total_prompts": 2,
+          "top1_agreement": 0.203125,
+          "max_abs_logprob_diff": 10.85381031036377,
+          "mean_abs_logprob_diff": 1.1112245755235304
+        }
+      }
+    }
+  }
+}

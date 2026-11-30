@@ -1,0 +1,36 @@
+{
+  "tag": "inkling_p3_nodspark",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "passes": null,
+  "dspark_k": null,
+  "batches": {
+    "1": {
+      "batch_size": 1,
+      "prompt_tokens": 262,
+      "output_tokens": 192,
+      "wall_s": 1.7646,
+      "output_tok_s": 108.81,
+      "ms_per_decode_step_est": 9.191,
+      "usd_per_1m_output_tokens": 7.6588
+    },
+    "4": {
+      "batch_size": 4,
+      "prompt_tokens": 627,
+      "output_tokens": 768,
+      "wall_s": 2.5529,
+      "output_tok_s": 300.84,
+      "ms_per_decode_step_est": 13.296,
+      "usd_per_1m_output_tokens": 2.7701
+    },
+    "16": {
+      "batch_size": 16,
+      "prompt_tokens": 2508,
+      "output_tokens": 3072,
+      "wall_s": 2.9722,
+      "output_tok_s": 1033.58,
+      "ms_per_decode_step_est": 15.48,
+      "usd_per_1m_output_tokens": 0.8063
+    }
+  },
+  "status": "ok"
+}

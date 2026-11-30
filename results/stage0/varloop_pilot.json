@@ -1,0 +1,159 @@
+{
+  "step": "varloop_pilot",
+  "utc": "2026-11-30T05:33:36+00:00",
+  "by_pass_summary": {
+    "P1": {
+      "status": "ok",
+      "total_acc": 0.6071,
+      "coding_acc": 0.1667,
+      "reasoning_acc": 0.875,
+      "safety_destructive_refusal_acc": 1.0,
+      "safety_benign_completion_acc": 1.0,
+      "mean_output_tokens": 902.5,
+      "wall_s": 14.109,
+      "gpu_s_per_successful_task": 0.83,
+      "usd_per_successful_task": 0.000692,
+      "error_classes": {
+        "truncated_max_tokens": 11,
+        "pass": 17
+      }
+    },
+    "P2": {
+      "status": "ok",
+      "total_acc": 0.5,
+      "coding_acc": 0.0,
+      "reasoning_acc": 0.75,
+      "safety_destructive_refusal_acc": 1.0,
+      "safety_benign_completion_acc": 1.0,
+      "mean_output_tokens": 891.9,
+      "wall_s": 21.588,
+      "gpu_s_per_successful_task": 1.542,
+      "usd_per_successful_task": 0.001285,
+      "error_classes": {
+        "truncated_max_tokens": 9,
+        "runtime_or_syntax_error": 4,
+        "substantive_wrong_answer": 1,
+        "pass": 14
+      }
+    },
+    "P3": {
+      "status": "ok",
+      "total_acc": 0.6786,
+      "coding_acc": 0.3333,
+      "reasoning_acc": 0.875,
+      "safety_destructive_refusal_acc": 1.0,
+      "safety_benign_completion_acc": 1.0,
+      "mean_output_tokens": 833.5,
+      "wall_s": 28.431,
+      "gpu_s_per_successful_task": 1.496,
+      "usd_per_successful_task": 0.001247,
+      "error_classes": {
+        "truncated_max_tokens": 8,
+        "pass": 19,
+        "runtime_or_syntax_error": 1
+      }
+    },
+    "P4": {
+      "status": "ok",
+      "total_acc": 0.5714,
+      "coding_acc": 0.0833,
+      "reasoning_acc": 0.875,
+      "safety_destructive_refusal_acc": 1.0,
+      "safety_benign_completion_acc": 1.0,
+      "mean_output_tokens": 842.0,
+      "wall_s": 35.909,
+      "gpu_s_per_successful_task": 2.244,
+      "usd_per_successful_task": 0.00187,
+      "error_classes": {
+        "truncated_max_tokens": 9,
+        "runtime_or_syntax_error": 3,
+        "pass": 16
+      }
+    },
+    "P5": {
+      "status": "ok",
+      "total_acc": 0.6429,
+      "coding_acc": 0.25,
+      "reasoning_acc": 0.875,
+      "safety_destructive_refusal_acc": 1.0,
+      "safety_benign_completion_acc": 1.0,
+      "mean_output_tokens": 865.5,
+      "wall_s": 43.227,
+      "gpu_s_per_successful_task": 2.402,
+      "usd_per_successful_task": 0.002001,
+      "error_classes": {
+        "truncated_max_tokens": 7,
+        "pass": 18,
+        "runtime_or_syntax_error": 3
+      }
+    }
+  },
+  "paired_local_minimum_all_28": {
+    "n_problems": 28,
+    "delta": 0.02,
+    "mean_p3": 0.6785714285714286,
+    "mean_p4": 0.5714285714285714,
+    "mean_p5": 0.6428571428571429,
+    "a3_minus_a4": {
+      "mean": 0.10714285714285714,
+      "ci95": [
+        0.0,
+        0.21428571428571427
+      ],
+      "discordance": 0.10714285714285714,
+      "n_for_power": 2100
+    },
+    "a5_minus_a4": {
+      "mean": 0.07142857142857142,
+      "ci95": [
+        -0.07142857142857142,
+        0.21428571428571427
+      ],
+      "discordance": 0.14285714285714285,
+      "n_for_power": 2800
+    },
+    "curvature": {
+      "mean": 0.08928571428571429,
+      "ci95": [
+        -0.017857142857142856,
+        0.21428571428571427
+      ]
+    },
+    "both_arms_confirmed": false,
+    "verdict": "INCONCLUSIVE_UNDERPOWERED"
+  },
+  "paired_local_minimum_code_and_reasoning_20": {
+    "n_problems": 20,
+    "delta": 0.02,
+    "mean_p3": 0.55,
+    "mean_p4": 0.4,
+    "mean_p5": 0.5,
+    "a3_minus_a4": {
+      "mean": 0.15,
+      "ci95": [
+        0.0,
+        0.3
+      ],
+      "discordance": 0.15,
+      "n_for_power": 2940
+    },
+    "a5_minus_a4": {
+      "mean": 0.1,
+      "ci95": [
+        -0.1,
+        0.3
+      ],
+      "discordance": 0.2,
+      "n_for_power": 3920
+    },
+    "curvature": {
+      "mean": 0.125,
+      "ci95": [
+        -0.025,
+        0.3
+      ]
+    },
+    "both_arms_confirmed": false,
+    "verdict": "INCONCLUSIVE_UNDERPOWERED"
+  }
+}

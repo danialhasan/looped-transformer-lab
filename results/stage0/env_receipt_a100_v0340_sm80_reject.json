@@ -1,0 +1,65 @@
+{
+  "step": "env_audit",
+  "utc": "2026-11-30T04:31:34+00:00",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "total_memory_gb": 85.095,
+  "compute_capability": "8.0",
+  "multi_processor_count": 108,
+  "empirical_hbm_gbs": 1749.5,
+  "empirical_bf16_tflops": {
+    "4096": 219.7,
+    "8192": 242.4
+  },
+  "torch_version": "2.14.0+cu130",
+  "cuda_version": "13.0",
+  "humming": {
+    "available": true,
+    "version": "0.1.20",
+    "file": "/content/vllm-venv/lib/python3.12/site-packages/humming/__init__.py"
+  },
+  "profilers": {
+    "nvidia-smi_path": "/opt/bin/nvidia-smi",
+    "nvidia-smi_output": "NVIDIA A100-SXM4-80GB, 580.82.07, 81920 MiB, 1410 MHz, 1593 MHz, 400.00 W, 8.0",
+    "ncu_path": "/usr/local/cuda/bin/ncu",
+    "ncu_output": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.3.1.0 (build 36398880) (public-release)",
+    "nsys_path": "/usr/local/bin/nsys",
+    "nsys_output": "NVIDIA Nsight Systems version 2025.3.1.0",
+    "ncu_counter_access": true,
+    "ncu_probe_tail": "----------- ----------- ------------\n    dram__bytes.sum       Kbyte       278.53\n    --------------- ----------- ------------\n\n  void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, 0, float, float, float, 1, 0, 0, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *) (8, 16, 1)x(32, 16, 1), Context 1, Stream 7, Device 0, CC 8.0\n    Section: Command line profiler metrics\n    --------------- ----------- ------------\n    Metric Name     Metric Unit Metric Value\n    --------------- ----------- ------------\n    dram__bytes.sum       Kbyte       794.11\n    --------------- ----------- ------------\n\n\n"
+  },
+  "inkling2_vllm": {
+    "files": [
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling",
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2",
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/parser/inkling.py",
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/reasoning/inkling_reasoning_parser.py",
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/renderers/inkling.py",
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/renderers/inkling_encoding.py",
+      "/content/vllm-venv/lib/python3.12/site-packages/vllm/tool_parsers/inkling_tool_parser.py"
+    ],
+    "hf_override_keys": [],
+    "tokenizer_modes": [],
+    "vllm_version": "0.34.0rc1.dev1149+g3146a9df4",
+    "vllm_root": "/content/vllm-venv/lib/python3.12/site-packages/vllm",
+    "source_excerpts": {}
+  },
+  "hf_revisions": {
+    "thinkingmachines/TML-d24-varloop-research": {
+      "sha": "91a57fe2b779bbd12c0f74d1f518cbd5b84e8d0d",
+      "last_modified": "2026-11-24 19:16:29+00:00"
+    },
+    "thinkingmachines/Inkling-2-Mini": {
+      "sha": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+      "last_modified": "2026-11-24 18:23:36+00:00"
+    }
+  },
+  "controller_cold_audit_cpu": {
+    "passed": true,
+    "identity_max_err": 0.0,
+    "replay_shift": 3.1717748641967773,
+    "msg_shift": 2.5054373741149902,
+    "rand_shift": 2.930624008178711,
+    "donor_gain_delta_norm": 3.5600745677948,
+    "rand_gain_delta_norm": 3.3653390407562256
+  }
+}

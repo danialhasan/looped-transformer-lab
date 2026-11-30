@@ -59,6 +59,10 @@ INKLING_MODEL = "thinkingmachines/Inkling-2-Mini"
 H100_PRICE_USD_HR = 3.00  # Declared reference price for $/1M tok & $/task accounting.
 VENV_DIR = Path("/content/vllm-venv")
 VENV_PYTHON = VENV_DIR / "bin" / "python"
+LATEST_NIGHTLY_WHEEL = (
+    "https://wheels.vllm.ai/8aceb9705f305981c03048e14afb458f2e94eb12/"
+    "vllm-0.34.1rc1.dev348%2Bg8aceb9705-cp38-abi3-manylinux_2_28_x86_64.whl"
+)
 PROVEN_VLLM_WHEEL = (
     "https://wheels.vllm.ai/3146a9df41403b8fc30234259444d205974982dd/"
     "vllm-0.34.0rc1.dev1149%2Bg3146a9df4-cp38-abi3-manylinux_2_28_x86_64.whl"
@@ -150,12 +154,14 @@ def step_setup(out_dir: Path) -> dict[str, Any]:
             install_log += f"$ uv venv --python 3.12\nrc={rc}\n{out[-800:]}\n{err[-800:]}\n"
 
         attempts = [
-            # 1. Latest cu130 nightly wheel (includes newest inkling2 fixes)
-            [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), "-U", "vllm", "--pre",
-             "--extra-index-url", "https://wheels.vllm.ai/nightly/cu130",
+            # 1. Nov 29 latest vLLM 0.34.1 nightly wheel (includes Ampere/Ada SM80/SM89 + Hopper SM90 + Blackwell SM120 inkling2 support)
+            [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), LATEST_NIGHTLY_WHEEL,
+             "--torch-backend=auto", "--index-strategy", "unsafe-best-match"],
+            [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), LATEST_NIGHTLY_WHEEL,
+             "--extra-index-url", "https://download.pytorch.org/whl/cu129",
              "--extra-index-url", "https://download.pytorch.org/whl/cu130",
              "--index-strategy", "unsafe-best-match"],
-            # 2. Exact proven cu130 wheel verified on Colab G4 Blackwell (Inkling2LoopForConditionalGeneration + DSpark)
+            # 2. Fallback to Nov 23 cu130 wheel (Blackwell SM120 / Hopper SM90)
             [uv_bin, "pip", "install", "--python", str(VENV_PYTHON), PROVEN_VLLM_WHEEL,
              "--extra-index-url", "https://download.pytorch.org/whl/cu130",
              "--index-strategy", "unsafe-best-match"],
@@ -200,18 +206,26 @@ def _inspect_inkling2_vllm_interface() -> dict[str, Any]:
         vllm_root = Path(vllm.__file__).resolve().parent
         info["vllm_version"] = vllm.__version__
         info["vllm_root"] = str(vllm_root)
-        inkling_files = sorted(str(p) for p in vllm_root.rglob("*inkling*"))
-        info["files"] = inkling_files[:40]
-        snippets: dict[str, str] = {}
-        for fpath in inkling_files:
-            p = Path(fpath)
+        inkling_paths = sorted(vllm_root.rglob("*inkling*"))
+        py_files: list[Path] = []
+        for p in inkling_paths:
             if p.is_file() and p.suffix == ".py":
-                txt = p.read_text(errors="replace")
-                for key in ("loop_num_passes", "loop_share_cache", "num_passes", "Inkling2MessageController", "humming", "sconv"):
-                    if key in txt and key not in info["hf_override_keys"]:
-                        info["hf_override_keys"].append(key)
-                if "Inkling2MessageController" in txt or "loop_share_cache" in txt:
-                    snippets[p.name] = txt[:4000]
+                py_files.append(p)
+            elif p.is_dir():
+                py_files.extend(sorted(p.rglob("*.py")))
+        # Also locate inkling2 quantization config file
+        for qf in sorted((vllm_root / "model_executor" / "layers" / "quantization").rglob("*inkling*.py")):
+            if qf not in py_files:
+                py_files.append(qf)
+        info["files"] = [str(p) for p in py_files[:50]]
+        snippets: dict[str, str] = {}
+        for p in py_files:
+            txt = p.read_text(errors="replace")
+            for key in ("loop_num_passes", "loop_share_cache", "num_passes", "Inkling2MessageController", "humming", "sconv"):
+                if key in txt and key not in info["hf_override_keys"]:
+                    info["hf_override_keys"].append(key)
+            if any(tok in txt for tok in ("Inkling2MessageController", "loop_share_cache", "get_min_capability", "loop_num_passes")):
+                snippets[str(p.relative_to(vllm_root))] = txt[:5000]
         info["source_excerpts"] = snippets
     except Exception as exc:  # noqa: BLE001
         info["error"] = f"{type(exc).__name__}: {exc}"

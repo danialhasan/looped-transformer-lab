@@ -1,0 +1,30 @@
+{
+  "step": "controller_probe",
+  "utc": "2026-11-30T05:33:38+00:00",
+  "passes": 4,
+  "hf_overrides": {
+    "text_config": {
+      "loop_num_passes": 4,
+      "loop_share_cache": false
+    }
+  },
+  "discovered_controllers": 48,
+  "controller_class": "Inkling2MessageController",
+  "controller_sample_names": [
+    "model.layers.6.controllers.attn",
+    "model.layers.6.controllers.k",
+    "model.layers.6.controllers.v",
+    "model.layers.6.controllers.mlp",
+    "model.layers.7.controllers.attn",
+    "model.layers.7.controllers.k",
+    "model.layers.7.controllers.v",
+    "model.layers.7.controllers.mlp"
+  ],
+  "controller_forward_sig": "(dest: torch.Tensor, message: torch.Tensor) -> torch.Tensor",
+  "controller_param_count_total": 28311552,
+  "hook_call_counts_sample": {},
+  "controller_pass_telemetry": {},
+  "live_repeat_cold_audit_max_logprob_diff": 0.0,
+  "live_repeat_top1_exact_match": true,
+  "status": "ok"
+}

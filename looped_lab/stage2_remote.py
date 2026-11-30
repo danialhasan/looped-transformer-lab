@@ -202,7 +202,7 @@ def worker_serving_arm(
         )
         t_q = time.perf_counter()
         q_outs = llm.generate([fmt(obj.prompt if kind != "longctx" else obj["prompt"]) for kind, _, obj in q_items],
-                              SamplingParams(temperature=0.0, max_tokens=1024))
+                              SamplingParams(temperature=0.0, max_tokens=2560))
         q_wall = time.perf_counter() - t_q
 
         graded = []
@@ -275,8 +275,8 @@ def main(argv: list[str] | None = None) -> None:
         ("varloop_share_bf16", VARLOOP_MODEL, True, "auto", None, 16),
         ("varloop_share_fp8_b32", VARLOOP_MODEL, True, "fp8", None, 32),
         ("inkling_bf16_nodspark", INKLING_MODEL, False, "auto", None, 16),
-        ("inkling_dspark5_bf16", INKLING_MODEL, False, "auto", 5, 16),
-        ("inkling_dspark5_fp8", INKLING_MODEL, False, "fp8", 5, 16),
+        ("inkling_dspark7_bf16", INKLING_MODEL, False, "auto", 7, 16),
+        ("inkling_dspark7_fp8", INKLING_MODEL, False, "fp8", 7, 16),
     ]
     master: dict[str, Any] = {"stage": "stage2", "started_utc": utc_now(), "arms": {}}
     for arm, mid, share, kv_dt, dk, bs in arms_spec:

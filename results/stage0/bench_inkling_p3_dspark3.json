@@ -1,0 +1,10 @@
+{
+  "tag": "inkling_p3_dspark3",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "passes": null,
+  "dspark_k": 3,
+  "batches": {},
+  "status": "error",
+  "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+  "traceback": "ine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n  File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n"
+}

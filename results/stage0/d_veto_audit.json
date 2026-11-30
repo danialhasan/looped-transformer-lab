@@ -1,0 +1,683 @@
+{
+  "step": "d_veto",
+  "utc": "2026-11-30T05:26:09+00:00",
+  "gpu_hour_usd_reference": 3.0,
+  "runs": {
+    "inkling_p3_nodspark": {
+      "tag": "inkling_p3_nodspark",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "passes": null,
+      "dspark_k": null,
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.7646,
+          "output_tok_s": 108.81,
+          "ms_per_decode_step_est": 9.191,
+          "usd_per_1m_output_tokens": 7.6588
+        },
+        "4": {
+          "batch_size": 4,
+          "prompt_tokens": 627,
+          "output_tokens": 768,
+          "wall_s": 2.5529,
+          "output_tok_s": 300.84,
+          "ms_per_decode_step_est": 13.296,
+          "usd_per_1m_output_tokens": 2.7701
+        },
+        "16": {
+          "batch_size": 16,
+          "prompt_tokens": 2508,
+          "output_tokens": 3072,
+          "wall_s": 2.9722,
+          "output_tok_s": 1033.58,
+          "ms_per_decode_step_est": 15.48,
+          "usd_per_1m_output_tokens": 0.8063
+        }
+      },
+      "status": "ok"
+    },
+    "inkling_p3_dspark3": {
+      "tag": "inkling_p3_dspark3",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "passes": null,
+      "dspark_k": 3,
+      "batches": {},
+      "status": "error",
+      "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+      "traceback": "ine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n  File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n"
+    },
+    "inkling_p3_dspark5": {
+      "tag": "inkling_p3_dspark5",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "passes": null,
+      "dspark_k": 5,
+      "batches": {},
+      "status": "error",
+      "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+      "traceback": "ine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py\", line 195, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py\", line 120, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 143, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 1006, in __init__\n    super().__init__(\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n  File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n"
+    },
+    "inkling_p3_dspark7": {
+      "tag": "inkling_p3_dspark7",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "passes": null,
+      "dspark_k": 7,
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 0.6827,
+          "output_tok_s": 281.24,
+          "ms_per_decode_step_est": 3.556,
+          "usd_per_1m_output_tokens": 2.9631
+        },
+        "4": {
+          "batch_size": 4,
+          "prompt_tokens": 627,
+          "output_tokens": 768,
+          "wall_s": 1.5321,
+          "output_tok_s": 501.27,
+          "ms_per_decode_step_est": 7.98,
+          "usd_per_1m_output_tokens": 1.6624
+        },
+        "16": {
+          "batch_size": 16,
+          "prompt_tokens": 2508,
+          "output_tokens": 3072,
+          "wall_s": 2.4022,
+          "output_tok_s": 1278.84,
+          "ms_per_decode_step_est": 12.511,
+          "usd_per_1m_output_tokens": 0.6516
+        }
+      },
+      "status": "ok"
+    },
+    "varloop_p1": {
+      "tag": "varloop_p1",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "passes": 1,
+      "dspark_k": null,
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 0.8455,
+          "output_tok_s": 227.09,
+          "ms_per_decode_step_est": 4.404,
+          "usd_per_1m_output_tokens": 3.6697
+        },
+        "4": {
+          "batch_size": 4,
+          "prompt_tokens": 627,
+          "output_tokens": 768,
+          "wall_s": 1.2088,
+          "output_tok_s": 635.35,
+          "ms_per_decode_step_est": 6.296,
+          "usd_per_1m_output_tokens": 1.3116
+        },
+        "16": {
+          "batch_size": 16,
+          "prompt_tokens": 2508,
+          "output_tokens": 3072,
+          "wall_s": 1.395,
+          "output_tok_s": 2202.16,
+          "ms_per_decode_step_est": 7.266,
+          "usd_per_1m_output_tokens": 0.3784
+        }
+      },
+      "status": "ok"
+    },
+    "varloop_p3": {
+      "tag": "varloop_p3",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "passes": 3,
+      "dspark_k": null,
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "prompt_tokens": 262,
+          "output_tokens": 192,
+          "wall_s": 1.766,
+          "output_tok_s": 108.72,
+          "ms_per_decode_step_est": 9.198,
+          "usd_per_1m_output_tokens": 7.665
+        },
+        "4": {
+          "batch_size": 4,
+          "prompt_tokens": 627,
+          "output_tokens": 768,
+          "wall_s": 2.555,
+          "output_tok_s": 300.59,
+          "ms_per_decode_step_est": 13.307,
+          "usd_per_1m_output_tokens": 2.7724
+        },
+        "16": {
+          "batch_size": 16,
+          "prompt_tokens": 2508,
+          "output_tokens": 3072,
+          "wall_s": 2.9112,
+          "output_tok_s": 1055.22,
+          "ms_per_decode_step_est": 15.163,
+          "usd_per_1m_output_tokens": 0.7897
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "veto_analysis": {
+    "batch_1": {
+      "best_dspark_config": "inkling_p3_dspark7",
+      "best_dspark_agg_tok_s": 281.24,
+      "t_draft_1pass_ms": 4.404,
+      "t_verify_3pass_lower_bound_ms": 9.198,
+      "best_optimistic_gain_vs_dspark": -0.2683,
+      "verdict": "VETO_KILL",
+      "by_k": {
+        "k_1": {
+          "no_reuse": {
+            "k_draft": 1,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 13.602,
+            "useful_tokens": 2,
+            "optimistic_d_tok_s": 147.03720041170416,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.5228175238646855,
+            "gain_vs_dspark": -0.4771824761353145,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 1,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 1.14975,
+            "t_cycle_ms": 12.45225,
+            "useful_tokens": 2,
+            "optimistic_d_tok_s": 160.61354373707564,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.5710906831783376,
+            "gain_vs_dspark": -0.42890931682166245,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_2": {
+          "no_reuse": {
+            "k_draft": 2,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 18.006,
+            "useful_tokens": 3,
+            "optimistic_d_tok_s": 166.61112962345885,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.5924161912368754,
+            "gain_vs_dspark": -0.4075838087631246,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 2,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 1.14975,
+            "t_cycle_ms": 16.85625,
+            "useful_tokens": 3,
+            "optimistic_d_tok_s": 177.97552836484985,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.6328243790529435,
+            "gain_vs_dspark": -0.36717562094705647,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_3": {
+          "no_reuse": {
+            "k_draft": 3,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 22.41,
+            "useful_tokens": 4,
+            "optimistic_d_tok_s": 178.491744756805,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.6346598803754977,
+            "gain_vs_dspark": -0.3653401196245023,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 3,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 1.14975,
+            "t_cycle_ms": 21.26025,
+            "useful_tokens": 4,
+            "optimistic_d_tok_s": 188.14454204442563,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.6689821577457887,
+            "gain_vs_dspark": -0.33101784225421127,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_5": {
+          "no_reuse": {
+            "k_draft": 5,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 31.218,
+            "useful_tokens": 6,
+            "optimistic_d_tok_s": 192.19680953296177,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.6833907322321212,
+            "gain_vs_dspark": -0.3166092677678788,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 5,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 1.14975,
+            "t_cycle_ms": 30.06825,
+            "useful_tokens": 6,
+            "optimistic_d_tok_s": 199.5460327754359,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.7095222328809412,
+            "gain_vs_dspark": -0.2904777671190588,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_7": {
+          "no_reuse": {
+            "k_draft": 7,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 40.025999999999996,
+            "useful_tokens": 8,
+            "optimistic_d_tok_s": 199.8700844451107,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.7106744575633291,
+            "gain_vs_dspark": -0.28932554243667086,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 7,
+            "t_draft_1pass_ms": 4.404,
+            "t_verify_3pass_ms": 9.198,
+            "t_reuse_credit_ms": 1.14975,
+            "t_cycle_ms": 38.87625,
+            "useful_tokens": 8,
+            "optimistic_d_tok_s": 205.78116459277837,
+            "dspark_tok_s": 281.24,
+            "ratio_vs_dspark": 0.7316923787255666,
+            "gain_vs_dspark": -0.2683076212744334,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        }
+      }
+    },
+    "batch_4": {
+      "best_dspark_config": "inkling_p3_dspark7",
+      "best_dspark_agg_tok_s": 501.27,
+      "t_draft_1pass_ms": 6.296,
+      "t_verify_3pass_lower_bound_ms": 13.307,
+      "best_optimistic_gain_vs_dspark": 0.1458,
+      "verdict": "PROCEED",
+      "by_k": {
+        "k_1": {
+          "no_reuse": {
+            "k_draft": 1,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 19.603,
+            "useful_tokens": 2,
+            "optimistic_d_tok_s": 102.02520022445543,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 0.8141337021920756,
+            "gain_vs_dspark": -0.1858662978079244,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 1,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 1.663375,
+            "t_cycle_ms": 17.939625000000003,
+            "useful_tokens": 2,
+            "optimistic_d_tok_s": 111.4850505515026,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 0.8896207676621589,
+            "gain_vs_dspark": -0.11037923233784108,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_2": {
+          "no_reuse": {
+            "k_draft": 2,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 25.899,
+            "useful_tokens": 3,
+            "optimistic_d_tok_s": 115.83458820803892,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 0.9243289102323213,
+            "gain_vs_dspark": -0.07567108976767867,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 2,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 1.663375,
+            "t_cycle_ms": 24.235625000000002,
+            "useful_tokens": 3,
+            "optimistic_d_tok_s": 123.78471774505505,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 0.9877688091851102,
+            "gain_vs_dspark": -0.01223119081488977,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_3": {
+          "no_reuse": {
+            "k_draft": 3,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 32.195,
+            "useful_tokens": 4,
+            "optimistic_d_tok_s": 124.24289485945022,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 0.9914249395291976,
+            "gain_vs_dspark": -0.008575060470802365,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 3,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 1.663375,
+            "t_cycle_ms": 30.531625000000002,
+            "useful_tokens": 4,
+            "optimistic_d_tok_s": 131.01169688806277,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 1.045438162172584,
+            "gain_vs_dspark": 0.045438162172583896,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          }
+        },
+        "k_5": {
+          "no_reuse": {
+            "k_draft": 5,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 44.787,
+            "useful_tokens": 6,
+            "optimistic_d_tok_s": 133.9674459106437,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 1.069024245701069,
+            "gain_vs_dspark": 0.06902424570106902,
+            "min_required_gain": 0.1,
+            "verdict": "VETO_KILL",
+            "killed": true
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 5,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 1.663375,
+            "t_cycle_ms": 43.123625,
+            "useful_tokens": 6,
+            "optimistic_d_tok_s": 139.1348709669004,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 1.1102589101035403,
+            "gain_vs_dspark": 0.11025891010354028,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        },
+        "k_7": {
+          "no_reuse": {
+            "k_draft": 7,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 57.379000000000005,
+            "useful_tokens": 8,
+            "optimistic_d_tok_s": 139.4238310183168,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 1.1125647337228783,
+            "gain_vs_dspark": 0.11256473372287834,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 7,
+            "t_draft_1pass_ms": 6.296,
+            "t_verify_3pass_ms": 13.307,
+            "t_reuse_credit_ms": 1.663375,
+            "t_cycle_ms": 55.715625,
+            "useful_tokens": 8,
+            "optimistic_d_tok_s": 143.586291996186,
+            "dspark_tok_s": 125.3175,
+            "ratio_vs_dspark": 1.145780054630726,
+            "gain_vs_dspark": 0.14578005463072596,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        }
+      }
+    },
+    "batch_16": {
+      "best_dspark_config": "inkling_p3_dspark7",
+      "best_dspark_agg_tok_s": 1278.84,
+      "t_draft_1pass_ms": 7.266,
+      "t_verify_3pass_lower_bound_ms": 15.163,
+      "best_optimistic_gain_vs_dspark": 0.5608,
+      "verdict": "PROCEED",
+      "by_k": {
+        "k_1": {
+          "no_reuse": {
+            "k_draft": 1,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 22.429000000000002,
+            "useful_tokens": 2,
+            "optimistic_d_tok_s": 89.17027063177136,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.1156394311316051,
+            "gain_vs_dspark": 0.11563943113160513,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 1,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 1.895375,
+            "t_cycle_ms": 20.533625,
+            "useful_tokens": 2,
+            "optimistic_d_tok_s": 97.40121386262776,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.21861954724754,
+            "gain_vs_dspark": 0.21861954724754007,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        },
+        "k_2": {
+          "no_reuse": {
+            "k_draft": 2,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 29.695,
+            "useful_tokens": 3,
+            "optimistic_d_tok_s": 101.02710894089914,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.2639843475762302,
+            "gain_vs_dspark": 0.26398434757623024,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 2,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 1.895375,
+            "t_cycle_ms": 27.799625,
+            "useful_tokens": 3,
+            "optimistic_d_tok_s": 107.91512475438068,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.3501626443261792,
+            "gain_vs_dspark": 0.35016264432617916,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        },
+        "k_3": {
+          "no_reuse": {
+            "k_draft": 3,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 36.961,
+            "useful_tokens": 4,
+            "optimistic_d_tok_s": 108.22218013581885,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.3540043181110237,
+            "gain_vs_dspark": 0.35400431811102373,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 3,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 1.895375,
+            "t_cycle_ms": 35.065625,
+            "useful_tokens": 4,
+            "optimistic_d_tok_s": 114.07182960520454,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.427191262146377,
+            "gain_vs_dspark": 0.4271912621463769,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        },
+        "k_5": {
+          "no_reuse": {
+            "k_draft": 5,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 51.492999999999995,
+            "useful_tokens": 6,
+            "optimistic_d_tok_s": 116.52069213291128,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.4578298099266371,
+            "gain_vs_dspark": 0.45782980992663713,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 5,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 1.895375,
+            "t_cycle_ms": 49.597624999999994,
+            "useful_tokens": 6,
+            "optimistic_d_tok_s": 120.973534519042,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.5135408278632763,
+            "gain_vs_dspark": 0.5135408278632763,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        },
+        "k_7": {
+          "no_reuse": {
+            "k_draft": 7,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 0.0,
+            "t_cycle_ms": 66.025,
+            "useful_tokens": 8,
+            "optimistic_d_tok_s": 121.16622491480499,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.5159516426111788,
+            "gain_vs_dspark": 0.5159516426111788,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          },
+          "prelude_reuse_12_5pct": {
+            "k_draft": 7,
+            "t_draft_1pass_ms": 7.266,
+            "t_verify_3pass_ms": 15.163,
+            "t_reuse_credit_ms": 1.895375,
+            "t_cycle_ms": 64.129625,
+            "useful_tokens": 8,
+            "optimistic_d_tok_s": 124.74733791130073,
+            "dspark_tok_s": 79.9275,
+            "ratio_vs_dspark": 1.5607561591604984,
+            "gain_vs_dspark": 0.5607561591604984,
+            "min_required_gain": 0.1,
+            "verdict": "PROCEED",
+            "killed": false
+          }
+        }
+      }
+    }
+  }
+}
