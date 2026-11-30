@@ -94,8 +94,10 @@ def _make_stage3_llm(
         kwargs["hf_overrides"] = hf_overrides
     if speculative_config:
         kwargs["speculative_config"] = dict(speculative_config)
-    if "thinkingmachines/" in model_id:
+    if "thinkingmachines/" in model_id or "Qwen3.5" in model_id:
         kwargs["language_model_only"] = True
+        if "Qwen3.5" in model_id:
+            kwargs["limit_mm_per_prompt"] = {"image": 0, "video": 0}
     return LLM(**kwargs)
 
 
