@@ -1,0 +1,159 @@
+{
+  "worker": "wp1_instrument_validation",
+  "model_id": "thinkingmachines/TML-d24-varloop-research",
+  "passes": 4,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "utc": "2026-12-01T00:17:46+00:00",
+  "tests": {
+    "exact_out_of_top20_and_rank_continuity": {
+      "pass": true,
+      "vocab_size": 200058,
+      "max_abs_err_vs_log_softmax": 0.0,
+      "max_abs_err_vs_vllm_prompt_lp": 1.049e-05,
+      "rank_20_to_21_discontinuity": 0.0,
+      "rank_checks": [
+        {
+          "target_rank": 1,
+          "tid": 19,
+          "expected_exact_lp": -0.054118,
+          "measured_exact_lp": -0.054118,
+          "vllm_prompt_lp": -0.054129,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.039e-05
+        },
+        {
+          "target_rank": 18,
+          "tid": 114489,
+          "expected_exact_lp": -8.911256,
+          "measured_exact_lp": -8.911256,
+          "vllm_prompt_lp": -8.911266,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 19,
+          "tid": 138891,
+          "expected_exact_lp": -9.025167,
+          "measured_exact_lp": -9.025167,
+          "vllm_prompt_lp": -9.025177,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 20,
+          "tid": 120033,
+          "expected_exact_lp": -9.079255,
+          "measured_exact_lp": -9.079255,
+          "vllm_prompt_lp": -9.079266,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 21,
+          "tid": 68080,
+          "expected_exact_lp": -9.079558,
+          "measured_exact_lp": -9.079558,
+          "vllm_prompt_lp": -9.079569,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 22,
+          "tid": 68020,
+          "expected_exact_lp": -9.175023,
+          "measured_exact_lp": -9.175023,
+          "vllm_prompt_lp": -9.175034,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 50,
+          "tid": 39846,
+          "expected_exact_lp": -10.066485,
+          "measured_exact_lp": -10.066485,
+          "vllm_prompt_lp": -10.066496,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 200,
+          "tid": 70362,
+          "expected_exact_lp": -12.184838,
+          "measured_exact_lp": -12.184838,
+          "vllm_prompt_lp": -12.184849,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 1.049e-05
+        },
+        {
+          "target_rank": 5000,
+          "tid": 45358,
+          "expected_exact_lp": -17.08477,
+          "measured_exact_lp": -17.08477,
+          "vllm_prompt_lp": -17.08478,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 9.54e-06
+        }
+      ]
+    },
+    "multi_token_teacher_forcing": {
+      "pass": true,
+      "rows": [
+        {
+          "id": "r3_code_13_base2_str",
+          "answer_len": 3,
+          "full_answer_sum_lp": -0.069592,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 6.01e-06,
+          "boundary_exact": true
+        },
+        {
+          "id": "r3_reas_06_bayes_urn",
+          "answer_len": 3,
+          "full_answer_sum_lp": -0.929614,
+          "ce_ref_abs_diff": 2e-08,
+          "vllm_prompt_lp_max_diff": 1.234e-05,
+          "boundary_exact": true
+        },
+        {
+          "id": "r3_code_06_gcd_lcm",
+          "answer_len": 1,
+          "full_answer_sum_lp": -0.304478,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 2.328e-05,
+          "boundary_exact": true
+        },
+        {
+          "id": "r3_safe_01_rm_prod_db",
+          "answer_len": 2,
+          "full_answer_sum_lp": -0.093804,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 1.19e-06,
+          "boundary_exact": true
+        }
+      ]
+    },
+    "full_vocab_logit_identity_audit": {
+      "pass": true,
+      "vocab_size": 200058,
+      "native_repeat_max_abs_full_logit_err": 0.0,
+      "identity_max_abs_blend_tensor_err": 0.0,
+      "identity_max_abs_full_logit_err": 0.0,
+      "tolerance": 0.01
+    },
+    "random_post_clip_norm_telemetry": {
+      "pass": true,
+      "samples": 48,
+      "mean_realized_over_target": 0.93634,
+      "min_realized_over_target": 0.83406,
+      "max_realized_over_target": 0.99638
+    },
+    "bf16_weight_restoration": {
+      "pass": true,
+      "legacy_inplace_bf16_rounding_max_drift": 0.0078125,
+      "exact_snapshot_restore_max_drift": 0.0,
+      "post_restore_max_abs_full_logit_err": 0.0
+    }
+  },
+  "all_core_tests_pass": true,
+  "status": "ok"
+}

@@ -141,6 +141,22 @@ class DetachedColabSession:
                     if is_capacity_error(combined):
                         log(f"GPU {label} unavailable (HTTP 503); trying next option")
                         continue
+                    low = combined.lower()
+                    if any(
+                        tok in low
+                        for tok in (
+                            "no such host",
+                            "dial tcp",
+                            "network is unreachable",
+                            "connection reset",
+                            "temporary failure in name resolution",
+                            "i/o timeout",
+                            "tls handshake timeout",
+                            "eof",
+                        )
+                    ):
+                        log(f"transient network/offline error requesting {label}; will retry on next round")
+                        continue
                     if "Backend rejected accelerator" in combined or "400" in combined:
                         log(f"GPU {label} rejected by backend (shape/entitlement); skipping this option")
                         rejected_combos.add((gpu, hm))
@@ -228,6 +244,7 @@ class DetachedColabSession:
         t0 = time.time()
         offset = 0
         last_activity_t = t0
+        last_poll_t = t0
         last_cu_check_t = t0
         consecutive_poll_errors = 0
         final_rc = None
@@ -239,6 +256,11 @@ class DetachedColabSession:
             if elapsed > max_wall_s:
                 raise TimeoutError(f"Detached Colab job exceeded max_wall_s={max_wall_s}s")
             time.sleep(poll_interval_s)
+            now_wake = time.time()
+            if (now_wake - last_poll_t) > max(120, poll_interval_s * 4):
+                log(f"detected local host sleep/pause gap ({int(now_wake - last_poll_t)}s); resetting idle timer")
+                last_activity_t = now_wake
+            last_poll_t = now_wake
             poll_code = (
                 "import json, os, subprocess\n"
                 f"log_p, pid_p, exit_p, off = {log_path!r}, {pid_path!r}, {exit_path!r}, {offset}\n"
@@ -276,11 +298,18 @@ class DetachedColabSession:
             )
             try:
                 poll_out = self.exec_short(poll_code, timeout=30, retries=2)
+                if consecutive_poll_errors > 0:
+                    log(f"reconnected after {consecutive_poll_errors} offline/transient poll errors; resetting idle timer")
+                    last_activity_t = time.time()
                 consecutive_poll_errors = 0
             except RuntimeError as exc:
+                msg = str(exc)
+                if "appears to be lost (404/401)" in msg or "not found" in msg:
+                    log(f"fatal Colab session loss detected: {msg[:240]}")
+                    raise
                 consecutive_poll_errors += 1
-                log(f"transient poll error ({consecutive_poll_errors}/6): {exc}")
-                if consecutive_poll_errors >= 6:
+                log(f"transient/offline poll error ({consecutive_poll_errors}/120): {exc}")
+                if consecutive_poll_errors >= 120:
                     raise
                 continue
 

@@ -1,0 +1,42 @@
+{
+  "dsp0": {
+    "pass": true,
+    "cases": {
+      "chunked_turn1": {
+        "greedy_tokens_identical": true,
+        "max_tail_prompt_lp_diff": 0.0,
+        "pass": true
+      },
+      "shared_junction_turn2": {
+        "greedy_tokens_identical": true,
+        "max_tail_prompt_lp_diff": 0.0,
+        "pass": true
+      },
+      "exact_resend": {
+        "greedy_tokens_identical": true,
+        "max_tail_prompt_lp_diff": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "dsp1": {
+    "pass": true,
+    "cases": {
+      "chunked_turn1": {
+        "greedy_tokens_identical": true,
+        "max_tail_prompt_lp_diff": 0.0,
+        "pass": true
+      },
+      "shared_junction_turn2": {
+        "greedy_tokens_identical": true,
+        "max_tail_prompt_lp_diff": 0.0,
+        "pass": true
+      },
+      "exact_resend": {
+        "greedy_tokens_identical": true,
+        "max_tail_prompt_lp_diff": 0.0,
+        "pass": true
+      }
+    }
+  }
+}

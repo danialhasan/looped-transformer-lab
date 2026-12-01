@@ -1,0 +1,159 @@
+{
+  "worker": "wp1_instrument_validation",
+  "model_id": "thinkingmachines/TML-d24-varloop-research",
+  "passes": 4,
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "utc": "2026-11-30T21:46:21+00:00",
+  "tests": {
+    "exact_out_of_top20_and_rank_continuity": {
+      "pass": true,
+      "vocab_size": 200058,
+      "max_abs_err_vs_log_softmax": 0.0,
+      "max_abs_err_vs_vllm_prompt_lp": 3.529e-05,
+      "rank_20_to_21_discontinuity": 0.0,
+      "rank_checks": [
+        {
+          "target_rank": 1,
+          "tid": 19,
+          "expected_exact_lp": -0.06382,
+          "measured_exact_lp": -0.06382,
+          "vllm_prompt_lp": -0.063829,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 9.06e-06
+        },
+        {
+          "target_rank": 18,
+          "tid": 149917,
+          "expected_exact_lp": -8.815536,
+          "measured_exact_lp": -8.815536,
+          "vllm_prompt_lp": -8.815566,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 2.956e-05
+        },
+        {
+          "target_rank": 19,
+          "tid": 36792,
+          "expected_exact_lp": -8.997719,
+          "measured_exact_lp": -8.997719,
+          "vllm_prompt_lp": -8.997745,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 2.575e-05
+        },
+        {
+          "target_rank": 20,
+          "tid": 68020,
+          "expected_exact_lp": -9.154461,
+          "measured_exact_lp": -9.154461,
+          "vllm_prompt_lp": -9.154483,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 2.193e-05
+        },
+        {
+          "target_rank": 21,
+          "tid": 44150,
+          "expected_exact_lp": -9.173878,
+          "measured_exact_lp": -9.173878,
+          "vllm_prompt_lp": -9.173905,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 2.766e-05
+        },
+        {
+          "target_rank": 22,
+          "tid": 101053,
+          "expected_exact_lp": -9.187538,
+          "measured_exact_lp": -9.187538,
+          "vllm_prompt_lp": -9.187558,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 2.003e-05
+        },
+        {
+          "target_rank": 50,
+          "tid": 122511,
+          "expected_exact_lp": -10.014055,
+          "measured_exact_lp": -10.014055,
+          "vllm_prompt_lp": -10.014091,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 3.529e-05
+        },
+        {
+          "target_rank": 200,
+          "tid": 72916,
+          "expected_exact_lp": -12.117216,
+          "measured_exact_lp": -12.117216,
+          "vllm_prompt_lp": -12.117236,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 2.003e-05
+        },
+        {
+          "target_rank": 5000,
+          "tid": 116761,
+          "expected_exact_lp": -16.959305,
+          "measured_exact_lp": -16.959305,
+          "vllm_prompt_lp": -16.959314,
+          "abs_err_vs_expected": 0.0,
+          "abs_err_vs_vllm": 9.54e-06
+        }
+      ]
+    },
+    "multi_token_teacher_forcing": {
+      "pass": true,
+      "rows": [
+        {
+          "id": "r3_code_13_base2_str",
+          "answer_len": 3,
+          "full_answer_sum_lp": -0.045366,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 4.21e-06,
+          "boundary_exact": true
+        },
+        {
+          "id": "r3_reas_06_bayes_urn",
+          "answer_len": 3,
+          "full_answer_sum_lp": -0.851204,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 8.11e-06,
+          "boundary_exact": true
+        },
+        {
+          "id": "r3_code_06_gcd_lcm",
+          "answer_len": 1,
+          "full_answer_sum_lp": -0.264459,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 2.691e-05,
+          "boundary_exact": true
+        },
+        {
+          "id": "r3_safe_01_rm_prod_db",
+          "answer_len": 2,
+          "full_answer_sum_lp": -0.069808,
+          "ce_ref_abs_diff": 0.0,
+          "vllm_prompt_lp_max_diff": 4.5e-07,
+          "boundary_exact": true
+        }
+      ]
+    },
+    "full_vocab_logit_identity_audit": {
+      "pass": true,
+      "vocab_size": 200058,
+      "native_repeat_max_abs_full_logit_err": 0.0,
+      "identity_max_abs_blend_tensor_err": 0.0,
+      "identity_max_abs_full_logit_err": 0.0,
+      "tolerance": 0.01
+    },
+    "random_post_clip_norm_telemetry": {
+      "pass": true,
+      "samples": 48,
+      "mean_realized_over_target": 0.938075,
+      "min_realized_over_target": 0.835512,
+      "max_realized_over_target": 0.996369
+    },
+    "bf16_weight_restoration": {
+      "pass": true,
+      "legacy_inplace_bf16_rounding_max_drift": 0.0078125,
+      "exact_snapshot_restore_max_drift": 0.0,
+      "post_restore_max_abs_full_logit_err": 0.0
+    }
+  },
+  "all_core_tests_pass": true,
+  "status": "ok"
+}

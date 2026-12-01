@@ -1,0 +1,38 @@
+{
+  "worker": "wp3_memory_accounting",
+  "arm_tag": "armB_tuned_b2048_32k_dsp7",
+  "pr69181": false,
+  "patch_info": {
+    "pr69181_enabled": false,
+    "vllm_root": "/content/vllm-venv/lib/python3.12/site-packages/vllm",
+    "status": "reverted_to_stock"
+  },
+  "max_model_len": 32768,
+  "max_num_batched_tokens": 2048,
+  "use_dspark": true,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "utc": "2026-11-30T23:48:26+00:00",
+  "introspection_error": "AttributeError: 'EngineCore' object has no attribute 'kv_cache_config'",
+  "status": "ok",
+  "boot_s": 14.59,
+  "total_gpu_blocks": null,
+  "conv_group_count": 0,
+  "attn_group_count": 0,
+  "memory_four_quantities": {
+    "1_logical_live_state_mib": 1185.828,
+    "1_logical_live_conv_mib": 1.828125,
+    "1_logical_live_attn_mib": 1184.0,
+    "2_physical_gpu_boot_used_mib": 85370,
+    "2_physical_gpu_delta_mib": 84072,
+    "2_torch_allocated_mib": 22904.1,
+    "2_torch_reserved_mib": 23684.0,
+    "3_scheduler_admission_total_mib_per_req": 0.0,
+    "3_scheduler_admission_conv_mib_per_req": 0.0,
+    "3_scheduler_admission_attn_mib_per_req": 0.0,
+    "4_transient_peak_gpu_used_mib": 86036,
+    "4_transient_torch_peak_alloc_mib": 23426.61
+  },
+  "kv_groups": [],
+  "smoke_4x8k_out_tok_s": 59.81,
+  "smoke_first_text": "\nAnswer:\n- Live state: tokens already committed to the sequence.\n- Allocated blocks: physical blocks reserved for the sequence.\n- Admission reservation: transient blocks reserved for in-flight prefill/decode.\n- Pseudocode:\n  live = committe"
+}

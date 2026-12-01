@@ -1,0 +1,33 @@
+{
+  "worker": "same_gpu_truncation_control",
+  "passes": 1,
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "utc": "2026-11-30T22:27:47+00:00",
+  "by_budget": {
+    "1536": {
+      "total_correct": 14,
+      "total_n": 28,
+      "total_acc": 0.5,
+      "coding_correct": 1,
+      "coding_acc": 0.0833,
+      "reasoning_correct": 7,
+      "safety_correct": 6,
+      "truncated_count": 16,
+      "mean_output_tokens": 1097.7,
+      "wall_s": 15.76
+    },
+    "3072": {
+      "total_correct": 14,
+      "total_n": 28,
+      "total_acc": 0.5,
+      "coding_correct": 1,
+      "coding_acc": 0.0833,
+      "reasoning_correct": 7,
+      "safety_correct": 6,
+      "truncated_count": 16,
+      "mean_output_tokens": 1975.4,
+      "wall_s": 30.65
+    }
+  },
+  "status": "ok"
+}

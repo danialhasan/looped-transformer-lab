@@ -156,20 +156,32 @@ class Inkling2LoopConfig:
         self,
         passes: int,
         bytes_per_elem: int = 2,
-        packed_streams: int = 4,
     ) -> dict[str, int | float]:
-        """Logical live short-conv state bytes per request across virtual layers.
+        """Exact logical live short-conv state bytes per request across virtual layers.
 
-        Short causal conv (kernel_size=4) requires (k - 1) = 3 history slots per stream.
+        From pinned vLLM InklingConvState constructor (`sconv_swa_attn.py` / `model.py`):
+          - Packed streams per layer: K (kv_heads * head_dim), V (kv_heads * head_dim),
+            attn_hidden (hidden_size), mlp_hidden (hidden_size).
+          - Per KV head raw width: D_raw = 2 * head_dim + 2 * (hidden_size // kv_heads) = 832,
+            padded to next power of two = 1024 (+23.1%).
+          - Short causal conv (kernel_size = 4) requires (k - 1) = 3 history slots.
+          - At P = 3 (48 virtual layers), BF16 live state = 48 * 6656 * 3 * 2 = 1.828125 MiB.
         """
         v_layers = self.virtual_depth(passes)
         history_slots = max(self.sconv_kernel_size - 1, 1)
-        # Four packed streams across hidden_size (or q/k/v/mlp packed conv footprint).
-        bytes_per_layer = packed_streams * self.hidden_size * history_slots * bytes_per_elem
+        kv_width = self.num_key_value_heads * self.head_dim
+        unpadded_width = 2 * kv_width + 2 * self.hidden_size
+        per_head_raw = unpadded_width // self.num_key_value_heads
+        per_head_padded = 1 << (per_head_raw - 1).bit_length()
+        bytes_per_layer = unpadded_width * history_slots * bytes_per_elem
         total = v_layers * bytes_per_layer
         return {
             "virtual_layers": v_layers,
             "history_slots": history_slots,
+            "unpadded_width": unpadded_width,
+            "per_head_raw": per_head_raw,
+            "per_head_padded": per_head_padded,
+            "padding_overhead_pct": round(100.0 * (per_head_padded / per_head_raw - 1.0), 2),
             "bytes_per_layer": bytes_per_layer,
             "total_bytes": total,
             "total_mib": total / MIB,

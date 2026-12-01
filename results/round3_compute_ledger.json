@@ -1,0 +1,70 @@
+{
+  "round": "Round 3 Validation Sprint (WP0-WP4)",
+  "authorized_budget_cu": 300.0,
+  "starting_balance_cu": 2657.77,
+  "ending_balance_cu": 2629.72,
+  "total_round3_cu_spent": 28.05,
+  "budget_remaining_cu": 271.95,
+  "budget_utilization_pct": 9.35,
+  "active_colab_vms_at_close": 0,
+  "runs": [
+    {
+      "work_package": "WP0",
+      "description": "Correction record, claim ledger, Paper A/B split, upstream vLLM PR #69181/#69444 inspection, architecture.py conv geometry fix",
+      "hardware": "local CPU",
+      "cu_spent": 0.0,
+      "status": "completed"
+    },
+    {
+      "work_package": "WP1-probe",
+      "description": "Initial WP1 stop-gate probe (caught Test 5 missing capture and BPE trailing-space split before burning WP2 compute)",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "cu_before": 2657.77,
+      "cu_after": 2657.26,
+      "cu_spent": 0.51,
+      "status": "stop_gate_caught_and_fixed"
+    },
+    {
+      "work_package": "WP1+WP2",
+      "description": "All 5 core WP1 exact full-vocab gates + 6 fixed-prefix chunk runs + 13 WP2 causal slices (orig16 + new48) + same-GPU truncation control (P1/P3/P4)",
+      "hardware": "NVIDIA A100-SXM4-80GB",
+      "cu_before": 2657.26,
+      "cu_after": 2645.51,
+      "cu_spent": 11.75,
+      "elapsed_s": 3854.0,
+      "receipt": "results/round3_wp1_wp2/round3_wp1_wp2_master.json",
+      "status": "completed"
+    },
+    {
+      "work_package": "WP3-commute-aborted",
+      "description": "Commute offline experiment on Blackwell G4; Colab reclaimed VM after 28 min without active client proxy heartbeat",
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition (G4)",
+      "cu_before": 2645.51,
+      "cu_after": 2641.27,
+      "cu_spent": 4.24,
+      "status": "reclaimed_offline_and_logged_transparently"
+    },
+    {
+      "work_package": "WP3",
+      "description": "6/6 bit-exact correctness parity (DSpark off/on), 8 memory runs, 5 live vllm serve repeated-trial arms (Stock 8192, Tuned 2048/512, PR #69181 8192/2048)",
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition (G4)",
+      "cu_before": 2641.27,
+      "cu_after": 2635.77,
+      "cu_spent": 5.5,
+      "elapsed_s": 1807.5,
+      "receipt": "results/round3_wp3/round3_wp3_master.json",
+      "status": "completed"
+    },
+    {
+      "work_package": "WP4",
+      "description": "Fresh-VM Blackwell G4 cross-architecture WP1/WP2 replication (new48 P4 late/early + P3 late), live 13-group 4-quantity scheduler admission introspection, strictly disjoint-seed WP3 stress serving replication (8k_c16, 16k_c16, 16k_c48, 24k_c16)",
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition (G4)",
+      "cu_before": 2635.77,
+      "cu_after": 2629.72,
+      "cu_spent": 6.05,
+      "elapsed_s": 1984.4,
+      "receipt": "results/round3_wp4/round3_wp4_master.json",
+      "status": "completed"
+    }
+  ]
+}

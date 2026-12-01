@@ -1,0 +1,26 @@
+{
+  "share_0": {
+    "64": {
+      "fixed_prefix_top1_agreement": 0.9634,
+      "max_abs_fixed_prefix_lp_diff": 0.516336,
+      "mean_abs_fixed_prefix_lp_diff": 0.065196
+    },
+    "8": {
+      "fixed_prefix_top1_agreement": 0.9634,
+      "max_abs_fixed_prefix_lp_diff": 0.427109,
+      "mean_abs_fixed_prefix_lp_diff": 0.04975
+    }
+  },
+  "share_1": {
+    "64": {
+      "fixed_prefix_top1_agreement": 0.9268,
+      "max_abs_fixed_prefix_lp_diff": 0.516336,
+      "mean_abs_fixed_prefix_lp_diff": 0.073726
+    },
+    "8": {
+      "fixed_prefix_top1_agreement": 0.878,
+      "max_abs_fixed_prefix_lp_diff": 5.531567,
+      "mean_abs_fixed_prefix_lp_diff": 0.265874
+    }
+  }
+}
