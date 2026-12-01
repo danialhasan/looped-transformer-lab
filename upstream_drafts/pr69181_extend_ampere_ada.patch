@@ -1,0 +1,42 @@
+From: Danial Hasan (DRAFT ONLY - DO NOT APPLY/SUBMIT WITHOUT APPROVAL)
+Subject: [PATCH] [Perf][Model] Inkling 2: align tail_only sconv guard with ops/conv_mix.py for Ampere/Ada TP=1
+
+In PR #69181, `Inkling2DecoderLayer` sets:
+    tail_only = current_platform.is_device_capability_family(120) and TP == 1
+
+However, `vllm/models/inkling2/nvidia/ops/conv_mix.py` dispatches to the
+Triton `short_conv` -> `_conv` path whenever:
+    not any(current_platform.is_device_capability_family(f) for f in (90, 100))
+
+At `TP == 1`, `Inkling2Model` leaves `allreduce_workspace = None` and
+`seq_parallel = None`, and `Inkling2Attention` always runs Triton
+`attention_prologue` -> `_conv`. Therefore Ampere (SM 8.0/8.6) and Ada
+(SM 8.9) at `TP == 1` execute exclusively through Triton `_conv`, which
+already masks null-block stores (`slot >= N`).
+
+Extending `tail_only` to match `ops/conv_mix.py` unblocks 40 GB Ampere
+(A100-40GB) and 48 GB Ada (L40S / RTX 6000 Ada) deployments where stock
+`SlidingWindowManager` fails to boot `Inkling-2-Mini` at 16K context
+(17.02 GiB KV needed > 12.84 GiB available on A100-40GB).
+
+---
+diff --git a/vllm/models/inkling2/nvidia/model.py b/vllm/models/inkling2/nvidia/model.py
+index 3aa534bc4be6..7c2a19f8e104 100644
+--- a/vllm/models/inkling2/nvidia/model.py
++++ b/vllm/models/inkling2/nvidia/model.py
+@@ -188,9 +188,12 @@ class Inkling2DecoderLayer(nn.Module):
+                 kernel_size=config.sconv_kernel_size,
+                 prefix=f"{prefix}.conv_state" + (f".pass{p}" if p else ""),
+                 replicate_hidden=True,
+-                # Only the Triton `_conv` (SM12x, TP=1) skips null-block stores;
+-                # the native conv/all-reduce/sequence-parallel kernels do not.
+-                tail_only=current_platform.is_device_capability_family(120)
++                # Triton `_conv` (used at TP=1 on every architecture outside
++                # SM90/SM100 native conv_mix, matching ops/conv_mix.py) skips
++                # null-block stores; native conv/all-reduce/SP kernels do not.
++                tail_only=not any(
++                    current_platform.is_device_capability_family(f) for f in (90, 100)
++                )
+                 and get_tensor_model_parallel_world_size() == 1,
+             )
+             for p in range(num_passes)

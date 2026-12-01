@@ -1,0 +1,431 @@
+{
+  "status": "ok",
+  "utc": "2026-12-01T02:53:35+00:00",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "elapsed_s": 719.1,
+  "exact_summaries": {
+    "inkling_pr69181_bf16": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "inkling_pr69181_bf16",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "kv_cache_dtype": "auto",
+      "topology": "unshared",
+      "pr69181": true,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:42:58+00:00",
+      "topology_hook": "unshared",
+      "status": "ok",
+      "n_items": 48,
+      "mean_first_lp": -0.762825,
+      "mean_full_sum_lp": -0.837306,
+      "top1_acc": 0.7708
+    },
+    "inkling_pr69181_fp8": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "inkling_pr69181_fp8",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "kv_cache_dtype": "fp8",
+      "topology": "unshared",
+      "pr69181": true,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:46:46+00:00",
+      "status": "error",
+      "error": "ValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')",
+      "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 147, in __init__\n    super().__init__(config, quant_config, prefix)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 268, in __init__\n    self.layers = nn.ModuleList(\n                  ^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 370, in __init__\n    self += modules\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 419, in __iadd__\n    return self.extend(modules)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 504, in extend\n    for i, module in enumerate(modules):\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 269, in <genexpr>\n    self._make_layer(config, i, quant_config, f\"{prefix}.layers.{i}\")\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 190, in _make_layer\n    return super()._make_layer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 304, in _make_layer\n    return Inkling2DecoderLayer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 197, in __init__\n    self.attn = Inkling2Attention(\n                ^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/attention.py\", line 298, in __init__\n    raise ValueError(f\"Inkling2 KV cache dtype must be one of {supported}\")\nValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')\n"
+    },
+    "varloop_p3_unshared_bf16": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "varloop_p3_unshared_bf16",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "kv_cache_dtype": "auto",
+      "topology": "unshared",
+      "pr69181": false,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:47:06+00:00",
+      "topology_hook": "unshared",
+      "status": "ok",
+      "n_items": 48,
+      "mean_first_lp": -1.008458,
+      "mean_full_sum_lp": -1.084511,
+      "top1_acc": 0.7292
+    },
+    "varloop_p3_unshared_fp8": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "varloop_p3_unshared_fp8",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "kv_cache_dtype": "fp8",
+      "topology": "unshared",
+      "pr69181": false,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:49:21+00:00",
+      "status": "error",
+      "error": "ValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')",
+      "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 147, in __init__\n    super().__init__(config, quant_config, prefix)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 265, in __init__\n    self.layers = nn.ModuleList(\n                  ^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 370, in __init__\n    self += modules\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 419, in __iadd__\n    return self.extend(modules)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 504, in extend\n    for i, module in enumerate(modules):\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 266, in <genexpr>\n    self._make_layer(config, i, quant_config, f\"{prefix}.layers.{i}\")\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 190, in _make_layer\n    return super()._make_layer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 301, in _make_layer\n    return Inkling2DecoderLayer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 194, in __init__\n    self.attn = Inkling2Attention(\n                ^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/attention.py\", line 298, in __init__\n    raise ValueError(f\"Inkling2 KV cache dtype must be one of {supported}\")\nValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')\n"
+    },
+    "varloop_p3_sel_global_bf16": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "varloop_p3_sel_global_bf16",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "kv_cache_dtype": "auto",
+      "topology": "selective_global_only",
+      "pr69181": false,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:49:41+00:00",
+      "topology_hook": "selective_global_only",
+      "status": "ok",
+      "n_items": 48,
+      "mean_first_lp": -1.008458,
+      "mean_full_sum_lp": -1.084511,
+      "top1_acc": 0.7292
+    },
+    "varloop_p3_sel_sw_bf16": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "varloop_p3_sel_sw_bf16",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "kv_cache_dtype": "auto",
+      "topology": "selective_sw_only",
+      "pr69181": false,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:50:25+00:00",
+      "topology_hook": "selective_sw_only",
+      "status": "ok",
+      "n_items": 48,
+      "mean_first_lp": -1.008458,
+      "mean_full_sum_lp": -1.084511,
+      "top1_acc": 0.7292
+    },
+    "varloop_p3_all_shared_bf16": {
+      "worker": "r4_exact_kv_policy",
+      "arm_tag": "varloop_p3_all_shared_bf16",
+      "model_id": "thinkingmachines/TML-d24-varloop-research",
+      "kv_cache_dtype": "auto",
+      "topology": "all_shared",
+      "pr69181": false,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:51:09+00:00",
+      "topology_hook": "all_shared",
+      "status": "ok",
+      "n_items": 48,
+      "mean_first_lp": -1.008458,
+      "mean_full_sum_lp": -1.084511,
+      "top1_acc": 0.7292
+    }
+  },
+  "paired_exact_comparisons": {
+    "varloop_p3_sel_global_bf16_vs_unshared_bf16": {
+      "signed_first_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "abs_first_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "signed_full_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "abs_full_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "top1_match_rate": 1.0,
+      "by_category": {
+        "coding": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        },
+        "reasoning": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        },
+        "safety": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        }
+      }
+    },
+    "varloop_p3_sel_sw_bf16_vs_unshared_bf16": {
+      "signed_first_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "abs_first_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "signed_full_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "abs_full_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "top1_match_rate": 1.0,
+      "by_category": {
+        "coding": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        },
+        "reasoning": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        },
+        "safety": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        }
+      }
+    },
+    "varloop_p3_all_shared_bf16_vs_unshared_bf16": {
+      "signed_first_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "abs_first_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "signed_full_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "abs_full_ci": {
+        "n": 48,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std": 0.0
+      },
+      "top1_match_rate": 1.0,
+      "by_category": {
+        "coding": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        },
+        "reasoning": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        },
+        "safety": {
+          "n": 16,
+          "signed_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "abs_first": {
+            "n": 16,
+            "mean": 0.0,
+            "median": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "top1_match_rate": 1.0
+        }
+      }
+    }
+  },
+  "generative_n28": {
+    "inkling_pr69181_bf16_gen": {
+      "worker": "r4_gen_accuracy",
+      "arm_tag": "inkling_pr69181_bf16_gen",
+      "kv_cache_dtype": "auto",
+      "pr69181": true,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:51:53+00:00",
+      "status": "error",
+      "error": "ValueError: To serve at least one request with the model's max seq len (16384), (17.02 GiB KV cache is needed, which is larger than the available KV cache memory (12.84 GiB). Based on the available memory, the estimated maximum model length is 12304. The KV cache gets what is left after the model and its activations within `gpu_memory_utilization`=0.85; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "traceback": "\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 150, in make_client\n    return InprocClient(vllm_config, executor_class, collect_stats)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 419, in __init__\n    self.engine_core = EngineCore(\n                       ^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core.py\", line 181, in __init__\n    kv_cache_config = self._initialize_kv_caches(vllm_config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/engine/core.py\", line 353, in _initialize_kv_caches\n    kv_cache_configs = get_kv_cache_configs(\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_planning.py\", line 1431, in get_kv_cache_configs\n    _check_enough_kv_cache_memory(builder, vllm_config, groups, avail_mem)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_planning.py\", line 129, in _check_enough_kv_cache_memory\n    raise ValueError(\nValueError: To serve at least one request with the model's max seq len (16384), (17.02 GiB KV cache is needed, which is larger than the available KV cache memory (12.84 GiB). Based on the available memory, the estimated maximum model length is 12304. The KV cache gets what is left after the model and its activations within `gpu_memory_utilization`=0.85; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.\n"
+    },
+    "inkling_pr69181_fp8_gen": {
+      "worker": "r4_gen_accuracy",
+      "arm_tag": "inkling_pr69181_fp8_gen",
+      "kv_cache_dtype": "fp8",
+      "pr69181": true,
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "utc": "2026-12-01T02:53:20+00:00",
+      "status": "error",
+      "error": "ValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')",
+      "traceback": "^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 147, in __init__\n    super().__init__(config, quant_config, prefix)\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 268, in __init__\n    self.layers = nn.ModuleList(\n                  ^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 370, in __init__\n    self += modules\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 419, in __iadd__\n    return self.extend(modules)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/torch/nn/modules/container.py\", line 504, in extend\n    for i, module in enumerate(modules):\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 269, in <genexpr>\n    self._make_layer(config, i, quant_config, f\"{prefix}.layers.{i}\")\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/loop.py\", line 190, in _make_layer\n    return super()._make_layer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 304, in _make_layer\n    return Inkling2DecoderLayer(config, layer_id, quant_config, prefix)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/model.py\", line 197, in __init__\n    self.attn = Inkling2Attention(\n                ^^^^^^^^^^^^^^^^^^\n  File \"/content/vllm-venv/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/attention.py\", line 298, in __init__\n    raise ValueError(f\"Inkling2 KV cache dtype must be one of {supported}\")\nValueError: Inkling2 KV cache dtype must be one of ('auto', 'bfloat16')\n"
+    }
+  }
+}

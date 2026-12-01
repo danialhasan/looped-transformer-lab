@@ -1,0 +1,37 @@
+From: Danial Hasan (DRAFT ONLY - DO NOT APPLY/SUBMIT WITHOUT APPROVAL)
+Subject: [PATCH] [Model] Inkling 2: warn when loop_share_cache is combined with chunked prefill
+
+Under `loop_share_cache=True`, `Inkling2Attention` shares a single KV cache
+buffer across loop passes (`attention.py` lines 178-180, 277, 438-488).
+During chunked prefill (`max_num_batched_tokens < max_model_len`), earlier
+chunks' final-pass K/V overwrite the shared slots before later chunks run
+pass 0, causing up to 5.53-nat fixed-prefix log-probability divergence
+(87.8% top-1 agreement vs 96.3% unshared) as chunk size shrinks.
+
+Emit a once-per-process warning during model initialization so operators
+know output distributions depend on `max_num_batched_tokens` and prefix
+cache boundaries when `loop_share_cache=True`.
+
+---
+diff --git a/vllm/models/inkling2/nvidia/attention.py b/vllm/models/inkling2/nvidia/attention.py
+index 9e3c1b2a1040..4d82e1c3f921 100644
+--- a/vllm/models/inkling2/nvidia/attention.py
++++ b/vllm/models/inkling2/nvidia/attention.py
+@@ -274,6 +274,15 @@ class Inkling2Attention(nn.Module):
+         self.pass_caches = nn.ModuleList(
+             _PassKVCache(self, p, f"{prefix}.pass{p}")
+             for p in range(1, 1 if config.loop_share_cache else len(self.conv_states))
+         )
++        if config.loop_share_cache and (
++            vllm_config.scheduler_config.max_num_batched_tokens
++            < vllm_config.model_config.max_model_len
++            or vllm_config.cache_config.enable_prefix_caching
++        ):
++            logger.warning_once(
++                "Inkling2 loop_share_cache=True shares KV cache across loop passes; "
++                "chunked prefill and prefix caching expose later chunks to final-pass "
++                "K/V from earlier chunks, making logits depend on chunk boundaries."
++            )
+         self.rel_logits_proj = nn.Parameter(
+             torch.empty(self.num_heads * self.rel_extent, self.d_rel),
+             requires_grad=False,
